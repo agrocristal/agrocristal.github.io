@@ -119,10 +119,11 @@ h2{font:800 clamp(26px,3.2vw,38px)/1.05 var(--display);letter-spacing:-.01em}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--green-dk),var(--lime) 35%,var(--lime-2) 60%,var(--green) 100%)}
 .top.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .top-in{display:flex;align-items:center;gap:20px;height:var(--head)}
-.top-logo{display:block;flex:none;padding:6px 0}
-.top-logo img{height:50px;width:auto}
+.top-logo{display:block;flex:0 0 auto;padding:6px 0}
+.top-logo img{height:40px;width:auto;max-width:none}
+.top-nav a,.mode-chip,.quote-btn,.top-wa{white-space:nowrap}
 .top-nav{display:flex;gap:4px;margin-left:8px}
-.top-nav a{color:#d9e2d3;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px}
+.top-nav a{color:#d9e2d3;text-decoration:none;font-weight:600;padding:10px 10px;border-radius:10px}
 .top-nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
 .mode-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px dashed rgba(255,255,255,.38);background:transparent;color:#e8efe3;font-weight:600;font-size:14px}
@@ -300,7 +301,7 @@ select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(13
 /* ------------------------------------------------------------- pie */
 .foot{margin-top:0;background:var(--black);color:#c7d1c1;padding:44px 0 calc(28px + var(--safe-b))}
 .foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
-.foot-brand img{height:64px;width:auto;margin-bottom:12px}
+.foot-brand img{height:56px;width:auto;margin-bottom:14px}
 .foot-brand p{margin:0;max-width:360px;color:#a9b5a3}
 .foot h3{color:#fff;font:800 16px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;margin:6px 0 12px}
 .foot-col{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
@@ -540,8 +541,10 @@ body.ov-drawer .fab,body.ov-modal .fab{display:none}
 }
 
 /* =========================================================== RESPONSIVE */
-@media (max-width:1100px){
+@media (max-width:1220px){
   .top-nav{display:none}
+}
+@media (max-width:1100px){
   .filters-more{grid-template-columns:1fr 1fr;}
   .chips-wrap{grid-column:1/-1}
   #clearFilters{justify-self:start}
@@ -564,7 +567,8 @@ body.ov-drawer .fab,body.ov-modal .fab{display:none}
   :root{--head:62px}
   .wrap{padding:0 16px}
   .top-in{gap:10px}
-  .top-logo img{height:40px}
+  .top-logo img{height:30px}
+  .top-wa{display:none}
   .top-wa span,.quote-btn-label{display:none}
   .top-wa{padding:6px 8px}
   .top-wa svg{width:24px;height:24px}
@@ -636,7 +640,7 @@ body.ov-drawer .fab,body.ov-modal .fab{display:none}
 @media (max-width:420px){
   .brand-tile.no-logo .brand-logo{height:76px}
   .mode-chip #modeChipText{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .top-logo img{height:34px}
+  .top-logo img{height:26px}
   .hero-facts dt{font-size:30px}
   .brand-tile{padding:10px}
   .brand-logo{height:56px;padding:8px}
