@@ -88,6 +88,8 @@ flotante, mensajes, validaciones, barra de progreso y textos).
   Para logos blancos usá `"fondoLogo": "oscuro"`.
 - Nunca agregues campos de precio: el verificador lo detecta y bloquea la publicación.
 
+**Importante después de cada cambio:** en `docs/index.html`, cambiá el número `?v=...` de los archivos `.css` y `.js` (por ejemplo `?v=20261205a`). Así los navegadores descargan la versión nueva en lugar de mostrar la guardada.
+
 ## 5. Qué hace la aplicación
 
 - Catálogo con buscador (código, marca, modelo o descripción; tolera mayúsculas,
