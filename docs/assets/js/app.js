@@ -1,0 +1,1204 @@
+/*
+ * AGROCRISTAL — Catálogo de cristales y solicitud de cotización por WhatsApp.
+ * Sin dependencias externas. Compatible con navegadores modernos de
+ * escritorio y celulares (Chrome, Safari/iOS, Edge, Firefox, Samsung Internet).
+ */
+(function () {
+  'use strict';
+
+  var CFG = window.AGROCRISTAL_CONFIG || {};
+  var DATA = window.AGROCRISTAL_CATALOGO;
+  var MIN = Math.max(1, parseInt(CFG.minimoMayorista, 10) || 6);
+  var WA_NUM = String(CFG.whatsappNumero || '').replace(/\D/g, '');
+  var MAX_URL = parseInt(CFG.largoMaximoEnlace, 10) || 3800;
+  var PAGE = parseInt(CFG.tarjetasPorTanda, 10) || 24;
+  var MAX_QTY = 9999; // límite técnico por renglón (evita errores de tipeo), no comercial
+  var KEY_QUOTE = 'agrocristal.cotizacion.v1';
+  var KEY_FORM = 'agrocristal.datos.sesion';
+  var KEY_UI = 'agrocristal.ui.sesion';
+
+  var PROVINCIAS = ['Buenos Aires', 'Catamarca', 'Chaco', 'Chubut', 'Ciudad Autónoma de Buenos Aires', 'Córdoba',
+    'Corrientes', 'Entre Ríos', 'Formosa', 'Jujuy', 'La Pampa', 'La Rioja', 'Mendoza', 'Misiones', 'Neuquén',
+    'Río Negro', 'Salta', 'San Juan', 'San Luis', 'Santa Cruz', 'Santa Fe', 'Santiago del Estero',
+    'Tierra del Fuego', 'Tucumán'];
+
+  /* ---------------------------------------------------------------- util */
+  function $(id) { return document.getElementById(id); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) {
+    return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/\s+/g, ' ').trim();
+  }
+  function compact(s) { return norm(s).replace(/[\s\-_.\/·×x]+/g, ''); }
+  function plural(n, uno, varios) { return n === 1 ? uno : varios; }
+  function unidades(n) { return n + ' ' + plural(n, 'unidad', 'unidades'); }
+  function store(kind) {
+    try { var s = window[kind]; var k = '__ag'; s.setItem(k, '1'); s.removeItem(k); return s; } catch (e) { return null; }
+  }
+  var LS = store('localStorage');
+  var SS = store('sessionStorage');
+  function readJSON(st, key) { if (!st) return null; try { return JSON.parse(st.getItem(key)); } catch (e) { return null; } }
+  function writeJSON(st, key, val) { if (!st) return; try { st.setItem(key, JSON.stringify(val)); } catch (e) { /* sin espacio */ } }
+  function waLink(text) {
+    return 'https://wa.me/' + WA_NUM + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+  function svg(id) { return '<svg aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+
+  /* ------------------------------------------------------------- datos */
+  if (!DATA || !DATA.cristales || !DATA.marcas) {
+    var c = $('cards');
+    if (c) c.innerHTML = '<p class="load-error">No pudimos cargar el catálogo. Actualizá la página o escribinos por WhatsApp.</p>';
+    return;
+  }
+  // Las marcas se muestran según el campo "orden" (de mayor a menor demanda).
+  DATA.marcas.sort(function (a, b) { return (a.orden || 999) - (b.orden || 999) || a.nombre.localeCompare(b.nombre, 'es'); });
+  var BRANDS = {}, BRAND_POS = {};
+  DATA.marcas.forEach(function (m, i) { BRANDS[m.id] = m; BRAND_POS[m.id] = i; });
+  var TYPE_ORDER = ['Parabrisas', 'Puertas', 'Lunetas', 'Ventanas', 'Ventiletes', 'Techos', 'Mirasurcos'];
+  function typeRank(t) { var i = TYPE_ORDER.indexOf(t); return i < 0 ? 99 : i; }
+
+  var PRODUCTS = DATA.cristales.filter(function (p) { return BRANDS[p.marca]; }).map(function (p, i) {
+    var b = BRANDS[p.marca];
+    var fab = p.codigoFabricante ? p.codigoFabricante.valor : '';
+    var hay = [p.codigo, b.nombre, p.descripcion, p.tipo, p.color, fab, p.medidas].join(' | ');
+    return {
+      p: p, i: i, brand: b,
+      hay: norm(hay),
+      hayC: compact(hay),
+      code: norm(p.codigo), codeC: compact(p.codigo), fabC: compact(fab)
+    };
+  });
+  PRODUCTS.sort(function (a, b) {
+    return BRAND_POS[a.p.marca] - BRAND_POS[b.p.marca] || a.i - b.i;
+  });
+  var BY_ID = {};
+  PRODUCTS.forEach(function (x) { BY_ID[x.p.id] = x; });
+
+  /* ------------------------------------------------------------ estado */
+  var state = {
+    mode: null,               // 'particular' | 'mayorista'
+    items: [],                // [{id, qty}]
+    step: 1,
+    f: { q: '', brand: '', type: '', color: '' },
+    shown: 0,
+    form: {}
+  };
+
+  function loadState() {
+    var saved = readJSON(LS, KEY_QUOTE);
+    var removed = 0;
+    if (saved && typeof saved === 'object') {
+      if (saved.mode === 'particular' || saved.mode === 'mayorista') state.mode = saved.mode;
+      if (Array.isArray(saved.items)) {
+        saved.items.forEach(function (it) {
+          var q = parseInt(it && it.qty, 10);
+          if (!it || !BY_ID[it.id]) { removed++; return; }
+          if (!(q >= 1)) return;
+          state.items.push({ id: it.id, qty: Math.min(q, MAX_QTY) });
+        });
+      }
+    }
+    var f = readJSON(SS, KEY_FORM);
+    if (f && typeof f === 'object') state.form = f;
+    var ui = readJSON(SS, KEY_UI);
+    if (ui && ui.step) state.step = ui.step;
+    if (removed) {
+      saveQuote();
+      setTimeout(function () {
+        toast(removed === 1
+          ? 'Un cristal de tu selección ya no está en el catálogo y lo quitamos.'
+          : removed + ' cristales de tu selección ya no están en el catálogo y los quitamos.', 'warn', 6000);
+      }, 400);
+    }
+  }
+  function saveQuote() { writeJSON(LS, KEY_QUOTE, { mode: state.mode, items: state.items, t: Date.now() }); }
+  function saveForm() { writeJSON(SS, KEY_FORM, state.form); }
+  function saveUI() { writeJSON(SS, KEY_UI, { step: state.step }); }
+
+  function totalUnits() { return state.items.reduce(function (s, it) { return s + it.qty; }, 0); }
+  function findItem(id) { for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i]; return null; }
+
+  function addItem(id, qty) {
+    qty = parseInt(qty, 10);
+    if (!BY_ID[id] || !(qty >= 1)) return;
+    var it = findItem(id);
+    if (it) {
+      it.qty = Math.min(MAX_QTY, it.qty + qty);
+      toast('Actualizamos la cantidad seleccionada: ' + unidades(it.qty) + ' del código ' + BY_ID[id].p.codigo + '.', 'ok');
+    } else {
+      state.items.push({ id: id, qty: Math.min(MAX_QTY, qty) });
+      toast('Cristal agregado a tu cotización.', 'ok', 2600, true);
+    }
+    quoteChanged();
+  }
+  function setQty(id, qty) {
+    var it = findItem(id); if (!it) return;
+    it.qty = Math.min(MAX_QTY, qty);
+    quoteChanged();
+  }
+  function removeItem(id) {
+    state.items = state.items.filter(function (it) { return it.id !== id; });
+    toast('El cristal fue eliminado de tu solicitud.', 'info');
+    quoteChanged();
+  }
+  function setMode(m, silent) {
+    if (m !== 'particular' && m !== 'mayorista') return;
+    var changed = state.mode !== m;
+    state.mode = m;
+    saveQuote();
+    renderMode();
+    renderDrawer();
+    if (changed && !silent) {
+      toast(m === 'mayorista'
+        ? 'Modalidad mayorista: necesitás al menos ' + MIN + ' unidades en total.'
+        : 'Modalidad particular: podés cotizar desde una unidad.', 'info');
+    }
+  }
+  function quoteChanged() {
+    saveQuote();
+    renderBadges();
+    renderDrawer();
+    refreshCardsState();
+  }
+
+  /* ---------------------------------------------------------- toasts */
+  function toast(msg, kind, ms, withAction) {
+    var wrap = $('toasts');
+    var t = document.createElement('div');
+    t.className = 'toast ' + (kind || 'info');
+    t.innerHTML = '<span class="toast-ico">' + svg(kind === 'ok' ? 'i-check' : 'i-info') + '</span><span class="toast-msg"></span>';
+    t.querySelector('.toast-msg').textContent = msg;
+    if (withAction) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'toast-act'; b.textContent = 'Ver cotización';
+      b.addEventListener('click', function () { openDrawer(1); t.remove(); });
+      t.appendChild(b);
+    }
+    while (wrap.children.length > 2) wrap.removeChild(wrap.firstChild);
+    wrap.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add('in'); });
+    setTimeout(function () {
+      t.classList.remove('in');
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 300);
+    }, ms || 2600);
+  }
+
+  /* ------------------------------------------------------ overlays/historial */
+  var overlays = [];       // pila de overlays abiertos
+  var lastFocus = [];
+  var historyOK = true;
+
+  function lockScroll() {
+    document.documentElement.classList.toggle('lock', overlays.length > 0);
+  }
+  function openOverlay(el, name) {
+    if (overlays.indexOf(name) >= 0) return;
+    lastFocus.push(document.activeElement);
+    overlays.push(name);
+    el.hidden = false;
+    requestAnimationFrame(function () { el.classList.add('open'); });
+    lockScroll();
+    if (historyOK) {
+      try { history.pushState({ ag: name }, ''); } catch (e) { historyOK = false; }
+    }
+    document.body.classList.add('ov-' + name);
+  }
+  function hideOverlay(name) {
+    var el = overlayEl(name);
+    var idx = overlays.lastIndexOf(name);
+    if (idx < 0) return;
+    overlays.splice(idx, 1);
+    el.classList.remove('open');
+    setTimeout(function () { if (overlays.indexOf(name) < 0) el.hidden = true; }, 220);
+    document.body.classList.remove('ov-' + name);
+    lockScroll();
+    var f = lastFocus.pop();
+    if (f && f.focus && document.contains(f)) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+  }
+  function closeOverlay(name) {
+    if (overlays.indexOf(name) < 0) return;
+    if (historyOK && history.state && history.state.ag === name) {
+      history.back(); // popstate se encarga de cerrar
+    } else {
+      hideOverlay(name);
+    }
+  }
+  function overlayEl(name) {
+    return { drawer: $('drawer'), modal: $('pModal'), confirm: $('confirm'), mp: $('modePicker') }[name];
+  }
+  window.addEventListener('popstate', function () {
+    if (overlays.length) hideOverlay(overlays[overlays.length - 1]);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!overlays.length) return;
+    var top = overlays[overlays.length - 1];
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (top === 'confirm') resolveConfirm(false); else closeOverlay(top);
+    } else if (e.key === 'Tab') {
+      var root = overlayEl(top);
+      var f = qsa('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])', root)
+        .filter(function (x) { return x.offsetParent !== null && !x.closest('[hidden]'); });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------------------------------------------------- confirmación */
+  var confirmCb = null;
+  function askConfirm(title, text, yesLabel, cb) {
+    $('confirmTitle').textContent = title;
+    $('confirmText').textContent = text;
+    $('confirmYes').textContent = yesLabel || 'Confirmar';
+    confirmCb = cb;
+    openOverlay($('confirm'), 'confirm');
+    setTimeout(function () { qsa('[data-confirm="no"]', $('confirm'))[1].focus(); }, 30);
+  }
+  function resolveConfirm(yes) {
+    var cb = confirmCb; confirmCb = null;
+    closeOverlay('confirm');
+    if (yes && cb) setTimeout(cb, 60);
+  }
+  qsa('[data-confirm]', $('confirm')).forEach(function (b) {
+    b.addEventListener('click', function () { resolveConfirm(b.getAttribute('data-confirm') === 'yes'); });
+  });
+
+  /* ------------------------------------------------- textos y enlaces */
+  function initStatic() {
+    var general = waLink(CFG.mensajeConsultaGeneral || '');
+    ['fabBtn', 'topWa', 'heroWa', 'footWa', 'emptyWa', 'aboutWa'].forEach(function (id) { var a = $(id); if (a) a.href = general; });
+    $('plainWa').href = waLink('');
+    $('footNumber').textContent = CFG.whatsappNumeroVisible || ('+' + WA_NUM);
+    $('fallbackNumber').textContent = CFG.whatsappNumeroVisible || ('+' + WA_NUM);
+    $('year').textContent = new Date().getFullYear();
+    $('factCristales').textContent = PRODUCTS.length;
+    $('factMarcas').textContent = DATA.marcas.length;
+    $('factMin').textContent = MIN;
+    qsa('.js-min').forEach(function (e) { e.textContent = MIN; });
+    var sel = $('fProvincia');
+    PROVINCIAS.forEach(function (p) { var o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o); });
+  }
+
+  /* ------------------------------------------------------------ marcas */
+  function logoHTML(b, cls) {
+    var initials = esc(b.nombre);
+    if (!b.logo) return '<span class="' + cls + ' is-text"><span>' + initials + '</span></span>';
+    return '<span class="' + cls + (b.fondoLogo === 'oscuro' ? ' is-dark' : '') + '">' +
+      '<img src="' + esc(b.logo) + '" alt="Logo ' + esc(b.nombre) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+      '<span class="logo-fallback">' + initials + '</span></span>';
+  }
+  function wireLogoFallback(root) {
+    qsa('img', root).forEach(function (img) {
+      if (img.dataset.wired) return; img.dataset.wired = '1';
+      function fail() { var box = img.parentNode; box.classList.add('is-text', 'failed'); box.classList.remove('is-dark'); img.remove(); var t = box.closest('.brand-tile'); if (t) t.classList.add('no-logo'); }
+      img.addEventListener('error', fail);
+      if (img.complete && img.naturalWidth === 0 && img.src) fail();
+    });
+  }
+  function brandCount(id) { return PRODUCTS.filter(function (x) { return x.p.marca === id; }).length; }
+  function renderBrands() {
+    var g = $('brandGrid');
+    g.innerHTML = DATA.marcas.map(function (b) {
+      var n = brandCount(b.id);
+      if (!n) return '';
+      return '<button type="button" class="brand-tile' + (b.logo ? '' : ' no-logo') + '" data-brand="' + esc(b.id) + '" aria-label="Ver cristales ' + esc(b.nombre) + '">' +
+        logoHTML(b, 'brand-logo') +
+        '<span class="brand-name">' + esc(b.nombre) + '</span>' +
+        '<span class="brand-count">' + n + ' ' + plural(n, 'cristal', 'cristales') + '</span></button>';
+    }).join('');
+    wireLogoFallback(g);
+    g.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-brand]'); if (!t) return;
+      state.f.brand = t.getAttribute('data-brand');
+      state.f.type = '';
+      $('fBrand').value = state.f.brand;
+      applyFilters(true);
+      scrollToCatalog();
+    });
+  }
+  function scrollToCatalog() {
+    var el = $('catalogo');
+    var y = el.getBoundingClientRect().top + window.pageYOffset - (document.querySelector('.top').offsetHeight + 8);
+    window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  /* ----------------------------------------------------------- filtros */
+  function initFilters() {
+    var fb = $('fBrand');
+    DATA.marcas.forEach(function (b) {
+      if (!brandCount(b.id)) return;
+      var o = document.createElement('option'); o.value = b.id; o.textContent = b.nombre; fb.appendChild(o);
+    });
+    var timer;
+    $('q').addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { state.f.q = $('q').value; applyFilters(); }, 140);
+      $('clearQ').hidden = !$('q').value;
+    });
+    $('clearQ').addEventListener('click', function () { $('q').value = ''; state.f.q = ''; $('clearQ').hidden = true; applyFilters(); $('q').focus(); });
+    fb.addEventListener('change', function () { state.f.brand = fb.value; state.f.type = ''; applyFilters(); });
+    $('fColor').addEventListener('change', function () { state.f.color = $('fColor').value; applyFilters(); });
+    $('typeChips').addEventListener('click', function (e) {
+      var c = e.target.closest('[data-type]'); if (!c) return;
+      var v = c.getAttribute('data-type');
+      state.f.type = state.f.type === v ? '' : v;
+      applyFilters();
+    });
+    function clearAll() {
+      state.f = { q: '', brand: '', type: '', color: '' };
+      $('q').value = ''; $('clearQ').hidden = true; fb.value = ''; $('fColor').value = '';
+      applyFilters();
+    }
+    $('clearFilters').addEventListener('click', clearAll);
+    $('emptyClear').addEventListener('click', clearAll);
+    $('filtersToggle').addEventListener('click', function () {
+      var open = $('filters').classList.toggle('show-more');
+      $('filtersToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    $('heroSearch').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = $('heroQ').value;
+      $('q').value = v; state.f.q = v; $('clearQ').hidden = !v;
+      applyFilters();
+      scrollToCatalog();
+    });
+    $('loadMore').addEventListener('click', function () { renderCards(false); });
+  }
+
+  function matchesText(x, q) {
+    if (!q) return true;
+    var nq = norm(q);
+    if (!nq) return true;
+    var cq = compact(q);
+    if (cq && x.hayC.indexOf(cq) >= 0) return true;
+    var toks = nq.split(' ');
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i]; if (!t) continue;
+      if (x.hay.indexOf(t) < 0 && x.hayC.indexOf(compact(t)) < 0) return false;
+    }
+    return true;
+  }
+  function filtered(skip) {
+    var f = state.f;
+    var res = PRODUCTS.filter(function (x) {
+      if (skip !== 'brand' && f.brand && x.p.marca !== f.brand) return false;
+      if (skip !== 'type' && f.type && x.p.tipo !== f.type) return false;
+      if (skip !== 'color' && f.color && (x.p.color || '') !== f.color) return false;
+      return matchesText(x, f.q);
+    });
+    var cq = compact(f.q);
+    if (cq && !skip) {
+      res = res.map(function (x) {
+        var r = x.codeC === cq || x.fabC === cq ? 0 : (x.codeC.indexOf(cq) === 0 ? 1 : 2);
+        return { x: x, r: r };
+      }).sort(function (a, b) { return a.r - b.r; }).map(function (o) { return o.x; });
+    }
+    return res;
+  }
+  var current = [];
+  function applyFilters(keepScroll) {
+    current = filtered();
+    // chips de tipo según el resto de filtros
+    var base = filtered('type');
+    var counts = {};
+    base.forEach(function (x) { counts[x.p.tipo] = (counts[x.p.tipo] || 0) + 1; });
+    var types = Object.keys(counts).sort(function (a, b) { return typeRank(a) - typeRank(b) || a.localeCompare(b, 'es'); });
+    if (state.f.type && !counts[state.f.type]) types.push(state.f.type);
+    $('typeChips').innerHTML = types.map(function (t) {
+      var on = state.f.type === t;
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-type="' + esc(t) + '" aria-pressed="' + on + '">' +
+        esc(t) + ' <span>' + (counts[t] || 0) + '</span></button>';
+    }).join('');
+    // colores
+    var cBase = filtered('color');
+    var colors = {};
+    cBase.forEach(function (x) { if (x.p.color) colors[x.p.color] = (colors[x.p.color] || 0) + 1; });
+    var fc = $('fColor');
+    var keep = state.f.color;
+    fc.innerHTML = '<option value="">Todos los colores</option>' + Object.keys(colors).sort(function (a, b) { return a.localeCompare(b, 'es'); })
+      .map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + ' (' + colors[c] + ')</option>'; }).join('') +
+      (keep && !colors[keep] ? '<option value="' + esc(keep) + '">' + esc(keep) + ' (0)</option>' : '');
+    fc.value = keep;
+    $('fBrand').value = state.f.brand;
+    // contador de filtros activos (móvil)
+    var n = (state.f.brand ? 1 : 0) + (state.f.type ? 1 : 0) + (state.f.color ? 1 : 0);
+    $('filtersCount').hidden = !n; $('filtersCount').textContent = n;
+    $('clearFilters').disabled = !(n || state.f.q);
+    renderActiveBrand();
+    var total = current.length;
+    $('resultCount').textContent = total === PRODUCTS.length
+      ? total + ' cristales disponibles'
+      : total + ' ' + plural(total, 'resultado', 'resultados');
+    renderCards(true);
+    $('empty').hidden = total > 0;
+    if (!total) {
+      var q = (state.f.q || '').trim();
+      $('emptyWa').href = waLink(q
+        ? '¡Hola! Estoy buscando un cristal y no lo encuentro en el catálogo: ' + q
+        : (CFG.mensajeConsultaGeneral || ''));
+    }
+  }
+  function renderActiveBrand() {
+    var el = $('activeBrand');
+    var b = BRANDS[state.f.brand];
+    if (!b) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = logoHTML(b, 'ab-logo') + '<div class="ab-txt"><span>Mostrando cristales</span><strong>' + esc(b.nombre) + '</strong></div>' +
+      '<button type="button" class="btn btn-soft" id="abClear">Ver todas las marcas</button>';
+    wireLogoFallback(el);
+    $('abClear').addEventListener('click', function () { state.f.brand = ''; state.f.type = ''; applyFilters(); });
+  }
+
+  /* ----------------------------------------------------------- tarjetas */
+  function detailsHTML(p, full) {
+    var out = [];
+    if (p.color) out.push(['Color', p.color]);
+    if (p.agujeros) out.push(['Agujeros', p.agujeros]);
+    if (p.medidas) out.push(['Medidas máx.', p.medidas]);
+    if (full && p.codigoFabricante) out.push([p.codigoFabricante.etiqueta, p.codigoFabricante.valor]);
+    return out;
+  }
+  function imgHTML(p, cls, eager) {
+    if (!p.imagen) {
+      return '<div class="' + cls + ' noimg">' + svg('i-image') + '<span>Imagen no disponible</span></div>';
+    }
+    return '<div class="' + cls + '"><img src="img/croquis/' + esc(p.imagen.archivo) + '" width="' + p.imagen.ancho + '" height="' + p.imagen.alto +
+      '" alt="Croquis del cristal código ' + esc(p.codigo) + '" ' + (eager ? '' : 'loading="lazy" ') + 'decoding="async"></div>';
+  }
+  function stepperHTML(id, val, small) {
+    return '<div class="stepper' + (small ? ' sm' : '') + '" data-id="' + esc(id) + '">' +
+      '<button type="button" class="st-btn" data-st="-1" aria-label="Restar una unidad">' + svg('i-minus') + '</button>' +
+      '<input type="text" inputmode="numeric" pattern="[0-9]*" value="' + val + '" aria-label="Cantidad" maxlength="6">' +
+      '<button type="button" class="st-btn" data-st="1" aria-label="Sumar una unidad">' + svg('i-plus') + '</button></div>';
+  }
+  function cardHTML(x) {
+    var p = x.p;
+    var d = detailsHTML(p, false);
+    var it = findItem(p.id);
+    return '<article class="card' + (it ? ' in-quote' : '') + '" data-id="' + esc(p.id) + '">' +
+      '<button type="button" class="card-media" data-open="' + esc(p.id) + '" aria-label="Ver ficha del cristal ' + esc(p.codigo) + '">' +
+      imgHTML(p, 'card-img') + '<span class="card-zoom">Ver ficha</span></button>' +
+      '<div class="card-body">' +
+      '<div class="card-tags"><span class="tag-brand">' + esc(x.brand.nombre) + '</span><span class="tag-type">' + esc(p.tipo) + '</span></div>' +
+      '<div class="card-code"><span>Código</span><strong>' + esc(p.codigo) + '</strong></div>' +
+      '<h3 class="card-title"><button type="button" data-open="' + esc(p.id) + '" title="' + esc(p.descripcion) + '">' + esc(p.descripcion) + '</button></h3>' +
+      (d.length ? '<ul class="card-specs">' + d.map(function (r) { return '<li><span>' + esc(r[0]) + '</span> ' + esc(r[1]) + '</li>'; }).join('') + '</ul>' : '') +
+      (p.codigoFabricante ? '<p class="card-fab">' + esc(p.codigoFabricante.etiqueta) + ': <b>' + esc(p.codigoFabricante.valor) + '</b></p>' : '') +
+      '<div class="card-status" aria-live="polite">' + statusHTML(it) + '</div>' +
+      '<div class="card-actions">' + stepperHTML(p.id, 1, true) +
+      '<button type="button" class="btn btn-dark add" data-add="' + esc(p.id) + '">' + svg('i-plus') + '<span>Agregar a mi cotización</span></button></div>' +
+      '</div></article>';
+  }
+  function statusHTML(it) {
+    return it ? svg('i-check') + ' En tu cotización: <b>' + unidades(it.qty) + '</b>' : '';
+  }
+  function renderCards(reset) {
+    var box = $('cards');
+    if (reset) { state.shown = 0; box.innerHTML = ''; }
+    var next = current.slice(state.shown, state.shown + PAGE);
+    box.insertAdjacentHTML('beforeend', next.map(cardHTML).join(''));
+    state.shown += next.length;
+    var rest = current.length - state.shown;
+    $('loadMore').hidden = rest <= 0;
+    $('loadMore').textContent = 'Ver más cristales (' + rest + ')';
+  }
+  function refreshCardsState() {
+    qsa('.card', $('cards')).forEach(function (c) {
+      var it = findItem(c.getAttribute('data-id'));
+      c.classList.toggle('in-quote', !!it);
+      c.querySelector('.card-status').innerHTML = statusHTML(it);
+    });
+    if (openProductId) renderProductStatus();
+  }
+
+  /* ---------------------------------------------- steppers (delegado) */
+  function readStepper(st) {
+    var inp = st.querySelector('input');
+    return parseInt(inp.value, 10);
+  }
+  function validQtyStr(v) { return /^\d+$/.test(String(v).trim()) && parseInt(v, 10) >= 1 && parseInt(v, 10) <= MAX_QTY; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.st-btn');
+    if (b) {
+      var st = b.closest('.stepper');
+      var inp = st.querySelector('input');
+      var cur = parseInt(inp.value, 10); if (!(cur >= 1)) cur = 1;
+      var nv = Math.max(1, Math.min(MAX_QTY, cur + parseInt(b.getAttribute('data-st'), 10)));
+      inp.value = nv;
+      inp.classList.remove('bad');
+      if (st.hasAttribute('data-q')) setQty(st.getAttribute('data-id'), nv);
+      return;
+    }
+    var a = e.target.closest('[data-add]');
+    if (a) {
+      var scope = a.closest('.card, .modal-info');
+      var stp = scope.querySelector('.stepper');
+      var inpt = stp.querySelector('input');
+      if (!validQtyStr(inpt.value)) {
+        inpt.classList.add('bad'); inpt.focus();
+        toast('Ingresá una cantidad válida: un número entero mayor o igual a 1.', 'warn');
+        return;
+      }
+      addItem(a.getAttribute('data-add'), parseInt(inpt.value, 10));
+      inpt.value = 1;
+      a.classList.add('pulse'); setTimeout(function () { a.classList.remove('pulse'); }, 500);
+      return;
+    }
+    var o = e.target.closest('[data-open]');
+    if (o) { openProduct(o.getAttribute('data-open')); }
+  });
+  document.addEventListener('input', function (e) {
+    var inp = e.target;
+    if (!inp.closest || !inp.closest('.stepper')) return;
+    // No se corrige en silencio (un "1.5" no debe convertirse en 15): se marca y se valida al confirmar.
+    inp.classList.toggle('bad', inp.value !== '' && !validQtyStr(inp.value));
+  });
+  document.addEventListener('change', function (e) {
+    var inp = e.target;
+    if (!inp.closest) return;
+    var st = inp.closest('.stepper');
+    if (!st) return;
+    var v = inp.value.trim();
+    if (st.hasAttribute('data-q')) {
+      var it = findItem(st.getAttribute('data-id'));
+      if (!validQtyStr(v)) {
+        inp.value = it ? it.qty : 1; inp.classList.remove('bad');
+        toast(/^0+$/.test(v) || v === ''
+          ? 'La cantidad mínima es 1. Para quitar el cristal usá el botón eliminar.'
+          : 'Ingresá una cantidad válida: un número entero mayor o igual a 1.', 'warn', 3600);
+        return;
+      }
+      inp.classList.remove('bad');
+      setQty(st.getAttribute('data-id'), parseInt(v, 10));
+      toast('Actualizamos la cantidad seleccionada.', 'ok');
+    } else {
+      // Tarjeta: se marca el error; "Agregar" no procede hasta que la cantidad sea válida.
+      inp.classList.toggle('bad', !validQtyStr(v));
+    }
+  });
+
+  /* --------------------------------------------------- ficha (modal) */
+  var openProductId = null;
+  function openProduct(id) {
+    var x = BY_ID[id]; if (!x) return;
+    var p = x.p;
+    openProductId = id;
+    $('pMedia').innerHTML = imgHTML(p, 'pm-img', true) +
+      (p.imagen ? '<p class="pm-hint">Tocá el croquis para ampliarlo.</p>' : '');
+    var rows = detailsHTML(p, true);
+    $('pInfo').innerHTML =
+      '<div class="pm-brand">' + logoHTML(x.brand, 'pm-logo') + '<span class="tag-type">' + esc(p.tipo) + '</span></div>' +
+      '<div class="card-code big"><span>Código</span><strong>' + esc(p.codigo) + '</strong></div>' +
+      '<h2 id="pTitle">' + esc(p.descripcion) + '</h2>' +
+      '<dl class="pm-specs"><div><dt>Marca</dt><dd>' + esc(x.brand.nombre) + '</dd></div><div><dt>Tipo / ubicación</dt><dd>' + esc(p.tipo) + '</dd></div>' +
+      rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="card-status pm-status" aria-live="polite"></div>' +
+      '<div class="card-actions">' + stepperHTML(p.id, 1, false) +
+      '<button type="button" class="btn btn-dark add grow" data-add="' + esc(p.id) + '">' + svg('i-plus') + '<span>Agregar a mi cotización</span></button></div>' +
+      '<a class="btn btn-text pm-wa" href="' + esc(waLink('¡Hola! Quisiera consultar por este cristal:\nCódigo: ' + p.codigo +
+        '\nMarca: ' + x.brand.nombre + '\nDescripción: ' + p.descripcion + (p.color ? '\nColor: ' + p.color : ''))) +
+      '" target="_blank" rel="noopener noreferrer">' + svg('i-wa') + ' Consultar por este cristal</a>';
+    wireLogoFallback($('pInfo'));
+    renderProductStatus();
+    var img = $('pMedia').querySelector('img');
+    if (img) {
+      img.addEventListener('click', function () { $('pMedia').classList.toggle('zoom'); });
+    }
+    $('pMedia').classList.remove('zoom');
+    openOverlay($('pModal'), 'modal');
+    setTimeout(function () { $('pModal').querySelector('.modal-x').focus(); }, 30);
+  }
+  function renderProductStatus() {
+    var s = $('pInfo').querySelector('.pm-status');
+    if (s) s.innerHTML = statusHTML(findItem(openProductId));
+  }
+  qsa('[data-close-modal]').forEach(function (b) { b.addEventListener('click', function () { closeOverlay('modal'); }); });
+
+  /* -------------------------------------------------------- modalidad */
+  function renderMode() {
+    var m = state.mode;
+    qsa('[data-mode]').forEach(function (b) {
+      var on = b.getAttribute('data-mode') === m;
+      b.classList.toggle('on', on);
+      if (b.getAttribute('role') === 'radio') b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    $('modeChipText').innerHTML = m === 'mayorista' ? '<span class="mc-pre">Cliente </span><span class="mc-m">mayorista</span>' : m === 'particular' ? '<span class="mc-pre">Cliente </span><span class="mc-m">particular</span>' : 'Elegí tu modalidad';
+    $('modeChip').classList.toggle('set', !!m);
+    $('modeChip').classList.toggle('wholesale', m === 'mayorista');
+    $('wrapEmpresa').hidden = m !== 'mayorista';
+    if ($('optDomicilio')) renderEntrega();
+    if (m !== 'mayorista') setErr('Empresa', '');
+  }
+  function initMode() {
+    qsa('.mode-card[data-mode], .mode-switch [data-mode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setMode(b.getAttribute('data-mode'));
+        if (b.closest('#modePicker')) closeOverlay('mp');
+      });
+    });
+    $('modeChip').addEventListener('click', function () { openOverlay($('modePicker'), 'mp'); setTimeout(function () { $('modePicker').querySelector('.mode-card').focus(); }, 30); });
+    qsa('[data-close-mp]').forEach(function (b) { b.addEventListener('click', function () { closeOverlay('mp'); }); });
+  }
+
+  /* ---------------------------------------------------------- badges */
+  function renderBadges() {
+    var u = totalUnits();
+    $('quoteBadge').textContent = u;
+    $('quoteBadge').classList.toggle('has', u > 0);
+    $('openQuote').setAttribute('aria-label', 'Mi cotización, ' + unidades(u));
+    $('mobileBarText').textContent = '— ' + unidades(u);
+    $('mobileBar').hidden = u === 0;
+    document.body.classList.toggle('has-bar', u > 0);
+  }
+
+  /* ------------------------------------------------------------ panel */
+  function quoteIssue() {
+    var u = totalUnits();
+    if (!state.items.length) return 'Todavía no seleccionaste ningún cristal.';
+    if (!state.mode) return 'Elegí si sos cliente particular o mayorista para continuar.';
+    if (state.mode === 'mayorista' && u < MIN) {
+      var f = MIN - u;
+      return 'La cotización mayorista requiere al menos ' + MIN + ' unidades en total. Te ' + plural(f, 'falta ', 'faltan ') + unidades(f) + '.';
+    }
+    return '';
+  }
+  function renderDrawer() {
+    var items = state.items;
+    var u = totalUnits();
+    // lista
+    $('qEmpty').hidden = items.length > 0;
+    $('qTotals').hidden = !items.length;
+    $('clearQuote').hidden = !items.length;
+    $('qList').innerHTML = items.map(function (it) {
+      var x = BY_ID[it.id]; var p = x.p;
+      return '<li class="q-item">' +
+        '<button type="button" class="q-thumb" data-open="' + esc(p.id) + '" aria-label="Ver ficha ' + esc(p.codigo) + '">' + imgHTML(p, 'q-img') + '</button>' +
+        '<div class="q-info"><div class="q-code">' + esc(p.codigo) + ' <span>' + esc(x.brand.nombre) + '</span></div>' +
+        '<p class="q-desc">' + esc(p.descripcion) + '</p>' +
+        '<p class="q-meta">' + esc(p.tipo) + (p.color ? ' · ' + esc(p.color) : '') + '</p>' +
+        '<div class="q-row">' + stepperHTML(p.id, it.qty, true).replace('class="stepper sm"', 'class="stepper sm" data-q') +
+        '<button type="button" class="icon-btn q-del" data-del="' + esc(p.id) + '" aria-label="Eliminar código ' + esc(p.codigo) + '">' + svg('i-trash') + '</button></div>' +
+        '</div></li>';
+    }).join('');
+    $('tCodes').textContent = items.length;
+    $('tUnits').textContent = u;
+    // modo
+    var m = state.mode;
+    $('modeHint').textContent = m === 'mayorista'
+      ? 'Mínimo ' + MIN + ' unidades en total. Podés combinar distintos códigos.'
+      : m === 'particular' ? 'Podés solicitar tu cotización desde una unidad.'
+        : 'Elegí tu modalidad para continuar con la solicitud.';
+    $('modeHint').classList.toggle('need', !m);
+    // progreso mayorista
+    var pr = $('wholesaleProgress');
+    pr.hidden = m !== 'mayorista';
+    if (m === 'mayorista') {
+      var pct = Math.min(100, Math.round(u / MIN * 100));
+      $('progressFill').style.width = pct + '%';
+      $('progressBar').setAttribute('aria-valuemax', MIN);
+      $('progressBar').setAttribute('aria-valuenow', Math.min(u, MIN));
+      var ok = u >= MIN;
+      pr.classList.toggle('ok', ok);
+      var falta = MIN - u;
+      $('progressText').textContent = ok
+        ? (u === MIN ? '¡Ya podés solicitar tu cotización mayorista!' : 'Cantidad mínima alcanzada.')
+        : 'Te ' + plural(falta, 'falta ', 'faltan ') + unidades(falta) + '.';
+      $('progressCount').textContent = ok ? unidades(u) + ' seleccionadas' : u + ' de ' + MIN + ' ' + plural(u, 'unidad seleccionada', 'unidades seleccionadas');
+      $('progressBar').setAttribute('aria-valuetext', $('progressCount').textContent);
+    }
+    var issue = quoteIssue();
+    if (state.step === 1) {
+      $('blockMsg').hidden = !issue || !items.length;
+      $('blockMsg').textContent = issue;
+      $('toStep2').setAttribute('aria-disabled', issue ? 'true' : 'false');
+      $('toStep2').classList.toggle('is-disabled', !!issue);
+    }
+    if (state.step > 1 && issue) { goStep(1); }
+    else if (state.step === 3) { renderPreview(); }
+  }
+  function goStep(n) {
+    state.step = n; saveUI();
+    [1, 2, 3].forEach(function (i) {
+      $('step' + i).hidden = i !== n;
+      $('footRow' + i).hidden = i !== n;
+    });
+    qsa('#steps li').forEach(function (li) {
+      var s = parseInt(li.getAttribute('data-step'), 10);
+      li.classList.toggle('on', s === n);
+      li.classList.toggle('done', s < n);
+      if (s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    $('blockMsg').hidden = true;
+    $('drawerBody').scrollTop = 0;
+    if (n === 1) renderDrawer();
+    if (n === 2) { fillForm(); renderMode(); }
+    if (n === 3) { resetSendState(); renderPreview(); }
+  }
+  function openDrawer(step) {
+    var s = step || state.step || 1;
+    if (s > 1 && quoteIssue()) s = 1;
+    if (s === 3 && !validateForm(false)) s = 2;
+    renderDrawer();
+    goStep(s);
+    openOverlay($('drawer'), 'drawer');
+    setTimeout(function () { $('drawer').querySelector('.drawer-head .icon-btn').focus(); }, 40);
+  }
+  function initDrawer() {
+    ['openQuote', 'mobileBar', 'footQuote'].forEach(function (id) {
+      $(id).addEventListener('click', function () { openDrawer(); });
+    });
+    qsa('[data-close-drawer]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var goto = b.getAttribute('data-goto');
+        closeOverlay('drawer');
+        if (goto) setTimeout(scrollToCatalog, 260);
+      });
+    });
+    $('qList').addEventListener('click', function (e) {
+      var d = e.target.closest('[data-del]');
+      if (d) removeItem(d.getAttribute('data-del'));
+    });
+    $('clearQuote').addEventListener('click', function () {
+      askConfirm('¿Vaciar tu solicitud?', 'Se quitarán todos los cristales seleccionados. Esta acción no se puede deshacer.', 'Vaciar solicitud', function () {
+        state.items = []; quoteChanged(); toast('Vaciaste tu solicitud.', 'info');
+      });
+    });
+    $('toStep2').addEventListener('click', function () {
+      var issue = quoteIssue();
+      if (issue) {
+        $('blockMsg').hidden = false; $('blockMsg').textContent = issue;
+        $('blockMsg').classList.remove('shake'); void $('blockMsg').offsetWidth; $('blockMsg').classList.add('shake');
+        if (!state.mode) { var ms = $('step1').querySelector('.mode-switch'); ms.classList.add('attn'); setTimeout(function () { ms.classList.remove('attn'); }, 1200); }
+        return;
+      }
+      goStep(2);
+      setTimeout(function () { $('fNombre').focus(); }, 60);
+    });
+    $('back1').addEventListener('click', function () { readForm(); goStep(1); });
+    $('toStep3').addEventListener('click', function () {
+      readForm();
+      if (quoteIssue()) { goStep(1); return; }
+      if (!validateForm(true)) return;
+      goStep(3);
+    });
+    $('back2').addEventListener('click', function () { goStep(2); });
+    $('step2').addEventListener('submit', function (e) { e.preventDefault(); $('toStep3').click(); });
+    $('newQuote').addEventListener('click', function () {
+      askConfirm('¿Iniciar una nueva cotización?', 'Se quitarán los cristales seleccionados y los datos cargados en esta sesión.', 'Iniciar nueva', function () {
+        state.items = []; state.form = {}; saveForm(); clearFormFields();
+        quoteChanged(); goStep(1);
+        toast('Listo, podés armar una nueva cotización.', 'info');
+      });
+    });
+    $('copyMsg').addEventListener('click', function () { doCopy(); });
+    $('sendWa').addEventListener('click', onSend);
+  }
+
+  /* --------------------------------------------------------- formulario */
+  var FIELDS = ['Nombre', 'Empresa', 'Cuit', 'Direccion', 'Localidad', 'Provincia', 'Cp', 'Transporte', 'Deposito', 'Comentarios'];
+  var RADIOS = { entrega: 'Entrega', embalaje: 'Embalaje', tmodo: 'Tmodo' };
+  var ENTREGA_TXT = { retiro: 'Retiro por fábrica', transporte: 'Envío por transporte', domicilio: 'Entrega a domicilio (mayorista)' };
+  var EMBALAJE_TXT = { granel: 'A granel (sin embalaje)', carton: 'Caja de cartón (costo adicional)', madera: 'Cajón de madera (costo adicional)' };
+  var TMODO_TXT = { deposito: 'Llevarlo al depósito del transporte (sin costo, desde Córdoba o Buenos Aires)', retira: 'El transporte retira por fábrica' };
+  function radioVal(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+  function entregaActual() {
+    var e = state.form.entrega || '';
+    if (e === 'domicilio' && state.mode !== 'mayorista') return '';
+    return e;
+  }
+  function renderEntrega() {
+    var e = entregaActual();
+    if (state.form.entrega === 'domicilio' && state.mode !== 'mayorista') {
+      state.form.entrega = '';
+      var r = document.querySelector('input[name="entrega"][value="domicilio"]'); if (r) r.checked = false;
+      saveForm();
+    }
+    $('optDomicilio').hidden = state.mode !== 'mayorista';
+    $('subRetiro').hidden = e !== 'retiro';
+    $('subTransporte').hidden = e !== 'transporte';
+    $('subDomicilio').hidden = e !== 'domicilio';
+    qsa('.opt-card').forEach(function (c) { c.classList.toggle('on', c.querySelector('input').checked); });
+    $('wrapDeposito').hidden = !(e === 'transporte' && radioVal('tmodo') === 'deposito');
+    if ($('wrapDeposito').hidden) setErr('Deposito', '');
+    if (e !== 'transporte') setErr('Transporte', '');
+  }
+  var touched = {};
+  function fillForm() {
+    FIELDS.forEach(function (k) {
+      var el = $('f' + k); var v = state.form[k.toLowerCase()];
+      if (v != null && el.value !== v) el.value = v;
+    });
+    $('cCount').textContent = $('fComentarios').value.length;
+    Object.keys(RADIOS).forEach(function (n) {
+      qsa('input[name="' + n + '"]').forEach(function (r) { r.checked = r.value === state.form[n]; });
+    });
+    renderEntrega();
+  }
+  function clearFormFields() {
+    FIELDS.forEach(function (k) { $('f' + k).value = ''; setErr(k, ''); });
+    qsa('#step2 input[type="radio"]').forEach(function (r) { r.checked = false; });
+    Object.keys(RADIOS).forEach(function (n) { setErr(RADIOS[n], ''); });
+    touched = {}; renderEntrega();
+  }
+  function readForm() {
+    FIELDS.forEach(function (k) { state.form[k.toLowerCase()] = $('f' + k).value; });
+    Object.keys(RADIOS).forEach(function (n) { state.form[n] = radioVal(n); });
+    saveForm();
+  }
+  function setErr(k, msg) {
+    var e = $('e' + k), f = $('f' + k);
+    if (e && !f) { e.textContent = msg; return; }
+    if (!e || !f) return;
+    e.textContent = msg;
+    f.classList.toggle('invalid', !!msg);
+    if (msg) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', 'e' + k); }
+    else { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }
+  }
+  var NAME_RE;
+  try { NAME_RE = new RegExp("^[\\p{L}][\\p{L}\\p{M}\\s'’.\\-]*$", 'u'); } catch (e) { NAME_RE = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'’.\-]*$/; }
+  function clean(s) { return String(s || '').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim(); }
+  function cuitDigits(v) { return String(v || '').replace(/[\s\-.]/g, ''); }
+  function cuitValid(v) {
+    var d = cuitDigits(v);
+    if (!/^\d{11}$/.test(d)) return false;
+    if (['20', '23', '24', '25', '26', '27', '30', '33', '34'].indexOf(d.slice(0, 2)) < 0) return false;
+    var w = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2], s = 0;
+    for (var i = 0; i < 10; i++) s += parseInt(d[i], 10) * w[i];
+    var dv = 11 - (s % 11);
+    if (dv === 11) dv = 0;
+    if (dv === 10) return false;
+    return dv === parseInt(d[10], 10);
+  }
+  function cuitFormat(v) { var d = cuitDigits(v); return /^\d{11}$/.test(d) ? d.slice(0, 2) + '-' + d.slice(2, 10) + '-' + d.slice(10) : v; }
+  function checkField(k) {
+    var v = $('f' + k) ? $('f' + k).value : '';
+    var c = clean(v);
+    switch (k) {
+      case 'Nombre':
+        if (!c) return 'Ingresá tu nombre y apellido.';
+        if (!NAME_RE.test(c)) return 'Usá solo letras, espacios, apóstrofes o guiones.';
+        if (c.length < 3) return 'Ingresá tu nombre y apellido completos.';
+        return '';
+      case 'Empresa':
+        if (state.mode !== 'mayorista') return '';
+        if (!c) return 'Ingresá el nombre de la empresa o comercio.';
+        if (c.length < 2) return 'El nombre de la empresa es demasiado corto.';
+        return '';
+      case 'Cuit':
+        var d = cuitDigits(v);
+        if (!d) return 'Ingresá tu CUIT/CUIL.';
+        if (/[^\d]/.test(d)) return 'El CUIT/CUIL solo puede tener números y guiones.';
+        if (d.length !== 11) return 'El CUIT/CUIL debe tener 11 números (tenés ' + d.length + ').';
+        if (!cuitValid(d)) return 'Ingresá un CUIT/CUIL válido. Revisá los números: el dígito verificador no coincide.';
+        return '';
+      case 'Direccion':
+        if (!c) return 'Ingresá la dirección de entrega.';
+        if (c.length < 4 || !/[0-9A-Za-zÀ-ÿ]/.test(c)) return 'Indicá una dirección más completa (calle y número, ruta y km o establecimiento).';
+        return '';
+      case 'Localidad':
+        if (!c) return 'Ingresá la localidad.';
+        if (c.length < 2) return 'Ingresá una localidad válida.';
+        return '';
+      case 'Provincia':
+        if (!c) return 'Elegí la provincia.';
+        return '';
+      case 'Entrega':
+        if (!radioVal('entrega') || (radioVal('entrega') === 'domicilio' && state.mode !== 'mayorista')) return 'Elegí cómo querés recibir tu pedido.';
+        return '';
+      case 'Embalaje':
+        if (radioVal('entrega') === 'retiro' && !radioVal('embalaje')) return 'Elegí si lo llevás a granel, en caja de cartón o en cajón de madera.';
+        return '';
+      case 'Tmodo':
+        if (radioVal('entrega') === 'transporte' && !radioVal('tmodo')) return 'Elegí cómo llega el pedido al transporte.';
+        return '';
+      case 'Transporte':
+        if (radioVal('entrega') === 'transporte' && !c) return 'Indicá el nombre del transporte o expreso.';
+        return '';
+      case 'Deposito':
+        if (radioVal('entrega') === 'transporte' && radioVal('tmodo') === 'deposito' && c.length < 4) return 'Indicá la dirección del depósito donde dejamos el paquete.';
+        return '';
+      case 'Cp':
+        if (!c) return '';
+        if (!/^[A-Za-z]?\d{4}[A-Za-z]{0,3}$/.test(c.replace(/\s/g, ''))) return 'Ingresá un código postal válido (por ejemplo 5000 o X5000ABC).';
+        return '';
+    }
+    return '';
+  }
+  function validateForm(show) {
+    readForm();
+    var first = null;
+    var ORDER = ['Nombre', 'Empresa', 'Cuit', 'Entrega', 'Embalaje', 'Tmodo', 'Transporte', 'Deposito', 'Direccion', 'Localidad', 'Provincia', 'Cp', 'Comentarios'];
+    ORDER.forEach(function (k) {
+      var m = checkField(k);
+      if (show) setErr(k, m);
+      if (m && !first) first = k;
+    });
+    if (first && show) {
+      var el = $('f' + first) || document.querySelector('#e' + first);
+      if (!$('f' + first)) { var grp = { Entrega: 'entrega', Embalaje: 'embalaje', Tmodo: 'tmodo' }[first]; el = document.querySelector('input[name="' + grp + '"]') || el; }
+      el.focus();
+      try { el.scrollIntoView({ block: 'center' }); } catch (e) { /* */ }
+      toast('Completá tus datos para continuar.', 'warn');
+    }
+    return !first;
+  }
+  function initForm() {
+    qsa('#step2 input[type="radio"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        readForm(); renderEntrega();
+        var k = RADIOS[r.name]; setErr(k, '');
+        if (r.name === 'entrega') { setErr('Embalaje', ''); setErr('Tmodo', ''); }
+      });
+    });
+    FIELDS.forEach(function (k) {
+      var el = $('f' + k);
+      el.addEventListener('blur', function () {
+        if (k === 'Cuit' && cuitValid(el.value)) el.value = cuitFormat(el.value);
+        if (k !== 'Comentarios' && k !== 'Provincia') {
+          var c = clean(el.value); if (c !== el.value && k !== 'Comentarios') el.value = c;
+        }
+        if (el.value || touched[k]) { touched[k] = true; setErr(k, checkField(k)); }
+        readForm();
+      });
+      el.addEventListener('input', function () {
+        if (k === 'Cuit') {
+          var raw = el.value.replace(/[^\d\-\s.]/g, '');
+          if (raw !== el.value) el.value = raw;
+        }
+        if (k === 'Comentarios') $('cCount').textContent = el.value.length;
+        if (touched[k] && $('e' + k) && $('e' + k).textContent) setErr(k, checkField(k));
+        readForm();
+      });
+      el.addEventListener('change', function () { if (k === 'Provincia') { touched[k] = true; setErr(k, checkField(k)); } readForm(); });
+      el.addEventListener('focus', function () {
+        // Mantiene el campo visible cuando se abre el teclado del celular
+        setTimeout(function () { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* */ } }, 300);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------ mensaje */
+  function cleanMulti(s) {
+    return String(s || '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '')
+      .split('\n').map(function (l) { return l.replace(/[ \t]+/g, ' ').trim(); }).join('\n')
+      .replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function buildMessage() {
+    var f = state.form;
+    var L = [];
+    var may = state.mode === 'mayorista';
+    L.push('*SOLICITUD DE COTIZACIÓN*');
+    L.push('');
+    L.push('¡Hola! Quisiera solicitar una cotización por los siguientes cristales para maquinaria agrícola.');
+    L.push('');
+    L.push('*TIPO DE CLIENTE*');
+    L.push(may ? 'Mayorista' : 'Particular');
+    L.push('');
+    L.push('*DATOS DEL CLIENTE*');
+    L.push('Nombre y apellido: ' + clean(f.nombre));
+    if (may) L.push('Empresa: ' + clean(f.empresa));
+    L.push('CUIT/CUIL: ' + cuitFormat(cuitDigits(f.cuit)));
+    L.push('');
+    var e = entregaActual();
+    L.push('*FORMA DE ENTREGA*');
+    L.push(ENTREGA_TXT[e] || '');
+    if (e === 'retiro') {
+      L.push('Embalaje: ' + (EMBALAJE_TXT[f.embalaje] || ''));
+      L.push('Quedo a la espera de la dirección y el horario de retiro.');
+    } else if (e === 'transporte') {
+      L.push('Modalidad: ' + (TMODO_TXT[f.tmodo] || ''));
+      L.push('Transporte: ' + clean(f.transporte));
+      if (f.tmodo === 'deposito') L.push('Dirección del depósito: ' + clean(f.deposito));
+      L.push('Embalaje: Caja de cartón (costo adicional)');
+      L.push('Flete: a cargo del cliente, se abona al transporte.');
+    } else if (e === 'domicilio') {
+      L.push('Entrega a coordinar. Entiendo que, según el destino, puede corresponder un porcentaje de flete.');
+    }
+    L.push('');
+    L.push('*DATOS DE ENTREGA*');
+    L.push('Dirección: ' + clean(f.direccion));
+    L.push('Localidad: ' + clean(f.localidad));
+    L.push('Provincia: ' + clean(f.provincia));
+    if (clean(f.cp)) L.push('Código postal: ' + clean(f.cp).toUpperCase());
+    L.push('');
+    L.push('*CRISTALES SOLICITADOS*');
+    state.items.forEach(function (it, i) {
+      var x = BY_ID[it.id]; var p = x.p;
+      L.push('');
+      L.push('*' + (i + 1) + '.* Código: ' + p.codigo);
+      L.push('Marca: ' + x.brand.nombre);
+      L.push('Descripción: ' + p.descripcion);
+      if (p.color) L.push('Color: ' + p.color);
+      if (p.codigoFabricante) L.push(p.codigoFabricante.etiqueta + ': ' + p.codigoFabricante.valor);
+      L.push('Cantidad: ' + it.qty);
+    });
+    L.push('');
+    L.push('*RESUMEN DE LA SOLICITUD*');
+    L.push('Cantidad de códigos seleccionados: ' + state.items.length);
+    L.push('Total de unidades: ' + totalUnits());
+    var com = cleanMulti(f.comentarios);
+    if (com) {
+      L.push('');
+      L.push('*COMENTARIOS ADICIONALES*');
+      L.push(com);
+    }
+    L.push('');
+    L.push('Muchas gracias. Quedo a la espera de la cotización.');
+    return L.join('\n');
+  }
+  var sendLock = false;
+  function resetSendState() {
+    sendLock = false;
+    $('sendWa').classList.remove('is-busy');
+    $('readyBox').classList.remove('sent');
+    $('readyTitle').textContent = 'Revisá tu solicitud antes de enviarla.';
+    $('readyText').textContent = 'Al presionar el botón se abrirá WhatsApp con este mensaje. Recordá enviarlo para que podamos preparar tu cotización.';
+  }
+  function renderPreview() {
+    var msg = buildMessage();
+    $('preview').textContent = msg;
+    var link = waLink(msg);
+    var long = link.length > MAX_URL;
+    $('longNote').hidden = !long;
+    $('sendWa').href = long ? waLink('') : link;
+    $('sendWaText').textContent = long ? 'Copiar solicitud y abrir WhatsApp' : 'Enviar solicitud de cotización por WhatsApp';
+    $('sendWa').setAttribute('data-long', long ? '1' : '0');
+  }
+  function onSend(e) {
+    if (sendLock) { e.preventDefault(); return; }
+    readForm();
+    var issue = quoteIssue();
+    if (issue) { e.preventDefault(); goStep(1); $('blockMsg').hidden = false; $('blockMsg').textContent = issue; return; }
+    if (!validateForm(false)) { e.preventDefault(); goStep(2); validateForm(true); return; }
+    renderPreview(); // asegura que el enlace refleje exactamente lo que se ve
+    var msg = buildMessage();
+    var long = $('sendWa').getAttribute('data-long') === '1';
+    if (long) { copyText(msg, true); }
+    // La navegación la hace el propio enlace (<a href>), sin ventanas emergentes.
+    sendLock = true;
+    $('sendWa').classList.add('is-busy');
+    setTimeout(function () { sendLock = false; $('sendWa').classList.remove('is-busy'); }, 3000);
+    $('readyBox').classList.add('sent');
+    $('readyTitle').textContent = 'Tu solicitud está lista. Completá el envío desde WhatsApp.';
+    $('readyText').textContent = long
+      ? 'Copiamos tu solicitud. Pegala en el chat de WhatsApp que se abrió y enviala para que podamos cotizar tus cristales.'
+      : 'Se abrió WhatsApp con los datos de tu solicitud. Recordá enviar el mensaje para que podamos preparar tu cotización. Tu selección queda guardada por si necesitás volver.';
+  }
+  function copyFallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) { /* */ }
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, quiet) {
+    function done(ok) {
+      if (ok) toast(quiet ? 'Copiamos tu solicitud. Pegala en WhatsApp y enviala.' : 'Solicitud copiada. Pegala en un chat de WhatsApp con nuestro número.', 'ok', 4200);
+      else {
+        toast('No pudimos copiar automáticamente. Mantené presionado el texto de la vista previa para copiarlo.', 'warn', 6000);
+        selectPreview();
+      }
+    }
+    var syncOk = copyFallback(text);
+    if (syncOk) { done(true); return; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  }
+  function selectPreview() {
+    try {
+      var r = document.createRange(); r.selectNodeContents($('preview'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch (e) { /* */ }
+  }
+  function doCopy() {
+    readForm();
+    if (quoteIssue() || !validateForm(false)) { toast('Completá tu solicitud antes de copiarla.', 'warn'); return; }
+    copyText(buildMessage(), false);
+  }
+
+  /* ---------------------------------------------------------- flotante */
+  function initFab() {
+    $('fabBubbleText').textContent = CFG.burbujaWhatsapp || '¿Necesitás ayuda? Escribinos.';
+    var closed = SS && SS.getItem('agrocristal.burbuja') === '0';
+    function hide(remember) {
+      var b = $('fabBubble');
+      b.classList.remove('in');
+      setTimeout(function () { b.hidden = true; }, 250);
+      if (remember && SS) try { SS.setItem('agrocristal.burbuja', '0'); } catch (e) { /* */ }
+    }
+    if (!closed) {
+      setTimeout(function () {
+        if (overlays.length) return;
+        var b = $('fabBubble'); b.hidden = false;
+        requestAnimationFrame(function () { b.classList.add('in'); });
+        setTimeout(function () { hide(false); }, 12000);
+      }, 1800);
+    }
+    $('fabBubbleClose').addEventListener('click', function () { hide(true); });
+    $('fabBtn').addEventListener('click', function () { hide(true); });
+  }
+
+  /* ---------------------------------------------------- header compacto */
+  function initHeader() {
+    var top = document.querySelector('.top');
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { top.classList.toggle('scrolled', window.pageYOffset > 40); ticking = false; });
+    }, { passive: true });
+  }
+
+  /* --------------------------------------------- volver desde WhatsApp */
+  function initVisibility() {
+    // Al volver desde WhatsApp u otra pestaña, se recarga la selección por si cambió en otra pestaña.
+    window.addEventListener('storage', function (e) {
+      if (e.key !== KEY_QUOTE) return;
+      state.items = []; state.mode = null;
+      loadQuoteOnly();
+      renderMode(); renderBadges(); renderDrawer(); refreshCardsState();
+    });
+  }
+  function loadQuoteOnly() {
+    var saved = readJSON(LS, KEY_QUOTE);
+    if (!saved) return;
+    if (saved.mode === 'particular' || saved.mode === 'mayorista') state.mode = saved.mode;
+    (saved.items || []).forEach(function (it) {
+      var q = parseInt(it && it.qty, 10);
+      if (it && BY_ID[it.id] && q >= 1) state.items.push({ id: it.id, qty: Math.min(q, MAX_QTY) });
+    });
+  }
+
+  /* -------------------------------------------------------------- init */
+  loadState();
+  initStatic();
+  renderBrands();
+  initFilters();
+  initMode();
+  initDrawer();
+  initForm();
+  initFab();
+  initHeader();
+  initVisibility();
+  fillForm();
+  renderMode();
+  renderBadges();
+  applyFilters();
+  renderDrawer();
+  document.documentElement.classList.add('ag-on');
+
+  // Exposición mínima para pruebas automáticas (sin datos personales).
+  window.__AG_TEST__ = { buildMessage: buildMessage, cuitValid: cuitValid };
+})();

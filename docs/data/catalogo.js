@@ -1,0 +1,5826 @@
+/*
+ * AGROCRISTAL — Catálogo público de cristales
+ * Contiene únicamente información pública. Ver LEEME.md > "Cómo actualizar el catálogo".
+ */
+window.AGROCRISTAL_CATALOGO = {
+ "version": "9f7b5ed0",
+ "marcas": [
+ {
+  "id": "agrinar",
+  "nombre": "AGRINAR",
+  "logo": "assets/marcas/agrinar.webp",
+  "fondoLogo": "claro",
+  "orden": 13
+ },
+ {
+  "id": "bobcat",
+  "nombre": "BOBCAT",
+  "logo": "assets/marcas/bobcat.webp",
+  "fondoLogo": "claro",
+  "orden": 19
+ },
+ {
+  "id": "caiman",
+  "nombre": "CAIMAN",
+  "logo": "assets/marcas/caiman.webp",
+  "fondoLogo": "claro",
+  "orden": 12
+ },
+ {
+  "id": "case-ih",
+  "nombre": "CASE IH",
+  "logo": "assets/marcas/case-ih.webp",
+  "fondoLogo": "claro",
+  "orden": 2
+ },
+ {
+  "id": "caterpillar",
+  "nombre": "CATERPILLAR",
+  "logo": "assets/marcas/caterpillar.webp",
+  "fondoLogo": "claro",
+  "orden": 6
+ },
+ {
+  "id": "cukurova",
+  "nombre": "CUKUROVA",
+  "logo": "assets/marcas/cukurova.webp",
+  "fondoLogo": "claro",
+  "orden": 24
+ },
+ {
+  "id": "hamm",
+  "nombre": "HAMM",
+  "logo": "assets/marcas/hamm.webp",
+  "fondoLogo": "claro",
+  "orden": 22
+ },
+ {
+  "id": "hidromek",
+  "nombre": "HIDROMEK",
+  "logo": "assets/marcas/hidromek.webp",
+  "fondoLogo": "claro",
+  "orden": 23
+ },
+ {
+  "id": "hitachi",
+  "nombre": "HITACHI",
+  "logo": "assets/marcas/hitachi.webp",
+  "fondoLogo": "claro",
+  "orden": 15
+ },
+ {
+  "id": "hyundai",
+  "nombre": "HYUNDAI",
+  "logo": "assets/marcas/hyundai.webp",
+  "fondoLogo": "claro",
+  "orden": 11
+ },
+ {
+  "id": "jcb",
+  "nombre": "JCB",
+  "logo": "assets/marcas/jcb.webp",
+  "fondoLogo": "claro",
+  "orden": 10
+ },
+ {
+  "id": "komatsu",
+  "nombre": "KOMATSU",
+  "logo": "assets/marcas/komatsu.webp",
+  "fondoLogo": "claro",
+  "orden": 9
+ },
+ {
+  "id": "liebherr",
+  "nombre": "LIEBHERR",
+  "logo": "assets/marcas/liebherr.webp",
+  "fondoLogo": "claro",
+  "orden": 16
+ },
+ {
+  "id": "liugong",
+  "nombre": "LIUGONG",
+  "logo": "assets/marcas/liugong.webp",
+  "fondoLogo": "claro",
+  "orden": 18
+ },
+ {
+  "id": "massey-ferguson",
+  "nombre": "MASSEY FERGUSON",
+  "logo": "assets/marcas/massey-ferguson.webp",
+  "fondoLogo": "claro",
+  "orden": 4
+ },
+ {
+  "id": "metalfor",
+  "nombre": "METALFOR",
+  "logo": "assets/marcas/metalfor.webp",
+  "fondoLogo": "claro",
+  "orden": 7
+ },
+ {
+  "id": "new-holland",
+  "nombre": "NEW HOLLAND",
+  "logo": "assets/marcas/new-holland.webp",
+  "fondoLogo": "claro",
+  "orden": 1
+ },
+ {
+  "id": "pauny",
+  "nombre": "PAUNY",
+  "logo": "assets/marcas/pauny.webp",
+  "fondoLogo": "claro",
+  "orden": 3
+ },
+ {
+  "id": "pla",
+  "nombre": "PLA",
+  "logo": "assets/marcas/pla.webp",
+  "fondoLogo": "claro",
+  "orden": 8
+ },
+ {
+  "id": "terex",
+  "nombre": "TEREX",
+  "logo": "assets/marcas/terex.webp",
+  "fondoLogo": "claro",
+  "orden": 21
+ },
+ {
+  "id": "valtra",
+  "nombre": "VALTRA",
+  "logo": "assets/marcas/valtra.webp",
+  "fondoLogo": "claro",
+  "orden": 5
+ },
+ {
+  "id": "volvo",
+  "nombre": "VOLVO",
+  "logo": "assets/marcas/volvo.webp",
+  "fondoLogo": "claro",
+  "orden": 14
+ },
+ {
+  "id": "xcmg",
+  "nombre": "XCMG",
+  "logo": "assets/marcas/xcmg.webp",
+  "fondoLogo": "claro",
+  "orden": 17
+ },
+ {
+  "id": "zanello",
+  "nombre": "ZANELLO",
+  "logo": "assets/marcas/zanello.webp",
+  "fondoLogo": "claro",
+  "orden": 20
+ }
+],
+ "cristales": [
+ {
+  "id": "caiman-60065",
+  "marca": "caiman",
+  "codigo": "60065",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda - CAIMAN AUTOPROPULSADO X-TASIS PPA-4651",
+  "medidas": "1405 × 1537 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "24408"
+  },
+  "imagen": {
+   "archivo": "cr-a1368d2dfa89.webp",
+   "ancho": 384,
+   "alto": 400
+  }
+ },
+ {
+  "id": "caiman-60066",
+  "marca": "caiman",
+  "codigo": "60066",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha - CAIMAN AUTOPROPULSADO X-TASIS PPA-4652",
+  "medidas": "1405 × 1537 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "24409"
+  },
+  "imagen": {
+   "archivo": "cr-98c85cf77a60.webp",
+   "ancho": 389,
+   "alto": 404
+  }
+ },
+ {
+  "id": "caiman-60186",
+  "marca": "caiman",
+  "codigo": "60186",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha - CAIMAN SOFTLINE",
+  "agujeros": "9",
+  "medidas": "860 × 1504 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "15350"
+  },
+  "imagen": {
+   "archivo": "cr-9bc0a1393dec.webp",
+   "ancho": 400,
+   "alto": 387
+  }
+ },
+ {
+  "id": "caiman-60187",
+  "marca": "caiman",
+  "codigo": "60187",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda - CAIMAN SOFTLINE",
+  "agujeros": "9",
+  "medidas": "858 × 1504 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "15349"
+  },
+  "imagen": {
+   "archivo": "cr-b9655135db0b.webp",
+   "ancho": 406,
+   "alto": 387
+  }
+ },
+ {
+  "id": "caiman-60176",
+  "marca": "caiman",
+  "codigo": "60176",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete derecha - CAIMAN AUTOPROPULSADO 3228/25",
+  "agujeros": "5",
+  "medidas": "481 × 906 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "15356"
+  },
+  "imagen": {
+   "archivo": "cr-910825920e4e.webp",
+   "ancho": 362,
+   "alto": 406
+  }
+ },
+ {
+  "id": "caiman-60177",
+  "marca": "caiman",
+  "codigo": "60177",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete izquierda - CAIMAN AUTOPROPULSADO 3228/25",
+  "agujeros": "5",
+  "medidas": "481 × 906 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "15355"
+  },
+  "imagen": {
+   "archivo": "cr-baa479719a1a.webp",
+   "ancho": 405,
+   "alto": 405
+  }
+ },
+ {
+  "id": "caiman-60752",
+  "marca": "caiman",
+  "codigo": "60752",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete delantera derecha - CAIMAN AUTOPROPULSADO X-TASIS PPA-4654",
+  "medidas": "443 × 480 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "24411"
+  },
+  "imagen": {
+   "archivo": "cr-b20ea9219ca8.webp",
+   "ancho": 468,
+   "alto": 376
+  }
+ },
+ {
+  "id": "caiman-60753",
+  "marca": "caiman",
+  "codigo": "60753",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete delantera izquierda - CAIMAN AUTOPROPULSADO X-TASIS PPA-4653",
+  "medidas": "443 × 480 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "24410"
+  },
+  "imagen": {
+   "archivo": "cr-5887b97138d1.webp",
+   "ancho": 436,
+   "alto": 376
+  }
+ },
+ {
+  "id": "caiman-60189",
+  "marca": "caiman",
+  "codigo": "60189",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - CAIMAN AUTOPROPULSADO 3228/25",
+  "agujeros": "4",
+  "medidas": "817 × 1123 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "15351"
+  },
+  "imagen": {
+   "archivo": "cr-64c21bdd3d94.webp",
+   "ancho": 430,
+   "alto": 377
+  }
+ },
+ {
+  "id": "caiman-60797",
+  "marca": "caiman",
+  "codigo": "60797",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado - CAIMAN AUTOPROPULSADO X-TASIS 4648 ACÚSTICO",
+  "medidas": "1028 × 1400 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "24406"
+  },
+  "imagen": {
+   "archivo": "cr-8b74462b5550.webp",
+   "ancho": 515,
+   "alto": 386
+  }
+ },
+ {
+  "id": "caiman-60796",
+  "marca": "caiman",
+  "codigo": "60796",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta - CAIMAN AUTOPROPULSADO X-TASIS 4650 ACÚSTICO",
+  "medidas": "805 × 1392 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "24407"
+  },
+  "imagen": {
+   "archivo": "cr-5aa1bba915ac.webp",
+   "ancho": 558,
+   "alto": 386
+  }
+ },
+ {
+  "id": "caiman-62567",
+  "marca": "caiman",
+  "codigo": "62567",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta - CAIMAN SOFTLINE",
+  "agujeros": "4",
+  "medidas": "858 × 1160 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "15357"
+  },
+  "imagen": {
+   "archivo": "cr-5eb39d258717.webp",
+   "ancho": 602,
+   "alto": 394
+  }
+ },
+ {
+  "id": "caiman-62448",
+  "marca": "caiman",
+  "codigo": "62448",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera MÓVIL derecha - CAIMAN",
+  "agujeros": "3",
+  "medidas": "289 × 886 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "15346"
+  },
+  "imagen": {
+   "archivo": "cr-69a7e8a17813.webp",
+   "ancho": 602,
+   "alto": 394
+  }
+ },
+ {
+  "id": "caiman-62449",
+  "marca": "caiman",
+  "codigo": "62449",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera MÓVIL izquierda - CAIMAN",
+  "agujeros": "3",
+  "medidas": "289 × 886 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código CAIMAN",
+   "valor": "15347"
+  },
+  "imagen": {
+   "archivo": "cr-1fb221e46026.webp",
+   "ancho": 602,
+   "alto": 394
+  }
+ },
+ {
+  "id": "metalfor-60051-gris",
+  "marca": "metalfor",
+  "codigo": "60051",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda METALFOR PULVERIZADORA M3200 -ART",
+  "color": "Gris",
+  "agujeros": "9",
+  "medidas": "1147 × 1432 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "206145161"
+  },
+  "imagen": {
+   "archivo": "cr-0539f12b04c5.webp",
+   "ancho": 560,
+   "alto": 373
+  }
+ },
+ {
+  "id": "metalfor-60052-gris",
+  "marca": "metalfor",
+  "codigo": "60052",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha METALFOR PULVERIZADORA M3200 -ART",
+  "color": "Gris",
+  "agujeros": "9",
+  "medidas": "1147 × 1432 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "206145162"
+  },
+  "imagen": {
+   "archivo": "cr-5c1289896e67.webp",
+   "ancho": 444,
+   "alto": 376
+  }
+ },
+ {
+  "id": "metalfor-62495-verde",
+  "marca": "metalfor",
+  "codigo": "62495",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda METALFOR CABINA X70",
+  "color": "Verde",
+  "agujeros": "9",
+  "medidas": "1269 × 1543 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB060106"
+  },
+  "imagen": {
+   "archivo": "cr-b4f70b32a2dc.webp",
+   "ancho": 599,
+   "alto": 383
+  }
+ },
+ {
+  "id": "metalfor-69493-verde",
+  "marca": "metalfor",
+  "codigo": "69493",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda METALFOR FUMIGADORA",
+  "color": "Verde",
+  "agujeros": "9",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040051"
+  },
+  "imagen": {
+   "archivo": "cr-4e57b0c657a0.webp",
+   "ancho": 547,
+   "alto": 389
+  }
+ },
+ {
+  "id": "metalfor-69493-gris",
+  "marca": "metalfor",
+  "codigo": "69493",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda METALFOR FUMIGADORA",
+  "color": "Gris",
+  "agujeros": "9",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040051"
+  },
+  "imagen": {
+   "archivo": "cr-4e57b0c657a0.webp",
+   "ancho": 547,
+   "alto": 389
+  }
+ },
+ {
+  "id": "metalfor-62496-verde",
+  "marca": "metalfor",
+  "codigo": "62496",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete derecha METALFOR CABINA X70",
+  "color": "Verde",
+  "agujeros": "5",
+  "medidas": "1235 × 831 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB060107"
+  },
+  "imagen": {
+   "archivo": "cr-037646c1bc10.webp",
+   "ancho": 574,
+   "alto": 383
+  }
+ },
+ {
+  "id": "metalfor-63004-verde",
+  "marca": "metalfor",
+  "codigo": "63004",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado para METALFOR CABINA X70",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB060109"
+  },
+  "imagen": {
+   "archivo": "cr-89b6d6808e14.webp",
+   "ancho": 514,
+   "alto": 374
+  }
+ },
+ {
+  "id": "metalfor-60056-gris",
+  "marca": "metalfor",
+  "codigo": "60056",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado METALFOR",
+  "color": "Gris",
+  "agujeros": "4",
+  "medidas": "1369 × 939 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "206220351"
+  },
+  "imagen": {
+   "archivo": "cr-d531d062cdc7.webp",
+   "ancho": 528,
+   "alto": 385
+  }
+ },
+ {
+  "id": "metalfor-60059-gris",
+  "marca": "metalfor",
+  "codigo": "60059",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado METALFOR",
+  "color": "Gris",
+  "medidas": "1020 × 501 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "206220102"
+  },
+  "imagen": {
+   "archivo": "cr-e5f7b3b89af8.webp",
+   "ancho": 581,
+   "alto": 388
+  }
+ },
+ {
+  "id": "metalfor-60655-gris-claro",
+  "marca": "metalfor",
+  "codigo": "60655",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado METALFOR PULVERIZADORA M3200 Art",
+  "color": "Gris claro",
+  "medidas": "1510 × 1405 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "2061451"
+  },
+  "imagen": {
+   "archivo": "cr-d558ae60e07b.webp",
+   "ancho": 511,
+   "alto": 380
+  }
+ },
+ {
+  "id": "metalfor-60674-verde",
+  "marca": "metalfor",
+  "codigo": "60674",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado METALFOR FUMIGADORA",
+  "color": "Verde",
+  "medidas": "1688 × 917 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040054"
+  },
+  "imagen": {
+   "archivo": "cr-d3bb4fc86a4e.webp",
+   "ancho": 546,
+   "alto": 375
+  }
+ },
+ {
+  "id": "metalfor-60674-gris-claro",
+  "marca": "metalfor",
+  "codigo": "60674",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado METALFOR FUMIGADORA",
+  "color": "Gris claro",
+  "medidas": "1688 × 917 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040054"
+  },
+  "imagen": {
+   "archivo": "cr-d3bb4fc86a4e.webp",
+   "ancho": 546,
+   "alto": 375
+  }
+ },
+ {
+  "id": "metalfor-63004-degrade",
+  "marca": "metalfor",
+  "codigo": "63004",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado para METALFOR CABINA X70",
+  "color": "Degradé",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB060109"
+  },
+  "imagen": {
+   "archivo": "cr-89b6d6808e14.webp",
+   "ancho": 514,
+   "alto": 374
+  }
+ },
+ {
+  "id": "metalfor-62499-verde",
+  "marca": "metalfor",
+  "codigo": "62499",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta METALFOR CABINA X70",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB060139"
+  },
+  "imagen": {
+   "archivo": "cr-e7603decdaa8.webp",
+   "ancho": 564,
+   "alto": 381
+  }
+ },
+ {
+  "id": "metalfor-60469-gris",
+  "marca": "metalfor",
+  "codigo": "60469",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta METALFOR",
+  "color": "Gris",
+  "medidas": "798 × 80 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "206220108"
+  },
+  "imagen": {
+   "archivo": "cr-3c6fc3553945.webp",
+   "ancho": 550,
+   "alto": 321
+  }
+ },
+ {
+  "id": "metalfor-6440-gris",
+  "marca": "metalfor",
+  "codigo": "6440",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta METALFOR PULVERIZADORA M3200 ART",
+  "color": "Gris",
+  "medidas": "1250 × 210 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "206220110"
+  },
+  "imagen": {
+   "archivo": "cr-a87990469dcb.webp",
+   "ancho": 519,
+   "alto": 391
+  }
+ },
+ {
+  "id": "metalfor-16865-gris",
+  "marca": "metalfor",
+  "codigo": "16865",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral METALFOR FUTURA 2500 AB",
+  "color": "Gris",
+  "medidas": "479 × 559 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "206220284"
+  },
+  "imagen": {
+   "archivo": "cr-a72074a8f0d5.webp",
+   "ancho": 488,
+   "alto": 389
+  }
+ },
+ {
+  "id": "metalfor-60677-verde",
+  "marca": "metalfor",
+  "codigo": "60677",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera FIJA izquierda METALFOR FUMIGADORA",
+  "color": "Verde",
+  "medidas": "742 × 700 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040052"
+  },
+  "imagen": {
+   "archivo": "cr-ce15e2ea0ac6.webp",
+   "ancho": 490,
+   "alto": 373
+  }
+ },
+ {
+  "id": "metalfor-60677-gris-claro",
+  "marca": "metalfor",
+  "codigo": "60677",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera FIJA izquierda METALFOR FUMIGADORA",
+  "color": "Gris claro",
+  "medidas": "742 × 700 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040052"
+  },
+  "imagen": {
+   "archivo": "cr-ce15e2ea0ac6.webp",
+   "ancho": 490,
+   "alto": 373
+  }
+ },
+ {
+  "id": "metalfor-62497-verde",
+  "marca": "metalfor",
+  "codigo": "62497",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral METALFOR CABINA X70",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB060122"
+  },
+  "imagen": {
+   "archivo": "cr-a518a9b205c8.webp",
+   "ancho": 597,
+   "alto": 393
+  }
+ },
+ {
+  "id": "metalfor-62498-verde",
+  "marca": "metalfor",
+  "codigo": "62498",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha FIJA METALFOR CABINA X70",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB060111"
+  },
+  "imagen": {
+   "archivo": "cr-92cdb0fe5d0d.webp",
+   "ancho": 604,
+   "alto": 388
+  }
+ },
+ {
+  "id": "metalfor-62470-incoloro",
+  "marca": "metalfor",
+  "codigo": "62470",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral FIJA METALFOR TOLVA",
+  "color": "Incoloro",
+  "agujeros": "6",
+  "medidas": "900 × 445 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "C040501356"
+  },
+  "imagen": {
+   "archivo": "cr-d95b57edd64e.webp",
+   "ancho": 583,
+   "alto": 385
+  }
+ },
+ {
+  "id": "metalfor-69494-verde",
+  "marca": "metalfor",
+  "codigo": "69494",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha METALFOR FUMIGADORA superior",
+  "color": "Verde",
+  "agujeros": "6",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040057"
+  },
+  "imagen": {
+   "archivo": "cr-618b9434f6e5.webp",
+   "ancho": 410,
+   "alto": 395
+  }
+ },
+ {
+  "id": "metalfor-69494-gris",
+  "marca": "metalfor",
+  "codigo": "69494",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha METALFOR FUMIGADORA superior",
+  "color": "Gris",
+  "agujeros": "6",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040057"
+  },
+  "imagen": {
+   "archivo": "cr-618b9434f6e5.webp",
+   "ancho": 410,
+   "alto": 395
+  }
+ },
+ {
+  "id": "metalfor-69694-gris",
+  "marca": "metalfor",
+  "codigo": "69694",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha METALFOR FUTURA 2500 AB POSTERIOR",
+  "color": "Gris",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "206220105"
+  },
+  "imagen": {
+   "archivo": "cr-3270e75fc9e7.webp",
+   "ancho": 493,
+   "alto": 388
+  }
+ },
+ {
+  "id": "metalfor-69888-gris",
+  "marca": "metalfor",
+  "codigo": "69888",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha METALFOR 7030",
+  "color": "Gris",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB050039"
+  },
+  "imagen": {
+   "archivo": "cr-04107b4a0d1b.webp",
+   "ancho": 417,
+   "alto": 388
+  }
+ },
+ {
+  "id": "metalfor-69947-gris",
+  "marca": "metalfor",
+  "codigo": "69947",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda METALFOR 7030",
+  "color": "Gris",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB050038"
+  },
+  "imagen": {
+   "archivo": "cr-aabfaa61050a.webp",
+   "ancho": 440,
+   "alto": 388
+  }
+ },
+ {
+  "id": "metalfor-2203604-incoloro",
+  "marca": "metalfor",
+  "codigo": "2203604",
+  "tipo": "Otros cristales",
+  "descripcion": "Cristal METALFOR - INSPECCION TAPA TOLVA",
+  "color": "Incoloro",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "C010501131"
+  },
+  "imagen": {
+   "archivo": "cr-818061b31ae4.webp",
+   "ancho": 542,
+   "alto": 375
+  }
+ },
+ {
+  "id": "metalfor-60675-verde",
+  "marca": "metalfor",
+  "codigo": "60675",
+  "tipo": "Otros cristales",
+  "descripcion": "Cristal FRONTAL inferior izquierda METALFOR FUMIGADORA",
+  "color": "Verde",
+  "medidas": "507 × 545 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040056"
+  },
+  "imagen": {
+   "archivo": "cr-59a7e36aa6b0.webp",
+   "ancho": 458,
+   "alto": 389
+  }
+ },
+ {
+  "id": "metalfor-60675-gris-claro",
+  "marca": "metalfor",
+  "codigo": "60675",
+  "tipo": "Otros cristales",
+  "descripcion": "Cristal FRONTAL inferior izquierda METALFOR FUMIGADORA",
+  "color": "Gris claro",
+  "medidas": "507 × 545 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040056"
+  },
+  "imagen": {
+   "archivo": "cr-59a7e36aa6b0.webp",
+   "ancho": 458,
+   "alto": 389
+  }
+ },
+ {
+  "id": "metalfor-60676-verde",
+  "marca": "metalfor",
+  "codigo": "60676",
+  "tipo": "Otros cristales",
+  "descripcion": "Cristal FRONTAL inferior derecha METALFOR FUMIGADORA",
+  "color": "Verde",
+  "medidas": "507 × 545 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040055"
+  },
+  "imagen": {
+   "archivo": "cr-f670fa0c4db0.webp",
+   "ancho": 460,
+   "alto": 389
+  }
+ },
+ {
+  "id": "metalfor-60676-gris-claro",
+  "marca": "metalfor",
+  "codigo": "60676",
+  "tipo": "Otros cristales",
+  "descripcion": "Cristal FRONTAL inferior derecha METALFOR FUMIGADORA",
+  "color": "Gris claro",
+  "medidas": "507 × 545 mm",
+  "codigoFabricante": {
+   "etiqueta": "Código METALFOR",
+   "valor": "CAB040055"
+  },
+  "imagen": {
+   "archivo": "cr-f670fa0c4db0.webp",
+   "ancho": 460,
+   "alto": 389
+  }
+ },
+ {
+  "id": "pla-60450-verde",
+  "marca": "pla",
+  "codigo": "60450",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha PLA FUMIGADORA M174",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código PLA",
+   "valor": "601051104 / 37453"
+  },
+  "imagen": {
+   "archivo": "cr-ed80fb1fc732.webp",
+   "ancho": 576,
+   "alto": 382
+  }
+ },
+ {
+  "id": "pla-60451-verde",
+  "marca": "pla",
+  "codigo": "60451",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda PLA FUMIGADORA M173",
+  "color": "Verde",
+  "agujeros": "8",
+  "codigoFabricante": {
+   "etiqueta": "Código PLA",
+   "valor": "601051103 / 37452"
+  },
+  "imagen": {
+   "archivo": "cr-3fd5aadcb44d.webp",
+   "ancho": 505,
+   "alto": 382
+  }
+ },
+ {
+  "id": "pla-60766-verde",
+  "marca": "pla",
+  "codigo": "60766",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado para PLA FUMIGADORA MOTOR DELANTERO",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código PLA",
+   "valor": "39932"
+  },
+  "imagen": {
+   "archivo": "cr-28c44e287ba9.webp",
+   "ancho": 529,
+   "alto": 387
+  }
+ },
+ {
+  "id": "pla-60749-verde",
+  "marca": "pla",
+  "codigo": "60749",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado PLA FUMIGADORA M175",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código PLA",
+   "valor": "601051105 / 37448"
+  },
+  "imagen": {
+   "archivo": "cr-bfa6f79c9d0f.webp",
+   "ancho": 380,
+   "alto": 403
+  }
+ },
+ {
+  "id": "pla-60448-verde",
+  "marca": "pla",
+  "codigo": "60448",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta PLA FUMIGADORA M176",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código PLA",
+   "valor": "601051106 / 37449"
+  },
+  "imagen": {
+   "archivo": "cr-1b9d39806a29.webp",
+   "ancho": 496,
+   "alto": 385
+  }
+ },
+ {
+  "id": "pla-60449-verde",
+  "marca": "pla",
+  "codigo": "60449",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera FIJA PLA FUMIGADORA M177",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código PLA",
+   "valor": "601051107 / 37450"
+  },
+  "imagen": {
+   "archivo": "cr-d6e10880b1e1.webp",
+   "ancho": 572,
+   "alto": 382
+  }
+ },
+ {
+  "id": "pla-60454-verde",
+  "marca": "pla",
+  "codigo": "60454",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera FIJA derecha PLA FUMIGADORA M177",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código PLA",
+   "valor": "601051117 / 37451"
+  },
+  "imagen": {
+   "archivo": "cr-007af1fceee6.webp",
+   "ancho": 596,
+   "alto": 381
+  }
+ },
+ {
+  "id": "massey-ferguson-62573-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62573",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha MASSEY-FERGUSON",
+  "color": "Gris",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-e22b201bd3a4.webp",
+   "ancho": 274,
+   "alto": 404
+  }
+ },
+ {
+  "id": "massey-ferguson-60481-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60481",
+  "tipo": "Puertas",
+  "descripcion": "Lateral MASSEY FERGUSON 630 - inferior Puerta",
+  "color": "Gris",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-bf5d7879c563.webp",
+   "ancho": 413,
+   "alto": 397
+  }
+ },
+ {
+  "id": "massey-ferguson-60529-bronce",
+  "marca": "massey-ferguson",
+  "codigo": "60529",
+  "tipo": "Puertas",
+  "descripcion": "Puerta MASSEY FERGUSON 5650 143",
+  "color": "Bronce",
+  "agujeros": "7",
+  "imagen": {
+   "archivo": "cr-9718b92cc8c9.webp",
+   "ancho": 419,
+   "alto": 387
+  }
+ },
+ {
+  "id": "massey-ferguson-60536-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60536",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda MASSEY-FERGUSON",
+  "color": "Gris",
+  "agujeros": "10",
+  "imagen": {
+   "archivo": "cr-45f716a1b430.webp",
+   "ancho": 406,
+   "alto": 398
+  }
+ },
+ {
+  "id": "massey-ferguson-60558-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60558",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda MASSEY FERGUSON TRACTOR 4283/4299 - T021656",
+  "color": "Gris",
+  "agujeros": "10",
+  "imagen": {
+   "archivo": "cr-189719348d5c.webp",
+   "ancho": 447,
+   "alto": 373
+  }
+ },
+ {
+  "id": "massey-ferguson-60566-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60566",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha MASSEY FERGUSON TRACTOR 4283/4299 - T021657",
+  "color": "Gris",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-88cfb1ca06e7.webp",
+   "ancho": 462,
+   "alto": 373
+  }
+ },
+ {
+  "id": "massey-ferguson-62390-incoloro",
+  "marca": "massey-ferguson",
+  "codigo": "62390",
+  "tipo": "Puertas",
+  "descripcion": "Puerta móvil MASSEY FERGUSON 5650",
+  "color": "Incoloro",
+  "agujeros": "12",
+  "imagen": {
+   "archivo": "cr-a2b4dab0fa60.webp",
+   "ancho": 407,
+   "alto": 401
+  }
+ },
+ {
+  "id": "massey-ferguson-62486-verde",
+  "marca": "massey-ferguson",
+  "codigo": "62486",
+  "tipo": "Puertas",
+  "descripcion": "Puerta MASSEY FERGUSON 4297",
+  "color": "Verde",
+  "agujeros": "7",
+  "imagen": {
+   "archivo": "cr-b53831540153.webp",
+   "ancho": 355,
+   "alto": 404
+  }
+ },
+ {
+  "id": "massey-ferguson-62458-verde",
+  "marca": "massey-ferguson",
+  "codigo": "62458",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete móvil PLAN MASSEY FERGUSON 299 G.O",
+  "color": "Verde",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-613faaeb7233.webp",
+   "ancho": 477,
+   "alto": 373
+  }
+ },
+ {
+  "id": "massey-ferguson-60517-bronce",
+  "marca": "massey-ferguson",
+  "codigo": "60517",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado MASSEY FERGUSON 1465-1680 - BADEN 083",
+  "color": "Bronce",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-b4ab173a4708.webp",
+   "ancho": 457,
+   "alto": 373
+  }
+ },
+ {
+  "id": "massey-ferguson-60600-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60600",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado MASSEY FERGUSON 292",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-44d3665e774a.webp",
+   "ancho": 540,
+   "alto": 384
+  }
+ },
+ {
+  "id": "massey-ferguson-62427-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62427",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado MASSEY FERGUSON 292/297 trasero - DEUTZ 6110",
+  "color": "Gris",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-882c5c2294ad.webp",
+   "ancho": 473,
+   "alto": 373
+  }
+ },
+ {
+  "id": "massey-ferguson-62457-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62457",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado MASSEY FERGUSON 4283 - T0303128",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-9df19b3b19a8.webp",
+   "ancho": 491,
+   "alto": 397
+  }
+ },
+ {
+  "id": "massey-ferguson-62477-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62477",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado MASSEY FERGUSON 4299",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-16cc2d100833.webp",
+   "ancho": 558,
+   "alto": 385
+  }
+ },
+ {
+  "id": "massey-ferguson-60568-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60568",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta MASSEY-FERGUSON - T000131",
+  "color": "Gris",
+  "agujeros": "7",
+  "imagen": {
+   "archivo": "cr-b0a450ba7f8f.webp",
+   "ancho": 454,
+   "alto": 393
+  }
+ },
+ {
+  "id": "massey-ferguson-62456-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62456",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta MASSEY FERGUSON 4283 - T023703",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-ba87c3932f19.webp",
+   "ancho": 483,
+   "alto": 397
+  }
+ },
+ {
+  "id": "massey-ferguson-62480-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62480",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta MASSEY FERGUSON 4299",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-d7fdde4ac656.webp",
+   "ancho": 540,
+   "alto": 385
+  }
+ },
+ {
+  "id": "massey-ferguson-62586-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62586",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral superior MASSEY FERGUSON 630",
+  "color": "Gris",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-840663e46abb.webp",
+   "ancho": 374,
+   "alto": 378
+  }
+ },
+ {
+  "id": "massey-ferguson-60477-bronce",
+  "marca": "massey-ferguson",
+  "codigo": "60477",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha MASSEY FERGUSON 650-660-680 - PL 036",
+  "color": "Bronce",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-814e81c26d4f.webp",
+   "ancho": 425,
+   "alto": 373
+  }
+ },
+ {
+  "id": "massey-ferguson-60508-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60508",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral superior MASSEY FERGUSON 630",
+  "color": "Gris",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-47ca3af3f9e0.webp",
+   "ancho": 399,
+   "alto": 393
+  }
+ },
+ {
+  "id": "massey-ferguson-60538-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60538",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana delantera MASSEY-FERGUSON Integral 297",
+  "color": "Gris",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-d80a2ea6251c.webp",
+   "ancho": 407,
+   "alto": 357
+  }
+ },
+ {
+  "id": "massey-ferguson-60549-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60549",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda MASSEY FERGUSON TRACTOR superior 292 - T000133",
+  "color": "Gris",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-63142fa3c2ec.webp",
+   "ancho": 437,
+   "alto": 373
+  }
+ },
+ {
+  "id": "massey-ferguson-60564-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60564",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral MASSEY FERGUSON TRACTOR 292 - T000128 - T022733",
+  "color": "Gris",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-bcb620d87956.webp",
+   "ancho": 489,
+   "alto": 382
+  }
+ },
+ {
+  "id": "massey-ferguson-60565-gris",
+  "marca": "massey-ferguson",
+  "codigo": "60565",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral MASSEY FERGUSON TRACTOR 292 - T000132",
+  "color": "Gris",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-9c77ddd255fe.webp",
+   "ancho": 465,
+   "alto": 382
+  }
+ },
+ {
+  "id": "massey-ferguson-62334-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62334",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral MASSEY FERGUSON 4299",
+  "color": "Gris",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-19c89f4cd3e9.webp",
+   "ancho": 427,
+   "alto": 393
+  }
+ },
+ {
+  "id": "massey-ferguson-62347-bronce",
+  "marca": "massey-ferguson",
+  "codigo": "62347",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL MASSEY FERGUSON 650-660-680",
+  "color": "Bronce",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-6b5a26a660b4.webp",
+   "ancho": 488,
+   "alto": 393
+  }
+ },
+ {
+  "id": "massey-ferguson-62555-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62555",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral MASSEY FERGUSON 292",
+  "color": "Gris",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-53e9f8a5e597.webp",
+   "ancho": 404,
+   "alto": 397
+  }
+ },
+ {
+  "id": "massey-ferguson-62463-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62463",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco MASSEY FERGUSON 4283",
+  "color": "Gris",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-8eb2f3f883cf.webp",
+   "ancho": 358,
+   "alto": 386
+  }
+ },
+ {
+  "id": "massey-ferguson-62478-gris",
+  "marca": "massey-ferguson",
+  "codigo": "62478",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco MASSEY FERGUSON 6711",
+  "color": "Gris",
+  "imagen": {
+   "archivo": "cr-399b252adfaf.webp",
+   "ancho": 338,
+   "alto": 397
+  }
+ },
+ {
+  "id": "caterpillar-60125-verde",
+  "marca": "caterpillar",
+  "codigo": "60125",
+  "tipo": "Puertas",
+  "descripcion": "Ventana lateral izquierda CATERPILLAR 416E inferior Puerta",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-0a87ae939548.webp",
+   "ancho": 459,
+   "alto": 389
+  }
+ },
+ {
+  "id": "caterpillar-60126-verde",
+  "marca": "caterpillar",
+  "codigo": "60126",
+  "tipo": "Puertas",
+  "descripcion": "Ventana lateral derecha CATERPILLAR 416E inferior Puerta",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-50e482be237c.webp",
+   "ancho": 427,
+   "alto": 389
+  }
+ },
+ {
+  "id": "caterpillar-60386-verde",
+  "marca": "caterpillar",
+  "codigo": "60386",
+  "tipo": "Puertas",
+  "descripcion": "Puerta lateral MOVIL CATERPILLAR 416-C",
+  "color": "Verde",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-49adcd80bfff.webp",
+   "ancho": 486,
+   "alto": 375
+  }
+ },
+ {
+  "id": "caterpillar-62375-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62375",
+  "tipo": "Puertas",
+  "descripcion": "Ventana lateral izquierda CATERPILLAR 416-F inferior Puerta",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-ea7025ec390e.webp",
+   "ancho": 491,
+   "alto": 366
+  }
+ },
+ {
+  "id": "caterpillar-62376-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62376",
+  "tipo": "Puertas",
+  "descripcion": "Ventana lateral derecha CATERPILLAR 416-F inferior Puerta",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-445c4a616ed8.webp",
+   "ancho": 498,
+   "alto": 382
+  }
+ },
+ {
+  "id": "caterpillar-62380-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62380",
+  "tipo": "Puertas",
+  "descripcion": "Puerta lateral MOVIL CATERPILLAR - F2",
+  "color": "Incoloro",
+  "agujeros": "9",
+  "imagen": {
+   "archivo": "cr-1cffa8991e2e.webp",
+   "ancho": 448,
+   "alto": 373
+  }
+ },
+ {
+  "id": "caterpillar-62401-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62401",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CATERPILLAR - F2",
+  "color": "Incoloro",
+  "agujeros": "9",
+  "imagen": {
+   "archivo": "cr-c7222170ca02.webp",
+   "ancho": 455,
+   "alto": 386
+  }
+ },
+ {
+  "id": "caterpillar-62453-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62453",
+  "tipo": "Puertas",
+  "descripcion": "Puerta trasera MOVIL CATERPILLAR 426 C",
+  "color": "Incoloro",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-8c554aaaf8ea.webp",
+   "ancho": 262,
+   "alto": 405
+  }
+ },
+ {
+  "id": "caterpillar-62490-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62490",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CATERPILLAR 416-C superior de Puerta",
+  "color": "Incoloro",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-a0b4c8eb2481.webp",
+   "ancho": 415,
+   "alto": 384
+  }
+ },
+ {
+  "id": "caterpillar-62518-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62518",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CATERPILLAR 416-C superior de Puerta",
+  "color": "Incoloro",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-75e2163b7f29.webp",
+   "ancho": 415,
+   "alto": 384
+  }
+ },
+ {
+  "id": "caterpillar-60160-verde",
+  "marca": "caterpillar",
+  "codigo": "60160",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. CATERPILLAR 320 CABINA RECTA",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-db7a029c7573.webp",
+   "ancho": 588,
+   "alto": 394
+  }
+ },
+ {
+  "id": "caterpillar-60171-incoloro",
+  "marca": "caterpillar",
+  "codigo": "60171",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CATERPILLAR - CABINA 320 MODIFICADA",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-e1272800a8f9.webp",
+   "ancho": 610,
+   "alto": 388
+  }
+ },
+ {
+  "id": "caterpillar-60184-incoloro",
+  "marca": "caterpillar",
+  "codigo": "60184",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CATERPILLAR 320",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-186f2856a9a2.webp",
+   "ancho": 452,
+   "alto": 377
+  }
+ },
+ {
+  "id": "caterpillar-60209-incoloro",
+  "marca": "caterpillar",
+  "codigo": "60209",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. CATERPILLAR 320",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-55e984b770c9.webp",
+   "ancho": 568,
+   "alto": 400
+  }
+ },
+ {
+  "id": "caterpillar-60211-verde",
+  "marca": "caterpillar",
+  "codigo": "60211",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado CATERPILLAR",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-2c30e7fa4580.webp",
+   "ancho": 519,
+   "alto": 387
+  }
+ },
+ {
+  "id": "caterpillar-60928-verde",
+  "marca": "caterpillar",
+  "codigo": "60928",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado CATERPILLAR",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-8287050785e0.webp",
+   "ancho": 493,
+   "alto": 376
+  }
+ },
+ {
+  "id": "caterpillar-60933-verde",
+  "marca": "caterpillar",
+  "codigo": "60933",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado para CATERPILLAR 416E",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-024f16dffcdc.webp",
+   "ancho": 476,
+   "alto": 395
+  }
+ },
+ {
+  "id": "caterpillar-60993-incoloro",
+  "marca": "caterpillar",
+  "codigo": "60993",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado CATERPILLAR 924",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-a07f9d09cbce.webp",
+   "ancho": 463,
+   "alto": 393
+  }
+ },
+ {
+  "id": "caterpillar-60996-incoloro",
+  "marca": "caterpillar",
+  "codigo": "60996",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado CATERPILLAR 416-F",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-a8f366ef5f5a.webp",
+   "ancho": 478,
+   "alto": 389
+  }
+ },
+ {
+  "id": "caterpillar-62366-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62366",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CATERPILLAR 120H MOTONIVELADORA",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-d0c5201ff01d.webp",
+   "ancho": 529,
+   "alto": 393
+  }
+ },
+ {
+  "id": "caterpillar-62377-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62377",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado SUP. CATERPILLAR 320",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-24327d4cf09a.webp",
+   "ancho": 570,
+   "alto": 393
+  }
+ },
+ {
+  "id": "caterpillar-62379-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62379",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. CATERPILLAR 320",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-5b4e8244485b.webp",
+   "ancho": 600,
+   "alto": 372
+  }
+ },
+ {
+  "id": "caterpillar-62391-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62391",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CATERPILLAR 416-F",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-1b4bd34375f5.webp",
+   "ancho": 478,
+   "alto": 389
+  }
+ },
+ {
+  "id": "caterpillar-62397-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62397",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CATERPILLAR 320 X- superior",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-2d0b544ef6e4.webp",
+   "ancho": 465,
+   "alto": 386
+  }
+ },
+ {
+  "id": "caterpillar-62519-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62519",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CATERPILLAR",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-229b42bea981.webp",
+   "ancho": 498,
+   "alto": 384
+  }
+ },
+ {
+  "id": "caterpillar-62549-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62549",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CATERPILLAR 320 2D",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-dd4713bac72e.webp",
+   "ancho": 602,
+   "alto": 380
+  }
+ },
+ {
+  "id": "caterpillar-62657-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62657",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. CATERPILLAR 416-F",
+  "color": "Incoloro",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-c0cccb4b0c49.webp",
+   "ancho": 531,
+   "alto": 386
+  }
+ },
+ {
+  "id": "caterpillar-62659-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62659",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CATERPILLAR - 980H",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-29e0bdaa8cbb.webp",
+   "ancho": 491,
+   "alto": 380
+  }
+ },
+ {
+  "id": "caterpillar-62684-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62684",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CATERPILLAR - 966H",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-919e2bd56835.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "caterpillar-63017-incoloro",
+  "marca": "caterpillar",
+  "codigo": "63017",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado CATERPILLAR 416-F 2",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-fa7ed028c80f.webp",
+   "ancho": 505,
+   "alto": 387
+  }
+ },
+ {
+  "id": "caterpillar-63017-verde",
+  "marca": "caterpillar",
+  "codigo": "63017",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado CATERPILLAR 416-F 2",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-fa7ed028c80f.webp",
+   "ancho": 505,
+   "alto": 387
+  }
+ },
+ {
+  "id": "caterpillar-60153-verde",
+  "marca": "caterpillar",
+  "codigo": "60153",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta superior CATERPILLAR 416E",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-8b26ba8f8b17.webp",
+   "ancho": 541,
+   "alto": 396
+  }
+ },
+ {
+  "id": "caterpillar-60154-verde",
+  "marca": "caterpillar",
+  "codigo": "60154",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta CATERPILLAR 416E",
+  "color": "Verde",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-d4416cd89020.webp",
+   "ancho": 495,
+   "alto": 398
+  }
+ },
+ {
+  "id": "caterpillar-62437-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62437",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta CATERPILLAR 924",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-fb66a811dd9c.webp",
+   "ancho": 512,
+   "alto": 402
+  }
+ },
+ {
+  "id": "caterpillar-62465-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62465",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta CATERPILLAR 416-F",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-136e26876831.webp",
+   "ancho": 497,
+   "alto": 397
+  }
+ },
+ {
+  "id": "caterpillar-62554-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62554",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta CATERPILLAR 320 2D",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-46155710a1bf.webp",
+   "ancho": 496,
+   "alto": 384
+  }
+ },
+ {
+  "id": "caterpillar-60117-verde",
+  "marca": "caterpillar",
+  "codigo": "60117",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda CATERPILLAR 416E",
+  "color": "Verde",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-71fdf03fe408.webp",
+   "ancho": 503,
+   "alto": 393
+  }
+ },
+ {
+  "id": "caterpillar-60118-verde",
+  "marca": "caterpillar",
+  "codigo": "60118",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha CATERPILLAR 416E",
+  "color": "Verde",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-a6ab76592ca6.webp",
+   "ancho": 519,
+   "alto": 399
+  }
+ },
+ {
+  "id": "caterpillar-60127-verde",
+  "marca": "caterpillar",
+  "codigo": "60127",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda CATERPILLAR 416E inferior TRASERO",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-6771bf6888db.webp",
+   "ancho": 405,
+   "alto": 389
+  }
+ },
+ {
+  "id": "caterpillar-60128-verde",
+  "marca": "caterpillar",
+  "codigo": "60128",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha CATERPILLAR 416E inferior TRASERO",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-31f9ccf76363.webp",
+   "ancho": 434,
+   "alto": 389
+  }
+ },
+ {
+  "id": "caterpillar-60137-verde",
+  "marca": "caterpillar",
+  "codigo": "60137",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior CATERPILLAR 416E izquierda",
+  "color": "Verde",
+  "agujeros": "7",
+  "imagen": {
+   "archivo": "cr-21bde5588667.webp",
+   "ancho": 484,
+   "alto": 402
+  }
+ },
+ {
+  "id": "caterpillar-60144-verde",
+  "marca": "caterpillar",
+  "codigo": "60144",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior CATERPILLAR 416E derecha",
+  "color": "Verde",
+  "agujeros": "7",
+  "imagen": {
+   "archivo": "cr-0aa0ea182fde.webp",
+   "ancho": 596,
+   "alto": 394
+  }
+ },
+ {
+  "id": "caterpillar-60180-verde",
+  "marca": "caterpillar",
+  "codigo": "60180",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior CATERPILLAR 416E",
+  "color": "Verde",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-781a8d2c7bd4.webp",
+   "ancho": 484,
+   "alto": 399
+  }
+ },
+ {
+  "id": "caterpillar-60181-verde",
+  "marca": "caterpillar",
+  "codigo": "60181",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior CATERPILLAR 416E derecha",
+  "color": "Verde",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-0f041244af7d.webp",
+   "ancho": 531,
+   "alto": 399
+  }
+ },
+ {
+  "id": "caterpillar-60976-incoloro",
+  "marca": "caterpillar",
+  "codigo": "60976",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda CATERPILLAR 416-F",
+  "color": "Incoloro",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-c974fb316d59.webp",
+   "ancho": 442,
+   "alto": 384
+  }
+ },
+ {
+  "id": "caterpillar-62373-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62373",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda CATERPILLAR 416-F inferior trasera",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-b4c0b5f875a8.webp",
+   "ancho": 487,
+   "alto": 384
+  }
+ },
+ {
+  "id": "caterpillar-62374-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62374",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha CATERPILLAR 416-F inferior trasera",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-7b68c52d6f8e.webp",
+   "ancho": 498,
+   "alto": 384
+  }
+ },
+ {
+  "id": "caterpillar-62392-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62392",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana derecha CATERPILLAR 320",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-97489116c276.webp",
+   "ancho": 458,
+   "alto": 386
+  }
+ },
+ {
+  "id": "caterpillar-62431-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62431",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral CATERPILLAR - TH 406",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-6eb752ac811f.webp",
+   "ancho": 365,
+   "alto": 373
+  }
+ },
+ {
+  "id": "caterpillar-62435-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62435",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL CATERPILLAR 924",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-539c3f76a8ea.webp",
+   "ancho": 397,
+   "alto": 402
+  }
+ },
+ {
+  "id": "caterpillar-62436-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62436",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL CATERPILLAR 924",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-4e13fa623011.webp",
+   "ancho": 455,
+   "alto": 402
+  }
+ },
+ {
+  "id": "caterpillar-62452-verde",
+  "marca": "caterpillar",
+  "codigo": "62452",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL CATERPILLAR - 416 D",
+  "color": "Verde",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-4775e895593d.webp",
+   "ancho": 418,
+   "alto": 373
+  }
+ },
+ {
+  "id": "caterpillar-62459-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62459",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral CATERPILLAR 426 C",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-7f5fd1f5ca0c.webp",
+   "ancho": 548,
+   "alto": 373
+  }
+ },
+ {
+  "id": "caterpillar-62468-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62468",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL CATERPILLAR 416-C",
+  "color": "Incoloro",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-8b1ab7bc9d3d.webp",
+   "ancho": 329,
+   "alto": 401
+  }
+ },
+ {
+  "id": "caterpillar-62491-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62491",
+  "tipo": "Ventanas",
+  "descripcion": "Cristal inferior CATERPILLAR 416-C",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-cf2ea020ed25.webp",
+   "ancho": 398,
+   "alto": 358
+  }
+ },
+ {
+  "id": "caterpillar-62550-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62550",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL CATERPILLAR 320 2D",
+  "color": "Incoloro",
+  "agujeros": "1",
+  "imagen": {
+   "archivo": "cr-4339ae6a2deb.webp",
+   "ancho": 522,
+   "alto": 383
+  }
+ },
+ {
+  "id": "caterpillar-62551-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62551",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana FIJA izquierda CATERPILLAR 320 2D",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-99de0f149b49.webp",
+   "ancho": 358,
+   "alto": 397
+  }
+ },
+ {
+  "id": "caterpillar-62552-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62552",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL CATERPILLAR 320 2D - izquierda",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-a1471ee84602.webp",
+   "ancho": 373,
+   "alto": 397
+  }
+ },
+ {
+  "id": "caterpillar-62553-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62553",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL CATERPILLAR 320 2D - derecha",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-6d4cb43eebae.webp",
+   "ancho": 360,
+   "alto": 397
+  }
+ },
+ {
+  "id": "caterpillar-62673-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62673",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral CATERPILLAR - M12",
+  "color": "Incoloro",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-887d4dc35f62.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "caterpillar-62674-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62674",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral CATERPILLAR - M12",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-bd44c819f897.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "caterpillar-62677-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62677",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL CATERPILLAR CS78B",
+  "color": "Incoloro",
+  "agujeros": "7",
+  "imagen": {
+   "archivo": "cr-9609bbb5f6f0.webp",
+   "ancho": 328,
+   "alto": 394
+  }
+ },
+ {
+  "id": "caterpillar-62700-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62700",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL CATERPILLAR 416-C",
+  "color": "Incoloro",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-78818bafbd3b.webp",
+   "ancho": 438,
+   "alto": 380
+  }
+ },
+ {
+  "id": "caterpillar-69569-verde",
+  "marca": "caterpillar",
+  "codigo": "69569",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda CATERPILLAR 416-C",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-d2c6194a8d95.webp",
+   "ancho": 528,
+   "alto": 389
+  }
+ },
+ {
+  "id": "caterpillar-69570-verde",
+  "marca": "caterpillar",
+  "codigo": "69570",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha CATERPILLAR 416-C",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-0ff875eb9b2a.webp",
+   "ancho": 445,
+   "alto": 386
+  }
+ },
+ {
+  "id": "caterpillar-60150-verde",
+  "marca": "caterpillar",
+  "codigo": "60150",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco CATERPILLAR 416E",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-96d641ee6a4a.webp",
+   "ancho": 542,
+   "alto": 397
+  }
+ },
+ {
+  "id": "caterpillar-60152-verde",
+  "marca": "caterpillar",
+  "codigo": "60152",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco izquierda CATERPILLAR 416E",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-f8ca1be46cf2.webp",
+   "ancho": 542,
+   "alto": 397
+  }
+ },
+ {
+  "id": "caterpillar-62434-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62434",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco CATERPILLAR 924",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-e879eeb7a0c7.webp",
+   "ancho": 263,
+   "alto": 405
+  }
+ },
+ {
+  "id": "caterpillar-62454-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62454",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco CATERPILLAR 426 C",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-023b6d280c15.webp",
+   "ancho": 253,
+   "alto": 405
+  }
+ },
+ {
+  "id": "caterpillar-62488-verde",
+  "marca": "caterpillar",
+  "codigo": "62488",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco derecha CATERPILLAR 924",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-17858e3e66ad.webp",
+   "ancho": 314,
+   "alto": 404
+  }
+ },
+ {
+  "id": "caterpillar-62489-verde",
+  "marca": "caterpillar",
+  "codigo": "62489",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco izquierda CATERPILLAR 924",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-f658b3cf8336.webp",
+   "ancho": 268,
+   "alto": 404
+  }
+ },
+ {
+  "id": "caterpillar-62676-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62676",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco CATERPILLAR 140K",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-09bc3e452fb9.webp",
+   "ancho": 426,
+   "alto": 386
+  }
+ },
+ {
+  "id": "caterpillar-62690-incoloro",
+  "marca": "caterpillar",
+  "codigo": "62690",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco CATERPILLAR 416-F 2",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-5f0e491d9141.webp",
+   "ancho": 418,
+   "alto": 386
+  }
+ },
+ {
+  "id": "case-ih-62469-incoloro",
+  "marca": "case-ih",
+  "codigo": "62469",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CASE W20",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-12fa787c47ac.webp",
+   "ancho": 269,
+   "alto": 405
+  }
+ },
+ {
+  "id": "case-ih-62528-verde",
+  "marca": "case-ih",
+  "codigo": "62528",
+  "tipo": "Puertas",
+  "descripcion": "Puerta trasera derecha CASE 580N",
+  "color": "Verde",
+  "agujeros": "10",
+  "imagen": {
+   "archivo": "cr-8b1b798fe977.webp",
+   "ancho": 425,
+   "alto": 384
+  }
+ },
+ {
+  "id": "case-ih-62529-verde",
+  "marca": "case-ih",
+  "codigo": "62529",
+  "tipo": "Puertas",
+  "descripcion": "Puerta trasera izquierda CASE 580N",
+  "color": "Verde",
+  "agujeros": "10",
+  "imagen": {
+   "archivo": "cr-5111d628b67c.webp",
+   "ancho": 454,
+   "alto": 384
+  }
+ },
+ {
+  "id": "case-ih-60173-verde",
+  "marca": "case-ih",
+  "codigo": "60173",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CASE 580N",
+  "color": "Verde",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-82d607b27a87.webp",
+   "ancho": 543,
+   "alto": 404
+  }
+ },
+ {
+  "id": "case-ih-60174-verde",
+  "marca": "case-ih",
+  "codigo": "60174",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CASE 580N",
+  "color": "Verde",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-55d083c2cb76.webp",
+   "ancho": 476,
+   "alto": 402
+  }
+ },
+ {
+  "id": "case-ih-62471-incoloro",
+  "marca": "case-ih",
+  "codigo": "62471",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CASE W20E",
+  "color": "Incoloro",
+  "agujeros": "11",
+  "imagen": {
+   "archivo": "cr-5b28fce3a0e2.webp",
+   "ancho": 369,
+   "alto": 381
+  }
+ },
+ {
+  "id": "case-ih-62535-incoloro",
+  "marca": "case-ih",
+  "codigo": "62535",
+  "tipo": "Puertas",
+  "descripcion": "Puerta trasera izquierda CASE W20E",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-b13e94e6effe.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "case-ih-60146-verde",
+  "marca": "case-ih",
+  "codigo": "60146",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CASE 580N",
+  "color": "Verde",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-da6d206c0da6.webp",
+   "ancho": 438,
+   "alto": 402
+  }
+ },
+ {
+  "id": "case-ih-60145-verde",
+  "marca": "case-ih",
+  "codigo": "60145",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CASE 580N izquierda",
+  "color": "Verde",
+  "agujeros": "7",
+  "imagen": {
+   "archivo": "cr-df4d1f25cfaa.webp",
+   "ancho": 460,
+   "alto": 402
+  }
+ },
+ {
+  "id": "case-ih-62699-incoloro",
+  "marca": "case-ih",
+  "codigo": "62699",
+  "tipo": "Puertas",
+  "descripcion": "Puerta móvil CASE 20W",
+  "color": "Incoloro",
+  "agujeros": "7",
+  "imagen": {
+   "archivo": "cr-2407e876ffbf.webp",
+   "ancho": 449,
+   "alto": 380
+  }
+ },
+ {
+  "id": "case-ih-62568-incoloro",
+  "marca": "case-ih",
+  "codigo": "62568",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CASE MOTONIVELADORA 845B",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-0aa08ca290e9.webp",
+   "ancho": 268,
+   "alto": 394
+  }
+ },
+ {
+  "id": "case-ih-62660-incoloro",
+  "marca": "case-ih",
+  "codigo": "62660",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha CASE MOTONIVELADORA",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-b12687f27d30.webp",
+   "ancho": 504,
+   "alto": 381
+  }
+ },
+ {
+  "id": "case-ih-60188-verde",
+  "marca": "case-ih",
+  "codigo": "60188",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CASE 580N",
+  "color": "Verde",
+  "agujeros": "9",
+  "imagen": {
+   "archivo": "cr-abcce442fb2d.webp",
+   "ancho": 477,
+   "alto": 399
+  }
+ },
+ {
+  "id": "case-ih-60157-verde",
+  "marca": "case-ih",
+  "codigo": "60157",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CASE 580N",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-7ea232e409a8.webp",
+   "ancho": 512,
+   "alto": 391
+  }
+ },
+ {
+  "id": "case-ih-60182-verde",
+  "marca": "case-ih",
+  "codigo": "60182",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CASE 580N",
+  "color": "Verde",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-79d52088a2cf.webp",
+   "ancho": 571,
+   "alto": 373
+  }
+ },
+ {
+  "id": "case-ih-62627-gris",
+  "marca": "case-ih",
+  "codigo": "62627",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CASE 90 - T0307749",
+  "color": "Gris",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T0307749"
+  },
+  "imagen": {
+   "archivo": "cr-d6670cabf1a8.webp",
+   "ancho": 572,
+   "alto": 381
+  }
+ },
+ {
+  "id": "case-ih-62683-incoloro",
+  "marca": "case-ih",
+  "codigo": "62683",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado CASE 575 SV",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-e0548238b4bf.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "case-ih-60100-verde",
+  "marca": "case-ih",
+  "codigo": "60100",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta superior CASE 580N",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-e3d63640c138.webp",
+   "ancho": 545,
+   "alto": 390
+  }
+ },
+ {
+  "id": "case-ih-60896-verde",
+  "marca": "case-ih",
+  "codigo": "60896",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta MEDIA CASE 580N",
+  "color": "Verde",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-a762cc92105b.webp",
+   "ancho": 571,
+   "alto": 373
+  }
+ },
+ {
+  "id": "case-ih-60119-verde",
+  "marca": "case-ih",
+  "codigo": "60119",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta inferior CASE 580N",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-eea148fa28a4.webp",
+   "ancho": 588,
+   "alto": 386
+  }
+ },
+ {
+  "id": "case-ih-60490-gris",
+  "marca": "case-ih",
+  "codigo": "60490",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta CASE 95",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-a5b891829296.webp",
+   "ancho": 376,
+   "alto": 380
+  }
+ },
+ {
+  "id": "case-ih-60490-verde",
+  "marca": "case-ih",
+  "codigo": "60490",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta CASE 95",
+  "color": "Verde",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-a5b891829296.webp",
+   "ancho": 376,
+   "alto": 380
+  }
+ },
+ {
+  "id": "case-ih-60183-verde",
+  "marca": "case-ih",
+  "codigo": "60183",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta CASE 580S",
+  "color": "Verde",
+  "agujeros": "14",
+  "imagen": {
+   "archivo": "cr-e2e114a858db.webp",
+   "ancho": 594,
+   "alto": 390
+  }
+ },
+ {
+  "id": "case-ih-62331-gris",
+  "marca": "case-ih",
+  "codigo": "62331",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior CASE 95",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-6e9be8ba44f9.webp",
+   "ancho": 427,
+   "alto": 393
+  }
+ },
+ {
+  "id": "case-ih-62335-gris",
+  "marca": "case-ih",
+  "codigo": "62335",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior CASE 95 - CONTRARIO Puerta",
+  "color": "Gris",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-4962403b8328.webp",
+   "ancho": 484,
+   "alto": 393
+  }
+ },
+ {
+  "id": "case-ih-62485-gris",
+  "marca": "case-ih",
+  "codigo": "62485",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior CASE 95 / NEW HOLLAND 5100",
+  "color": "Gris",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-cd4fe2e5b033.webp",
+   "ancho": 441,
+   "alto": 397
+  }
+ },
+ {
+  "id": "case-ih-62520-verde",
+  "marca": "case-ih",
+  "codigo": "62520",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral CASE 580N",
+  "color": "Verde",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-f24b9e386e89.webp",
+   "ancho": 474,
+   "alto": 384
+  }
+ },
+ {
+  "id": "case-ih-62584-verde",
+  "marca": "case-ih",
+  "codigo": "62584",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha CASE 580N",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-ae9e22ce3a7f.webp",
+   "ancho": 409,
+   "alto": 384
+  }
+ },
+ {
+  "id": "case-ih-62585-verde",
+  "marca": "case-ih",
+  "codigo": "62585",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda CASE 580N",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-44b1b3c1a0e3.webp",
+   "ancho": 424,
+   "alto": 384
+  }
+ },
+ {
+  "id": "case-ih-62689-incoloro",
+  "marca": "case-ih",
+  "codigo": "62689",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior CASE W20E",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-73bf6cfd76f3.webp",
+   "ancho": 440,
+   "alto": 386
+  }
+ },
+ {
+  "id": "case-ih-62319-incoloro",
+  "marca": "case-ih",
+  "codigo": "62319",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL CASE 865B",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-8695e3c42ebb.webp",
+   "ancho": 324,
+   "alto": 394
+  }
+ },
+ {
+  "id": "case-ih-62569-incoloro",
+  "marca": "case-ih",
+  "codigo": "62569",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda CASE MOTONIVELADORA 845B",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-c3d1f86081af.webp",
+   "ancho": 278,
+   "alto": 404
+  }
+ },
+ {
+  "id": "case-ih-62678-incoloro",
+  "marca": "case-ih",
+  "codigo": "62678",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda CASE 570",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-6549e97fdd02.webp",
+   "ancho": 348,
+   "alto": 394
+  }
+ },
+ {
+  "id": "case-ih-62680-incoloro",
+  "marca": "case-ih",
+  "codigo": "62680",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior CASE 570",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-b117923a800f.webp",
+   "ancho": 461,
+   "alto": 386
+  }
+ },
+ {
+  "id": "case-ih-62714-incoloro",
+  "marca": "case-ih",
+  "codigo": "62714",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera FIJA CASE 570",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-7d36318aec0a.webp",
+   "ancho": 438,
+   "alto": 380
+  }
+ },
+ {
+  "id": "case-ih-62536-verde",
+  "marca": "case-ih",
+  "codigo": "62536",
+  "tipo": "Ventanas",
+  "descripcion": "CUST.inferior FIJA derecha CASE 580N",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-ff8437d63057.webp",
+   "ancho": 522,
+   "alto": 386
+  }
+ },
+ {
+  "id": "case-ih-62530-verde",
+  "marca": "case-ih",
+  "codigo": "62530",
+  "tipo": "Ventanas",
+  "descripcion": "CUST.trasera derecha CASE 580N",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-e8c938ec69e2.webp",
+   "ancho": 531,
+   "alto": 385
+  }
+ },
+ {
+  "id": "case-ih-62531-verde",
+  "marca": "case-ih",
+  "codigo": "62531",
+  "tipo": "Ventanas",
+  "descripcion": "CUST.trasera izquierda CASE 580N",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-19fda3197cd0.webp",
+   "ancho": 505,
+   "alto": 385
+  }
+ },
+ {
+  "id": "case-ih-62725-gris",
+  "marca": "case-ih",
+  "codigo": "62725",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda CASE 80/90 JXM",
+  "color": "Gris",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-318859f9a09d.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "case-ih-62726-gris",
+  "marca": "case-ih",
+  "codigo": "62726",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha CASE 80/90 JXM",
+  "color": "Gris",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-bcf573743a98.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "case-ih-60147-verde",
+  "marca": "case-ih",
+  "codigo": "60147",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral CASE 580N",
+  "color": "Verde",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-0c89461c2d5b.webp",
+   "ancho": 453,
+   "alto": 398
+  }
+ },
+ {
+  "id": "new-holland-60447-verde",
+  "marca": "new-holland",
+  "codigo": "60447",
+  "tipo": "Puertas",
+  "descripcion": "Puerta NEW HOLLAND RETROEXCAVADORA B90B",
+  "color": "Verde",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-edb06b0598dc.webp",
+   "ancho": 380,
+   "alto": 381
+  }
+ },
+ {
+  "id": "new-holland-60442-verde",
+  "marca": "new-holland",
+  "codigo": "60442",
+  "tipo": "Puertas",
+  "descripcion": "Puerta NEW HOLLAND RETROEXCAVADORA B90B RETROPALA",
+  "color": "Verde",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-6de69fb1cacd.webp",
+   "ancho": 369,
+   "alto": 373
+  }
+ },
+ {
+  "id": "new-holland-62537-incoloro",
+  "marca": "new-holland",
+  "codigo": "62537",
+  "tipo": "Puertas",
+  "descripcion": "LATERAL NEW HOLLAND B90B RETRO PALA superior de Puerta",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-345e30620ceb.webp",
+   "ancho": 583,
+   "alto": 385
+  }
+ },
+ {
+  "id": "new-holland-62715-incoloro",
+  "marca": "new-holland",
+  "codigo": "62715",
+  "tipo": "Puertas",
+  "descripcion": "Fijo inferior Puerta NEW HOLLAND - ULLOP RODILLO",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-fece6c0029ce.webp",
+   "ancho": 464,
+   "alto": 380
+  }
+ },
+ {
+  "id": "new-holland-60592-gris",
+  "marca": "new-holland",
+  "codigo": "60592",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado NEW HOLLAND TL95",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-5678706a0e8b.webp",
+   "ancho": 545,
+   "alto": 384
+  }
+ },
+ {
+  "id": "new-holland-62546-verde",
+  "marca": "new-holland",
+  "codigo": "62546",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado NEW HOLLAND B90B RETRO PALA",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-696fd32dc04c.webp",
+   "ancho": 465,
+   "alto": 387
+  }
+ },
+ {
+  "id": "new-holland-63039-verde",
+  "marca": "new-holland",
+  "codigo": "63039",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado NEW HOLLAND RETROEXCAVADORA B90B",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-fdfdb6041092.webp",
+   "ancho": 479,
+   "alto": 393
+  }
+ },
+ {
+  "id": "new-holland-62639-incoloro",
+  "marca": "new-holland",
+  "codigo": "62639",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado NEW HOLLAND MOTONIVELADORA superior",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-9aaa1fb5c97b.webp",
+   "ancho": 520,
+   "alto": 384
+  }
+ },
+ {
+  "id": "new-holland-62640-incoloro",
+  "marca": "new-holland",
+  "codigo": "62640",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado NEW HOLLAND MOTONIVELADORA inferior",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-229d7a2c6018.webp",
+   "ancho": 519,
+   "alto": 380
+  }
+ },
+ {
+  "id": "new-holland-62724-gris",
+  "marca": "new-holland",
+  "codigo": "62724",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado NEW HOLLAND",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-1bfabd30b97b.webp",
+   "ancho": 542,
+   "alto": 380
+  }
+ },
+ {
+  "id": "new-holland-60557-gris",
+  "marca": "new-holland",
+  "codigo": "60557",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta NEW HOLLAND TL95 TS100 - T022309",
+  "color": "Gris",
+  "agujeros": "4",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T022309"
+  },
+  "imagen": {
+   "archivo": "cr-70565405d38d.webp",
+   "ancho": 553,
+   "alto": 382
+  }
+ },
+ {
+  "id": "new-holland-62344-gris",
+  "marca": "new-holland",
+  "codigo": "62344",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta NEW HOLLAND TD85 F",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-aa52f1581dbb.webp",
+   "ancho": 478,
+   "alto": 393
+  }
+ },
+ {
+  "id": "new-holland-60970-incoloro",
+  "marca": "new-holland",
+  "codigo": "60970",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta LAMINADA NEW HOLLAND B90B RETRO PALA",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-4ca8e7da5046.webp",
+   "ancho": 403,
+   "alto": 393
+  }
+ },
+ {
+  "id": "new-holland-62662-incoloro",
+  "marca": "new-holland",
+  "codigo": "62662",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta NEW HOLLAND TD5 110",
+  "color": "Incoloro",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-4a87f0f16c35.webp",
+   "ancho": 446,
+   "alto": 386
+  }
+ },
+ {
+  "id": "new-holland-62702-incoloro",
+  "marca": "new-holland",
+  "codigo": "62702",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta móvil NEW HOLLAND",
+  "color": "Incoloro",
+  "agujeros": "9",
+  "imagen": {
+   "archivo": "cr-6a44d60c6be4.webp",
+   "ancho": 555,
+   "alto": 380
+  }
+ },
+ {
+  "id": "new-holland-60562-gris",
+  "marca": "new-holland",
+  "codigo": "60562",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL NEW HOLLAND TL95",
+  "color": "Gris",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-38eea3d2c3b7.webp",
+   "ancho": 469,
+   "alto": 382
+  }
+ },
+ {
+  "id": "new-holland-60552-gris",
+  "marca": "new-holland",
+  "codigo": "60552",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL NEW HOLLAND TL95",
+  "color": "Gris",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-e881ca2696f9.webp",
+   "ancho": 434,
+   "alto": 384
+  }
+ },
+ {
+  "id": "new-holland-60510-gris",
+  "marca": "new-holland",
+  "codigo": "60510",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior NEW HOLLAND TL95 T019857",
+  "color": "Gris",
+  "agujeros": "6",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T019857"
+  },
+  "imagen": {
+   "archivo": "cr-647d0f06d545.webp",
+   "ancho": 369,
+   "alto": 393
+  }
+ },
+ {
+  "id": "new-holland-60513-gris",
+  "marca": "new-holland",
+  "codigo": "60513",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL NEW HOLLAND TM 150",
+  "color": "Gris",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-b2a9dc240426.webp",
+   "ancho": 424,
+   "alto": 393
+  }
+ },
+ {
+  "id": "new-holland-60514-verde",
+  "marca": "new-holland",
+  "codigo": "60514",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior NEW HOLLAND LB90 RETROPALA",
+  "color": "Verde",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-66f4da6351df.webp",
+   "ancho": 338,
+   "alto": 393
+  }
+ },
+ {
+  "id": "new-holland-60515-verde",
+  "marca": "new-holland",
+  "codigo": "60515",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL NEW HOLLAND LB90 RETROPALA",
+  "color": "Verde",
+  "agujeros": "7",
+  "imagen": {
+   "archivo": "cr-66bee9060528.webp",
+   "ancho": 424,
+   "alto": 393
+  }
+ },
+ {
+  "id": "new-holland-60587-gris",
+  "marca": "new-holland",
+  "codigo": "60587",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera FIJA NEW HOLLAND 7630",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-8df6ef72c7b7.webp",
+   "ancho": 557,
+   "alto": 365
+  }
+ },
+ {
+  "id": "new-holland-62336-gris",
+  "marca": "new-holland",
+  "codigo": "62336",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior NEW HOLLAND TM 150",
+  "color": "Gris",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-fb1e83fc05cc.webp",
+   "ancho": 474,
+   "alto": 393
+  }
+ },
+ {
+  "id": "new-holland-60483-gris",
+  "marca": "new-holland",
+  "codigo": "60483",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL NEW HOLLAND TL95",
+  "color": "Gris",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-723ec999fbf6.webp",
+   "ancho": 355,
+   "alto": 397
+  }
+ },
+ {
+  "id": "new-holland-62485-gris",
+  "marca": "new-holland",
+  "codigo": "62485",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior CASE 95 NEW HOLLAND 5100",
+  "color": "Gris",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-cd4fe2e5b033.webp",
+   "ancho": 441,
+   "alto": 397
+  }
+ },
+ {
+  "id": "new-holland-62370-verde",
+  "marca": "new-holland",
+  "codigo": "62370",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral NEW HOLLAND B90B RETRO PALA",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-9d1558e5044b.webp",
+   "ancho": 380,
+   "alto": 393
+  }
+ },
+ {
+  "id": "new-holland-62656-incoloro",
+  "marca": "new-holland",
+  "codigo": "62656",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral NEW HOLLAND B80C",
+  "color": "Incoloro",
+  "agujeros": "9",
+  "imagen": {
+   "archivo": "cr-82bc899cc671.webp",
+   "ancho": 302,
+   "alto": 394
+  }
+ },
+ {
+  "id": "new-holland-62728-gris",
+  "marca": "new-holland",
+  "codigo": "62728",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL NEW HOLLAND TM 150",
+  "color": "Gris",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-468ac58930cb.webp",
+   "ancho": 432,
+   "alto": 380
+  }
+ },
+ {
+  "id": "new-holland-62736-verde",
+  "marca": "new-holland",
+  "codigo": "62736",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral NEW HOLLAND B90B RETRO PALA",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-7443ae7fb62b.webp",
+   "ancho": 479,
+   "alto": 390
+  }
+ },
+ {
+  "id": "new-holland-62464-gris",
+  "marca": "new-holland",
+  "codigo": "62464",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco NEW HOLLAND 5.100",
+  "color": "Gris",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-7cf06e3f04b2.webp",
+   "ancho": 334,
+   "alto": 397
+  }
+ },
+ {
+  "id": "valtra-60559-gris",
+  "marca": "valtra",
+  "codigo": "60559",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda VALTRA 07 BL77 - BL88",
+  "color": "Gris",
+  "agujeros": "9"
+ },
+ {
+  "id": "valtra-60479-gris",
+  "marca": "valtra",
+  "codigo": "60479",
+  "tipo": "Puertas",
+  "descripcion": "LATERAL VALTRA 07 - superior Puerta",
+  "color": "Gris",
+  "agujeros": "1"
+ },
+ {
+  "id": "valtra-60480-gris",
+  "marca": "valtra",
+  "codigo": "60480",
+  "tipo": "Puertas",
+  "descripcion": "LATERAL VALTRA 07 - inferior Puerta",
+  "color": "Gris",
+  "agujeros": "1"
+ },
+ {
+  "id": "valtra-60482-gris",
+  "marca": "valtra",
+  "codigo": "60482",
+  "tipo": "Puertas",
+  "descripcion": "LATERAL VALTRA 06 - inferior Puerta",
+  "color": "Gris",
+  "agujeros": "5"
+ },
+ {
+  "id": "valtra-60486-gris",
+  "marca": "valtra",
+  "codigo": "60486",
+  "tipo": "Puertas",
+  "descripcion": "LATERAL VALTRA 07 - inferior Puerta",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-60489-gris",
+  "marca": "valtra",
+  "codigo": "60489",
+  "tipo": "Puertas",
+  "descripcion": "LATERAL VALTRA 14 - superior Puerta",
+  "color": "Gris",
+  "agujeros": "4"
+ },
+ {
+  "id": "valtra-62727-gris",
+  "marca": "valtra",
+  "codigo": "62727",
+  "tipo": "Puertas",
+  "descripcion": "Fijo inferior Puerta VALTRA 850/950",
+  "color": "Gris",
+  "agujeros": "5"
+ },
+ {
+  "id": "valtra-60520-gris",
+  "marca": "valtra",
+  "codigo": "60520",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete delantera derecha VALTRA 05 A-990",
+  "color": "Gris"
+ },
+ {
+  "id": "valtra-60519-gris",
+  "marca": "valtra",
+  "codigo": "60519",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete delantera izquierda VALTRA 05 A-990",
+  "color": "Gris"
+ },
+ {
+  "id": "valtra-60573-gris",
+  "marca": "valtra",
+  "codigo": "60573",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado VALTRA FUTURA T023624",
+  "color": "Gris",
+  "agujeros": "4",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T023624"
+  }
+ },
+ {
+  "id": "valtra-60578-gris",
+  "marca": "valtra",
+  "codigo": "60578",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado VALTRA A-750F",
+  "color": "Gris",
+  "agujeros": "4"
+ },
+ {
+  "id": "valtra-60488-gris",
+  "marca": "valtra",
+  "codigo": "60488",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado VALTRA 07",
+  "color": "Gris",
+  "agujeros": "4"
+ },
+ {
+  "id": "valtra-60136-incoloro",
+  "marca": "valtra",
+  "codigo": "60136",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado VALTRA BIT 180",
+  "color": "Incoloro"
+ },
+ {
+  "id": "valtra-62631-gris",
+  "marca": "valtra",
+  "codigo": "62631",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado VALTRA 06 - 05 - T0304405",
+  "color": "Gris",
+  "agujeros": "4",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T0304405"
+  }
+ },
+ {
+  "id": "valtra-60577-gris",
+  "marca": "valtra",
+  "codigo": "60577",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta VALTRA A-750F",
+  "color": "Gris",
+  "agujeros": "4"
+ },
+ {
+  "id": "valtra-70318-gris",
+  "marca": "valtra",
+  "codigo": "70318",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta VALTRA 05",
+  "color": "Gris",
+  "agujeros": "4"
+ },
+ {
+  "id": "valtra-60593-gris",
+  "marca": "valtra",
+  "codigo": "60593",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta VALTRA A990 / A950 GVENT00120",
+  "color": "Gris",
+  "agujeros": "4",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "GVENT00120"
+  }
+ },
+ {
+  "id": "valtra-60487-gris",
+  "marca": "valtra",
+  "codigo": "60487",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta VALTRA 07",
+  "color": "Gris",
+  "agujeros": "4"
+ },
+ {
+  "id": "valtra-60509-gris",
+  "marca": "valtra",
+  "codigo": "60509",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta VALTRA 05",
+  "color": "Gris",
+  "agujeros": "4"
+ },
+ {
+  "id": "valtra-60584-gris",
+  "marca": "valtra",
+  "codigo": "60584",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior VALTRA APACHE 75",
+  "color": "Gris",
+  "agujeros": "5"
+ },
+ {
+  "id": "valtra-60539-gris",
+  "marca": "valtra",
+  "codigo": "60539",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana derecha VALTRA 14 LINEA FUT A990",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-60540-gris",
+  "marca": "valtra",
+  "codigo": "60540",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana izquierda VALTRA 14 LINEA FUT A990",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-60555-gris",
+  "marca": "valtra",
+  "codigo": "60555",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda VALTRA 07",
+  "color": "Gris",
+  "agujeros": "6"
+ },
+ {
+  "id": "valtra-60560-gris",
+  "marca": "valtra",
+  "codigo": "60560",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha VALTRA 07 T001690",
+  "color": "Gris",
+  "agujeros": "6",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T001690"
+  }
+ },
+ {
+  "id": "valtra-60561-gris",
+  "marca": "valtra",
+  "codigo": "60561",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL VALTRA 07 T001692",
+  "color": "Gris",
+  "agujeros": "5",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T001692"
+  }
+ },
+ {
+  "id": "valtra-62311-gris",
+  "marca": "valtra",
+  "codigo": "62311",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL VALTRA 05 inferior Puerta",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-62312-gris",
+  "marca": "valtra",
+  "codigo": "62312",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL VALTRA 05 superior Puerta",
+  "color": "Gris",
+  "agujeros": "6"
+ },
+ {
+  "id": "valtra-60576-gris",
+  "marca": "valtra",
+  "codigo": "60576",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL VALTRA A-750F",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-60581-gris",
+  "marca": "valtra",
+  "codigo": "60581",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior VALTRA A-750F",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-62332-gris",
+  "marca": "valtra",
+  "codigo": "62332",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior VALTRA A990 / A950",
+  "color": "Gris",
+  "agujeros": "4"
+ },
+ {
+  "id": "valtra-62333-gris",
+  "marca": "valtra",
+  "codigo": "62333",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior VALTRA A990 / A950 izquierda",
+  "color": "Gris",
+  "agujeros": "6"
+ },
+ {
+  "id": "valtra-62337-gris",
+  "marca": "valtra",
+  "codigo": "62337",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior VALTRA A990 / A950",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-60484-gris",
+  "marca": "valtra",
+  "codigo": "60484",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL VALTRA 14",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-60532-gris",
+  "marca": "valtra",
+  "codigo": "60532",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera FIJA VALTRA 05 A990 FUTURA",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-62524-gris",
+  "marca": "valtra",
+  "codigo": "62524",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL VALTRA 05 /06",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-62527-gris",
+  "marca": "valtra",
+  "codigo": "62527",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL VALTRA 04",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-62527-verde",
+  "marca": "valtra",
+  "codigo": "62527",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL VALTRA 04",
+  "color": "Verde",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-62482-gris",
+  "marca": "valtra",
+  "codigo": "62482",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior VALTRA 04 VALTRA",
+  "color": "Gris"
+ },
+ {
+  "id": "valtra-62482-verde",
+  "marca": "valtra",
+  "codigo": "62482",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior VALTRA 04 VALTRA",
+  "color": "Verde"
+ },
+ {
+  "id": "valtra-62483-gris",
+  "marca": "valtra",
+  "codigo": "62483",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana FIJA VALTRA 06",
+  "color": "Gris",
+  "agujeros": "4"
+ },
+ {
+  "id": "valtra-62484-gris",
+  "marca": "valtra",
+  "codigo": "62484",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana FIJA VALTRA 07",
+  "color": "Gris"
+ },
+ {
+  "id": "valtra-62544-gris",
+  "marca": "valtra",
+  "codigo": "62544",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior VALTRA 04",
+  "color": "Gris",
+  "agujeros": "5"
+ },
+ {
+  "id": "valtra-62544-verde",
+  "marca": "valtra",
+  "codigo": "62544",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior VALTRA 04",
+  "color": "Verde",
+  "agujeros": "5"
+ },
+ {
+  "id": "valtra-62545-gris",
+  "marca": "valtra",
+  "codigo": "62545",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior VALTRA A990 / A950 LUJO",
+  "color": "Gris",
+  "agujeros": "6"
+ },
+ {
+  "id": "valtra-62479-gris",
+  "marca": "valtra",
+  "codigo": "62479",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL VALTRA A990 / A950 LINEA LUJO",
+  "color": "Gris",
+  "agujeros": "3"
+ },
+ {
+  "id": "valtra-62681-gris",
+  "marca": "valtra",
+  "codigo": "62681",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda VALTRA 07 - T001693",
+  "color": "Gris",
+  "agujeros": "3",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T001693"
+  }
+ },
+ {
+  "id": "valtra-62682-gris",
+  "marca": "valtra",
+  "codigo": "62682",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha VALTRA 07 - T0020846",
+  "color": "Gris",
+  "agujeros": "3",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T0020846"
+  }
+ },
+ {
+  "id": "pauny-62516-gris",
+  "marca": "pauny",
+  "codigo": "62516",
+  "tipo": "Puertas",
+  "descripcion": "Puerta PAUNY 250",
+  "color": "Gris",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-2843793e4473.webp",
+   "ancho": 304,
+   "alto": 404
+  }
+ },
+ {
+  "id": "pauny-62341-gris",
+  "marca": "pauny",
+  "codigo": "62341",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado PAUNY TRACTOR 210A",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-5a10244a580c.webp",
+   "ancho": 509,
+   "alto": 393
+  }
+ },
+ {
+  "id": "pauny-62342-gris",
+  "marca": "pauny",
+  "codigo": "62342",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado PAUNY TRACTOR 180A",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-00437ed34d02.webp",
+   "ancho": 464,
+   "alto": 393
+  }
+ },
+ {
+  "id": "pauny-62339-gris",
+  "marca": "pauny",
+  "codigo": "62339",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta PAUNY TRACTOR 210A",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-32a4e6567ee5.webp",
+   "ancho": 522,
+   "alto": 393
+  }
+ },
+ {
+  "id": "pauny-62343-gris",
+  "marca": "pauny",
+  "codigo": "62343",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta PAUNY TRACTOR 180A",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-2c35e8b5c673.webp",
+   "ancho": 519,
+   "alto": 393
+  }
+ },
+ {
+  "id": "pauny-62440-bronce",
+  "marca": "pauny",
+  "codigo": "62440",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta PAUNY TRACTOR 180",
+  "color": "Bronce",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-919d8c79aa8e.webp",
+   "ancho": 453,
+   "alto": 402
+  }
+ },
+ {
+  "id": "pauny-62440-verde-plus",
+  "marca": "pauny",
+  "codigo": "62440",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta PAUNY TRACTOR 180",
+  "color": "Verde Plus",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-919d8c79aa8e.webp",
+   "ancho": 453,
+   "alto": 402
+  }
+ },
+ {
+  "id": "pauny-60547-gris",
+  "marca": "pauny",
+  "codigo": "60547",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior PAUNY TRACTOR 180 A - T030042",
+  "color": "Gris",
+  "agujeros": "6",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T030042"
+  },
+  "imagen": {
+   "archivo": "cr-397f80e6b9dd.webp",
+   "ancho": 408,
+   "alto": 373
+  }
+ },
+ {
+  "id": "pauny-60567-gris",
+  "marca": "pauny",
+  "codigo": "60567",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana izquierda PAUNY TRACTOR 180 A - T0300046 - - MANO izquierda de 60550",
+  "color": "Gris",
+  "agujeros": "3",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T0300046"
+  },
+  "imagen": {
+   "archivo": "cr-4682fb79e179.webp",
+   "ancho": 491,
+   "alto": 373
+  }
+ },
+ {
+  "id": "pauny-60551-gris",
+  "marca": "pauny",
+  "codigo": "60551",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana delantera PAUNY TRACTOR",
+  "color": "Gris",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-5ccb2b69b4b7.webp",
+   "ancho": 447,
+   "alto": 384
+  }
+ },
+ {
+  "id": "pauny-60553-gris",
+  "marca": "pauny",
+  "codigo": "60553",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL PAUNY TRACTOR 180/210",
+  "color": "Gris",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-1077307eda17.webp",
+   "ancho": 484,
+   "alto": 373
+  }
+ },
+ {
+  "id": "pauny-60554-gris",
+  "marca": "pauny",
+  "codigo": "60554",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior PAUNY TRACTOR 180 A - T0300043",
+  "color": "Gris",
+  "agujeros": "4",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "T0300043"
+  },
+  "imagen": {
+   "archivo": "cr-6f57af3fa7d7.webp",
+   "ancho": 495,
+   "alto": 383
+  }
+ },
+ {
+  "id": "pauny-62340-gris",
+  "marca": "pauny",
+  "codigo": "62340",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco PAUNY TRACTOR 180A",
+  "color": "Gris",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-15f79fbff349.webp",
+   "ancho": 304,
+   "alto": 396
+  }
+ },
+ {
+  "id": "jcb-62572-incoloro",
+  "marca": "jcb",
+  "codigo": "62572",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda JCB 541-70",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-80f9f42c3256.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "jcb-62641-incoloro",
+  "marca": "jcb",
+  "codigo": "62641",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda JCB - 3CX",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-7dc06312c8c8.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "jcb-62653-incoloro",
+  "marca": "jcb",
+  "codigo": "62653",
+  "tipo": "Puertas",
+  "descripcion": "superior de Puerta izquierda JCB",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-2731650ecff0.webp",
+   "ancho": 456,
+   "alto": 380
+  }
+ },
+ {
+  "id": "jcb-62624-incoloro",
+  "marca": "jcb",
+  "codigo": "62624",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado SUP. JCB - JS220LC",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-b8b79295ee25.webp",
+   "ancho": 395,
+   "alto": 379
+  }
+ },
+ {
+  "id": "jcb-62625-incoloro",
+  "marca": "jcb",
+  "codigo": "62625",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. JCB - JS220LC",
+  "color": "Incoloro",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-a4c59c21a1c0.webp",
+   "ancho": 591,
+   "alto": 369
+  }
+ },
+ {
+  "id": "jcb-62665-incoloro",
+  "marca": "jcb",
+  "codigo": "62665",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado JCB - 225",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-49513a7e8992.webp",
+   "ancho": 586,
+   "alto": 380
+  }
+ },
+ {
+  "id": "jcb-62590-incoloro",
+  "marca": "jcb",
+  "codigo": "62590",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas JCB - 531.70",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-6cf11dab55ab.webp",
+   "ancho": 557,
+   "alto": 380
+  }
+ },
+ {
+  "id": "jcb-60185-incoloro",
+  "marca": "jcb",
+  "codigo": "60185",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta JCB",
+  "color": "Incoloro",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-1f59732510d5.webp",
+   "ancho": 528,
+   "alto": 398
+  }
+ },
+ {
+  "id": "jcb-62616-incoloro",
+  "marca": "jcb",
+  "codigo": "62616",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana derecha JCB RETROEXCAVADORA",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-3786a5886c19.webp",
+   "ancho": 585,
+   "alto": 385
+  }
+ },
+ {
+  "id": "jcb-62617-incoloro",
+  "marca": "jcb",
+  "codigo": "62617",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana derecha JCB 541-70",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-a5466cbb889c.webp",
+   "ancho": 585,
+   "alto": 385
+  }
+ },
+ {
+  "id": "jcb-62663-incoloro",
+  "marca": "jcb",
+  "codigo": "62663",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda JCB 3CX",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-902267d457bb.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "jcb-62664-incoloro",
+  "marca": "jcb",
+  "codigo": "62664",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha JCB 3CX",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-84f7961fc7b3.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "jcb-62316-incoloro",
+  "marca": "jcb",
+  "codigo": "62316",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha JCB - MINI CARGADORA",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-6b022e61dcdd.webp",
+   "ancho": 524,
+   "alto": 398
+  }
+ },
+ {
+  "id": "jcb-62679-incoloro",
+  "marca": "jcb",
+  "codigo": "62679",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior JCB 3CX",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-c28908d529dd.webp",
+   "ancho": 452,
+   "alto": 380
+  }
+ },
+ {
+  "id": "jcb-62658-incoloro",
+  "marca": "jcb",
+  "codigo": "62658",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco JCB 3CX",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-dce7f17c3bd6.webp",
+   "ancho": 306,
+   "alto": 394
+  }
+ },
+ {
+  "id": "komatsu-6441-verde",
+  "marca": "komatsu",
+  "codigo": "6441",
+  "tipo": "Puertas",
+  "descripcion": "Puerta KOMATSU WA-250",
+  "color": "Verde",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-67003e40661d.webp",
+   "ancho": 452,
+   "alto": 391
+  }
+ },
+ {
+  "id": "komatsu-62547-incoloro",
+  "marca": "komatsu",
+  "codigo": "62547",
+  "tipo": "Puertas",
+  "descripcion": "Puerta KOMATSU PC 200",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-c6856e66cd0c.webp",
+   "ancho": 450,
+   "alto": 380
+  }
+ },
+ {
+  "id": "komatsu-62652-incoloro",
+  "marca": "komatsu",
+  "codigo": "62652",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha KOMATSU MOTONIVELADORA",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-179b959e2ed5.webp",
+   "ancho": 595,
+   "alto": 380
+  }
+ },
+ {
+  "id": "komatsu-62654-incoloro",
+  "marca": "komatsu",
+  "codigo": "62654",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda KOMATSU MOTONIVELADORA",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-b597d1aa45e3.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "komatsu-62769-incoloro",
+  "marca": "komatsu",
+  "codigo": "62769",
+  "tipo": "Puertas",
+  "descripcion": "Puerta KOMATSU WA200-6",
+  "color": "Incoloro",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-e022dfe8986f.webp",
+   "ancho": 531,
+   "alto": 385
+  }
+ },
+ {
+  "id": "komatsu-62548-incoloro",
+  "marca": "komatsu",
+  "codigo": "62548",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado KOMATSU WA-250",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-60184f186944.webp",
+   "ancho": 557,
+   "alto": 380
+  }
+ },
+ {
+  "id": "komatsu-60134-incoloro",
+  "marca": "komatsu",
+  "codigo": "60134",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. KOMATSU PC 220-LC6",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-e6073afb8e37.webp",
+   "ancho": 579,
+   "alto": 374
+  }
+ },
+ {
+  "id": "komatsu-62388-incoloro",
+  "marca": "komatsu",
+  "codigo": "62388",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado KOMATSU PC 200",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-9f94e9f44a1e.webp",
+   "ancho": 497,
+   "alto": 365
+  }
+ },
+ {
+  "id": "komatsu-62384-incoloro",
+  "marca": "komatsu",
+  "codigo": "62384",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado SUP. KOMATSU PC 200",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-9112556b65f4.webp",
+   "ancho": 516,
+   "alto": 383
+  }
+ },
+ {
+  "id": "komatsu-62694-incoloro",
+  "marca": "komatsu",
+  "codigo": "62694",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado KOMATSU WA200-6",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-dc21a7a7d23b.webp",
+   "ancho": 447,
+   "alto": 380
+  }
+ },
+ {
+  "id": "komatsu-62387-incoloro",
+  "marca": "komatsu",
+  "codigo": "62387",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta KOMATSU PC 220-LC6",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-cf2515f9c480.webp",
+   "ancho": 481,
+   "alto": 365
+  }
+ },
+ {
+  "id": "komatsu-62697-incoloro",
+  "marca": "komatsu",
+  "codigo": "62697",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta KOMATSU WA200-6",
+  "color": "Incoloro",
+  "agujeros": "1",
+  "imagen": {
+   "archivo": "cr-5975c38338cf.webp",
+   "ancho": 521,
+   "alto": 380
+  }
+ },
+ {
+  "id": "komatsu-6424-verde",
+  "marca": "komatsu",
+  "codigo": "6424",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL para KOMATSU PC 220-LC6",
+  "color": "Verde",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-78fe2516b470.webp",
+   "ancho": 397,
+   "alto": 384
+  }
+ },
+ {
+  "id": "komatsu-6425-verde",
+  "marca": "komatsu",
+  "codigo": "6425",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL para KOMATSU PC 220-LC6",
+  "color": "Verde",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-8b29bedd4d29.webp",
+   "ancho": 526,
+   "alto": 384
+  }
+ },
+ {
+  "id": "komatsu-62361-incoloro",
+  "marca": "komatsu",
+  "codigo": "62361",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral KOMATSU PC 220-LC6 inferior Puerta - L200",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-7355c8073ef7.webp",
+   "ancho": 447,
+   "alto": 373
+  }
+ },
+ {
+  "id": "komatsu-62385-incoloro",
+  "marca": "komatsu",
+  "codigo": "62385",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda KOMATSU PC 200",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-ec24ca4a83fc.webp",
+   "ancho": 380,
+   "alto": 393
+  }
+ },
+ {
+  "id": "komatsu-62695-incoloro",
+  "marca": "komatsu",
+  "codigo": "62695",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda KOMATSU WA200-6",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-60afe3fc2b92.webp",
+   "ancho": 431,
+   "alto": 380
+  }
+ },
+ {
+  "id": "komatsu-62696-incoloro",
+  "marca": "komatsu",
+  "codigo": "62696",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha KOMATSU WA200-6",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-c0b829a5fd22.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "volvo-60725-verde",
+  "marca": "volvo",
+  "codigo": "60725",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado VOLVO BM L180",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-e3736304ecb0.webp",
+   "ancho": 489,
+   "alto": 385
+  }
+ },
+ {
+  "id": "volvo-63013-incoloro",
+  "marca": "volvo",
+  "codigo": "63013",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado INFERIOR VOLVO S/MODELO EC220E",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-7a98948207b9.webp",
+   "ancho": 485,
+   "alto": 381
+  }
+ },
+ {
+  "id": "volvo-60999-verde",
+  "marca": "volvo",
+  "codigo": "60999",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado VOLVO PALA L90F",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-0d321454a795.webp",
+   "ancho": 502,
+   "alto": 393
+  }
+ },
+ {
+  "id": "volvo-62580-incoloro",
+  "marca": "volvo",
+  "codigo": "62580",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. VOLVO S/MODELO EXACAVADORA",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-37dbee70cbc8.webp",
+   "ancho": 463,
+   "alto": 396
+  }
+ },
+ {
+  "id": "volvo-62716-incoloro",
+  "marca": "volvo",
+  "codigo": "62716",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado VOLVO S/MODELO EC 210",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-0ce8ba132f44.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "volvo-60937-incoloro",
+  "marca": "volvo",
+  "codigo": "60937",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral FIJA VOLVO PALA L90F A005",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-cb369c1f6e3f.webp",
+   "ancho": 386,
+   "alto": 384
+  }
+ },
+ {
+  "id": "volvo-62666-incoloro",
+  "marca": "volvo",
+  "codigo": "62666",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana FIJA derecha VOLVO S/MODELO BL60",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-026673cabbc6.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "volvo-62667-incoloro",
+  "marca": "volvo",
+  "codigo": "62667",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana delantera FIJA izquierda VOLVO S/MODELO BL60",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-7f9ec01166c1.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "volvo-62693-incoloro",
+  "marca": "volvo",
+  "codigo": "62693",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana FIJA VOLVO S/MODELO 220 LC",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-58ea27053260.webp",
+   "ancho": 489,
+   "alto": 389
+  }
+ },
+ {
+  "id": "liebherr-60715-verde",
+  "marca": "liebherr",
+  "codigo": "60715",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado LIEBHERR KR CABINA CONDUCTOR",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-7e4060067168.webp",
+   "ancho": 586,
+   "alto": 385
+  }
+ },
+ {
+  "id": "liebherr-60055-verde",
+  "marca": "liebherr",
+  "codigo": "60055",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado LIEBHERR KR CABINA OPERADOR",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-4bac3887944e.webp",
+   "ancho": 468,
+   "alto": 385
+  }
+ },
+ {
+  "id": "liebherr-60726-verde",
+  "marca": "liebherr",
+  "codigo": "60726",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado LIEBHERR KR",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-d8ba31d434ea.webp",
+   "ancho": 598,
+   "alto": 327
+  }
+ },
+ {
+  "id": "liebherr-60789-verde",
+  "marca": "liebherr",
+  "codigo": "60789",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado LIEBHERR KR",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-964e0e0935dc.webp",
+   "ancho": 606,
+   "alto": 387
+  }
+ },
+ {
+  "id": "liebherr-62369-incoloro",
+  "marca": "liebherr",
+  "codigo": "62369",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado LIEBHERR LTM 1050",
+  "color": "Incoloro",
+  "agujeros": "12",
+  "imagen": {
+   "archivo": "cr-7fb558e3deae.webp",
+   "ancho": 383,
+   "alto": 393
+  }
+ },
+ {
+  "id": "liebherr-62389-verde",
+  "marca": "liebherr",
+  "codigo": "62389",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado LIEBHERR LTM 1150 - MOD.'05",
+  "color": "Verde",
+  "agujeros": "14",
+  "imagen": {
+   "archivo": "cr-c06bca1a241f.webp",
+   "ancho": 457,
+   "alto": 397
+  }
+ },
+ {
+  "id": "liebherr-63034-incoloro",
+  "marca": "liebherr",
+  "codigo": "63034",
+  "tipo": "Techos",
+  "descripcion": "Techo laminado LIEBHERR LTM 1350",
+  "color": "Incoloro",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-69ba169bef5a.webp",
+   "ancho": 476,
+   "alto": 387
+  }
+ },
+ {
+  "id": "cukurova-62687-incoloro",
+  "marca": "cukurova",
+  "codigo": "62687",
+  "tipo": "Puertas",
+  "descripcion": "Puerta CUKUROVA 880S",
+  "color": "Incoloro",
+  "agujeros": "8",
+  "medidas": "1460 × 952 mm",
+  "imagen": {
+   "archivo": "cr-a20db2051610.webp",
+   "ancho": 359,
+   "alto": 398
+  }
+ },
+ {
+  "id": "hitachi-60148-verde",
+  "marca": "hitachi",
+  "codigo": "60148",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado HITACHI 200 EXCAVADORA",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-e59e9536bfdf.webp",
+   "ancho": 466,
+   "alto": 401
+  }
+ },
+ {
+  "id": "hitachi-60081-incoloro",
+  "marca": "hitachi",
+  "codigo": "60081",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. HITACHI ZX135US",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-dcb114b5ca5e.webp",
+   "ancho": 545,
+   "alto": 385
+  }
+ },
+ {
+  "id": "hitachi-60080-incoloro",
+  "marca": "hitachi",
+  "codigo": "60080",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado SUP. HITACHI ZX135US",
+  "color": "Incoloro",
+  "agujeros": "1",
+  "imagen": {
+   "archivo": "cr-03b216160512.webp",
+   "ancho": 433,
+   "alto": 398
+  }
+ },
+ {
+  "id": "xcmg-62671-incoloro",
+  "marca": "xcmg",
+  "codigo": "62671",
+  "tipo": "Puertas",
+  "descripcion": "Puerta agrícola - XCMG",
+  "color": "Incoloro",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-0930756386b4.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "hyundai-62742-incoloro",
+  "marca": "hyundai",
+  "codigo": "62742",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha HYUNDAI - 940C",
+  "color": "Incoloro",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-fe5d776db915.webp",
+   "ancho": 424,
+   "alto": 380
+  }
+ },
+ {
+  "id": "hyundai-62743-incoloro",
+  "marca": "hyundai",
+  "codigo": "62743",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda HYUNDAI - 940C",
+  "color": "Incoloro",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-03e885a51129.webp",
+   "ancho": 423,
+   "alto": 380
+  }
+ },
+ {
+  "id": "hyundai-60087-bronce",
+  "marca": "hyundai",
+  "codigo": "60087",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - HYUNDAI",
+  "color": "Bronce",
+  "imagen": {
+   "archivo": "cr-ad4d1ae121f6.webp",
+   "ancho": 580,
+   "alto": 383
+  }
+ },
+ {
+  "id": "hyundai-60946-verde",
+  "marca": "hyundai",
+  "codigo": "60946",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado HYUNDAI - RETROPALA",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-31694ae86eb1.webp",
+   "ancho": 454,
+   "alto": 387
+  }
+ },
+ {
+  "id": "hyundai-62393-incoloro",
+  "marca": "hyundai",
+  "codigo": "62393",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado HYUNDAI - agrícola",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-7fe8d1401a7b.webp",
+   "ancho": 584,
+   "alto": 375
+  }
+ },
+ {
+  "id": "hyundai-60132-incoloro",
+  "marca": "hyundai",
+  "codigo": "60132",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. HYUNDAI - 220",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-19eeab66abe3.webp",
+   "ancho": 579,
+   "alto": 374
+  }
+ },
+ {
+  "id": "hyundai-60149-verde",
+  "marca": "hyundai",
+  "codigo": "60149",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado HYUNDAI 220 EXCAVADORA",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-23afe41d1120.webp",
+   "ancho": 466,
+   "alto": 401
+  }
+ },
+ {
+  "id": "hyundai-60143-incoloro",
+  "marca": "hyundai",
+  "codigo": "60143",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado HYUNDAI - LC7",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-2cf356161546.webp",
+   "ancho": 568,
+   "alto": 374
+  }
+ },
+ {
+  "id": "hyundai-62424-incoloro",
+  "marca": "hyundai",
+  "codigo": "62424",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado HYUNDAI - inferior",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-a8b5633cec9f.webp",
+   "ancho": 597,
+   "alto": 388
+  }
+ },
+ {
+  "id": "hyundai-60994-incoloro",
+  "marca": "hyundai",
+  "codigo": "60994",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado HYUNDAI HL780",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-0d49bcd4f3b6.webp",
+   "ancho": 466,
+   "alto": 393
+  }
+ },
+ {
+  "id": "hyundai-62394-incoloro",
+  "marca": "hyundai",
+  "codigo": "62394",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado HYUNDAI",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-ac8565091ec4.webp",
+   "ancho": 574,
+   "alto": 372
+  }
+ },
+ {
+  "id": "hyundai-63021-verde",
+  "marca": "hyundai",
+  "codigo": "63021",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado HYUNDAI H940C",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-861c354b02f9.webp",
+   "ancho": 525,
+   "alto": 387
+  }
+ },
+ {
+  "id": "hyundai-3300055-verde",
+  "marca": "hyundai",
+  "codigo": "3300055",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado INF. HYUNDAI - ROBEX 290",
+  "color": "Verde"
+ },
+ {
+  "id": "hyundai-62317-verde",
+  "marca": "hyundai",
+  "codigo": "62317",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado SUP. HYUNDAI HL780 - HL750",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-fb1938087d35.webp",
+   "ancho": 396,
+   "alto": 395
+  }
+ },
+ {
+  "id": "hyundai-62439-verde",
+  "marca": "hyundai",
+  "codigo": "62439",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior HYUNDAI",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-fcfee6d3862e.webp",
+   "ancho": 583,
+   "alto": 385
+  }
+ },
+ {
+  "id": "hyundai-62515-incoloro",
+  "marca": "hyundai",
+  "codigo": "62515",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral HYUNDAI 220 LC95",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-7a92039d09ed.webp",
+   "ancho": 504,
+   "alto": 384
+  }
+ },
+ {
+  "id": "hyundai-62416-verde",
+  "marca": "hyundai",
+  "codigo": "62416",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL HYUNDAI - 930",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-e4c2808827a8.webp",
+   "ancho": 409,
+   "alto": 381
+  }
+ },
+ {
+  "id": "hyundai-62417-verde",
+  "marca": "hyundai",
+  "codigo": "62417",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL HYUNDAI - 930 - inferior",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-39fe24b5fd5f.webp",
+   "ancho": 556,
+   "alto": 386
+  }
+ },
+ {
+  "id": "hyundai-62451-verde",
+  "marca": "hyundai",
+  "codigo": "62451",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL HYUNDAI - 930 C",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-fc193ae9fa5d.webp",
+   "ancho": 498,
+   "alto": 373
+  }
+ },
+ {
+  "id": "hyundai-62688-incoloro",
+  "marca": "hyundai",
+  "codigo": "62688",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral HYUNDAI 140 LC9",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-cda194a41f27.webp",
+   "ancho": 304,
+   "alto": 398
+  }
+ },
+ {
+  "id": "hyundai-62589-incoloro",
+  "marca": "hyundai",
+  "codigo": "62589",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana derecha HYUNDAI - LC09",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-a07be0df19a8.webp",
+   "ancho": 517,
+   "alto": 380
+  }
+ },
+ {
+  "id": "hyundai-62446-incoloro",
+  "marca": "hyundai",
+  "codigo": "62446",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral HYUNDAI",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-3d006e081ed0.webp",
+   "ancho": 583,
+   "alto": 378
+  }
+ },
+ {
+  "id": "hyundai-62720-incoloro",
+  "marca": "hyundai",
+  "codigo": "62720",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL HYUNDAI 220 - 210",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-7eb732d949cc.webp",
+   "ancho": 411,
+   "alto": 367
+  }
+ },
+ {
+  "id": "liugong-60430-verde",
+  "marca": "liugong",
+  "codigo": "60430",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado LIUGONG",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-9374ebe7d675.webp",
+   "ancho": 481,
+   "alto": 373
+  }
+ },
+ {
+  "id": "liugong-60204-verde",
+  "marca": "liugong",
+  "codigo": "60204",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado LIUGONG 855H",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-14fac7ea7ab9.webp",
+   "ancho": 589,
+   "alto": 400
+  }
+ },
+ {
+  "id": "liugong-62672-incoloro",
+  "marca": "liugong",
+  "codigo": "62672",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado LIUGONG 915D",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-e6f0d6c6c058.webp",
+   "ancho": 571,
+   "alto": 373
+  }
+ },
+ {
+  "id": "liugong-62655-incoloro",
+  "marca": "liugong",
+  "codigo": "62655",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado LIUGONG 365A MINI CARGADOR",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-4e5153377e5c.webp",
+   "ancho": 436,
+   "alto": 386
+  }
+ },
+ {
+  "id": "liugong-60432-verde",
+  "marca": "liugong",
+  "codigo": "60432",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral FIJA LIUGONG",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-8d773d41fe9f.webp",
+   "ancho": 348,
+   "alto": 386
+  }
+ },
+ {
+  "id": "liugong-62646-incoloro",
+  "marca": "liugong",
+  "codigo": "62646",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco LIUGONG CLG820C",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-425888ca554f.webp",
+   "ancho": 309,
+   "alto": 394
+  }
+ },
+ {
+  "id": "bobcat-60689-verde",
+  "marca": "bobcat",
+  "codigo": "60689",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado BOBCAT - 6729776",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "6729776"
+  },
+  "imagen": {
+   "archivo": "cr-36eaa12d0ea1.webp",
+   "ancho": 499,
+   "alto": 389
+  }
+ },
+ {
+  "id": "bobcat-62358-verde",
+  "marca": "bobcat",
+  "codigo": "62358",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado BOBCAT",
+  "color": "Verde",
+  "agujeros": "11",
+  "imagen": {
+   "archivo": "cr-516c1fbec15f.webp",
+   "ancho": 563,
+   "alto": 382
+  }
+ },
+ {
+  "id": "bobcat-60156-verde",
+  "marca": "bobcat",
+  "codigo": "60156",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas BOBCAT",
+  "color": "Verde",
+  "agujeros": "11",
+  "imagen": {
+   "archivo": "cr-858d341e08aa.webp",
+   "ancho": 563,
+   "alto": 382
+  }
+ },
+ {
+  "id": "bobcat-60151-verde",
+  "marca": "bobcat",
+  "codigo": "60151",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta BOBCAT",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-827804339c0d.webp",
+   "ancho": 603,
+   "alto": 387
+  }
+ },
+ {
+  "id": "bobcat-63005-verde",
+  "marca": "bobcat",
+  "codigo": "63005",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta LAMINADA BOBCAT",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-56e00b38625c.webp",
+   "ancho": 567,
+   "alto": 339
+  }
+ },
+ {
+  "id": "bobcat-62675-incoloro",
+  "marca": "bobcat",
+  "codigo": "62675",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral MOVIL BOBCAT",
+  "color": "Incoloro",
+  "agujeros": "1",
+  "imagen": {
+   "archivo": "cr-ef852340c819.webp",
+   "ancho": 457,
+   "alto": 386
+  }
+ },
+ {
+  "id": "hidromek-60135-verde",
+  "marca": "hidromek",
+  "codigo": "60135",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado HIDROMEK RETROPALA 102B",
+  "color": "Verde",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-37ad029e088c.webp",
+   "ancho": 426,
+   "alto": 402
+  }
+ },
+ {
+  "id": "terex-62441-incoloro",
+  "marca": "terex",
+  "codigo": "62441",
+  "tipo": "Puertas",
+  "descripcion": "superior de Puerta izquierda TEREX PALA",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-2935ea8e5d74.webp",
+   "ancho": 602,
+   "alto": 394
+  }
+ },
+ {
+  "id": "terex-62442-incoloro",
+  "marca": "terex",
+  "codigo": "62442",
+  "tipo": "Puertas",
+  "descripcion": "superior de Puerta derecha TEREX PALA",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-d21aefcdd7f9.webp",
+   "ancho": 602,
+   "alto": 394
+  }
+ },
+ {
+  "id": "terex-62444-incoloro",
+  "marca": "terex",
+  "codigo": "62444",
+  "tipo": "Puertas",
+  "descripcion": "inferior de Puerta derecha TEREX PALA",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-78621e890d14.webp",
+   "ancho": 602,
+   "alto": 394
+  }
+ },
+ {
+  "id": "terex-62735-incoloro",
+  "marca": "terex",
+  "codigo": "62735",
+  "tipo": "Puertas",
+  "descripcion": "Fijo superior de Puerta TEREX 760B M12",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-774f08650cbb.webp",
+   "ancho": 375,
+   "alto": 390
+  }
+ },
+ {
+  "id": "terex-60696-verde",
+  "marca": "terex",
+  "codigo": "60696",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado IZQ. TEREX 760B",
+  "color": "Verde",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "NRPTX6099910M1"
+  },
+  "imagen": {
+   "archivo": "cr-80d33033289d.webp",
+   "ancho": 532,
+   "alto": 387
+  }
+ },
+ {
+  "id": "terex-60945-verde",
+  "marca": "terex",
+  "codigo": "60945",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado TEREX GRUA",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-ab564f56da33.webp",
+   "ancho": 484,
+   "alto": 387
+  }
+ },
+ {
+  "id": "terex-60077-verde",
+  "marca": "terex",
+  "codigo": "60077",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado TEREX GRUA",
+  "color": "Verde",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-8529ff21e9e8.webp",
+   "ancho": 507,
+   "alto": 395
+  }
+ },
+ {
+  "id": "terex-60522-verde",
+  "marca": "terex",
+  "codigo": "60522",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas TEREX GRUA",
+  "color": "Verde",
+  "agujeros": "15",
+  "imagen": {
+   "archivo": "cr-2148fad7863c.webp",
+   "ancho": 418,
+   "alto": 393
+  }
+ },
+ {
+  "id": "terex-60947-verde",
+  "marca": "terex",
+  "codigo": "60947",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado INF.izquierda TEREX GRUA",
+  "color": "Verde",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-25f7ff748fc5.webp",
+   "ancho": 444,
+   "alto": 386
+  }
+ },
+ {
+  "id": "terex-60213-incoloro",
+  "marca": "terex",
+  "codigo": "60213",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado TEREX GRUA",
+  "color": "Incoloro",
+  "agujeros": "10",
+  "imagen": {
+   "archivo": "cr-63dfa0228334.webp",
+   "ancho": 525,
+   "alto": 388
+  }
+ },
+ {
+  "id": "terex-60212-verde",
+  "marca": "terex",
+  "codigo": "60212",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado TEREX GRUA",
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-da41e6d5952d.webp",
+   "ancho": 589,
+   "alto": 388
+  }
+ },
+ {
+  "id": "terex-62734-incoloro",
+  "marca": "terex",
+  "codigo": "62734",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta TEREX GRUA TH 407",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "imagen": {
+   "archivo": "cr-c9916b66624e.webp",
+   "ancho": 444,
+   "alto": 380
+  }
+ },
+ {
+  "id": "terex-62582-incoloro",
+  "marca": "terex",
+  "codigo": "62582",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior TEREX GRUA",
+  "color": "Incoloro",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-f72b9cd501b1.webp",
+   "ancho": 393,
+   "alto": 381
+  }
+ },
+ {
+  "id": "terex-62691-incoloro",
+  "marca": "terex",
+  "codigo": "62691",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL inferior TEREX 760B",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-a4329ce5ed70.webp",
+   "ancho": 449,
+   "alto": 386
+  }
+ },
+ {
+  "id": "terex-63031-incoloro",
+  "marca": "terex",
+  "codigo": "63031",
+  "tipo": "Techos",
+  "descripcion": "Techo laminado TEREX RT665",
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-9d3adaecbc15.webp",
+   "ancho": 453,
+   "alto": 389
+  }
+ },
+ {
+  "id": "hamm-60574-verde",
+  "marca": "hamm",
+  "codigo": "60574",
+  "tipo": "Puertas",
+  "descripcion": "Puerta HAMM APLANADORA",
+  "color": "Verde",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-4c66efbf7a80.webp",
+   "ancho": 364,
+   "alto": 402
+  }
+ },
+ {
+  "id": "hamm-3300052-verde",
+  "marca": "hamm",
+  "codigo": "3300052",
+  "tipo": "Puertas",
+  "descripcion": "Fijo superior de Puerta HAMM HC119I",
+  "color": "Verde"
+ },
+ {
+  "id": "hamm-62730-verde",
+  "marca": "hamm",
+  "codigo": "62730",
+  "tipo": "Puertas",
+  "descripcion": "Puerta delantera HAMM GRW 280",
+  "color": "Verde",
+  "agujeros": "14",
+  "imagen": {
+   "archivo": "cr-034423212b1c.webp",
+   "ancho": 445,
+   "alto": 380
+  }
+ },
+ {
+  "id": "hamm-3300048-verde",
+  "marca": "hamm",
+  "codigo": "3300048",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado HAMM HC119I",
+  "color": "Verde"
+ },
+ {
+  "id": "hamm-3300051-verde",
+  "marca": "hamm",
+  "codigo": "3300051",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta HAMM HC119I",
+  "color": "Verde"
+ },
+ {
+  "id": "hamm-3300049-verde",
+  "marca": "hamm",
+  "codigo": "3300049",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL HAMM HC119I",
+  "color": "Verde"
+ },
+ {
+  "id": "hamm-3300050-verde",
+  "marca": "hamm",
+  "codigo": "3300050",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera FIJA HAMM HC119I",
+  "color": "Verde"
+ },
+ {
+  "id": "hamm-3300053-verde",
+  "marca": "hamm",
+  "codigo": "3300053",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana delantera HAMM HC119I",
+  "color": "Verde"
+ },
+ {
+  "id": "agrinar-60420-gris",
+  "marca": "agrinar",
+  "codigo": "60420",
+  "tipo": "Puertas",
+  "descripcion": "Puerta AGRINAR - 9014535",
+  "color": "Gris",
+  "agujeros": "10",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "9014535"
+  },
+  "imagen": {
+   "archivo": "cr-1f398ab6946d.webp",
+   "ancho": 500,
+   "alto": 386
+  }
+ },
+ {
+  "id": "agrinar-60419-gris",
+  "marca": "agrinar",
+  "codigo": "60419",
+  "tipo": "Puertas",
+  "descripcion": "Cristal inferior AGRINAR - 9014957",
+  "color": "Gris",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "9014957"
+  },
+  "imagen": {
+   "archivo": "cr-876c09550880.webp",
+   "ancho": 452,
+   "alto": 385
+  }
+ },
+ {
+  "id": "agrinar-60526-bronce",
+  "marca": "agrinar",
+  "codigo": "60526",
+  "tipo": "Puertas",
+  "descripcion": "Puerta AGRINAR 120",
+  "color": "Bronce",
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-93983bce49b4.webp",
+   "ancho": 493,
+   "alto": 388
+  }
+ },
+ {
+  "id": "agrinar-62368-bronce",
+  "marca": "agrinar",
+  "codigo": "62368",
+  "tipo": "Puertas",
+  "descripcion": "LATERAL AGRINAR superior de Puerta - 17MM",
+  "color": "Bronce",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-553589af4a58.webp",
+   "ancho": 392,
+   "alto": 393
+  }
+ },
+ {
+  "id": "agrinar-62356-bronce",
+  "marca": "agrinar",
+  "codigo": "62356",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado AGRINAR",
+  "color": "Bronce",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-cb8e49c02857.webp",
+   "ancho": 492,
+   "alto": 393
+  }
+ },
+ {
+  "id": "agrinar-60528-gris",
+  "marca": "agrinar",
+  "codigo": "60528",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado AGRINAR 150-4",
+  "color": "Gris",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-d43550e2fb39.webp",
+   "ancho": 492,
+   "alto": 387
+  }
+ },
+ {
+  "id": "agrinar-62466-bronce",
+  "marca": "agrinar",
+  "codigo": "62466",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado AGRINAR A150",
+  "color": "Bronce",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-6ec9c2a08df4.webp",
+   "ancho": 444,
+   "alto": 397
+  }
+ },
+ {
+  "id": "agrinar-60468-gris",
+  "marca": "agrinar",
+  "codigo": "60468",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta AGRINAR - 9012926",
+  "color": "Gris",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "9012926"
+  },
+  "imagen": {
+   "archivo": "cr-a20f137a9801.webp",
+   "ancho": 462,
+   "alto": 385
+  }
+ },
+ {
+  "id": "agrinar-60472-gris",
+  "marca": "agrinar",
+  "codigo": "60472",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta AGRINAR S.A. - 9012927",
+  "color": "Gris",
+  "agujeros": "4",
+  "codigoFabricante": {
+   "etiqueta": "Código del fabricante",
+   "valor": "9012927"
+  },
+  "imagen": {
+   "archivo": "cr-e74b770b6438.webp",
+   "ancho": 513,
+   "alto": 373
+  }
+ },
+ {
+  "id": "agrinar-60458-gris",
+  "marca": "agrinar",
+  "codigo": "60458",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta AGRINAR",
+  "color": "Gris",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-32adc7ba7932.webp",
+   "ancho": 534,
+   "alto": 389
+  }
+ },
+ {
+  "id": "agrinar-62371-bronce",
+  "marca": "agrinar",
+  "codigo": "62371",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta AGRINAR S.A",
+  "color": "Bronce",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-8bee509f41c1.webp",
+   "ancho": 467,
+   "alto": 393
+  }
+ },
+ {
+  "id": "agrinar-60542-bronce",
+  "marca": "agrinar",
+  "codigo": "60542",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral AGRINAR",
+  "color": "Bronce",
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-17678ba75963.webp",
+   "ancho": 422,
+   "alto": 393
+  }
+ },
+ {
+  "id": "agrinar-60535-gris",
+  "marca": "agrinar",
+  "codigo": "60535",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior AGRINAR",
+  "color": "Gris",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-a87ae46dc4c6.webp",
+   "ancho": 443,
+   "alto": 393
+  }
+ },
+ {
+  "id": "agrinar-60570-gris",
+  "marca": "agrinar",
+  "codigo": "60570",
+  "tipo": "Ventanas",
+  "descripcion": "LATERAL superior AGRINAR 120",
+  "color": "Gris",
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-020b5f62ac0b.webp",
+   "ancho": 458,
+   "alto": 384
+  }
+ },
+ {
+  "id": "agrinar-60527-bronce",
+  "marca": "agrinar",
+  "codigo": "60527",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral AGRINAR 120",
+  "color": "Bronce",
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-d347fd97d95a.webp",
+   "ancho": 434,
+   "alto": 387
+  }
+ },
+ {
+  "id": "zanello-62467-gris",
+  "marca": "zanello",
+  "codigo": "62467",
+  "tipo": "Puertas",
+  "descripcion": "Puerta ZANELLO 540C",
+  "color": "Gris",
+  "agujeros": "8",
+  "imagen": {
+   "archivo": "cr-3ced89f5ff56.webp",
+   "ancho": 451,
+   "alto": 384
+  }
+ }
+]
+};
