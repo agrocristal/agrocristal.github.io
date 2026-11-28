@@ -344,7 +344,6 @@
     });
     $('clearQ').addEventListener('click', function () { $('q').value = ''; state.f.q = ''; $('clearQ').hidden = true; applyFilters(); $('q').focus(); });
     fb.addEventListener('change', function () { state.f.brand = fb.value; state.f.type = ''; applyFilters(); });
-    $('fColor').addEventListener('change', function () { state.f.color = $('fColor').value; applyFilters(); });
     $('typeChips').addEventListener('click', function (e) {
       var c = e.target.closest('[data-type]'); if (!c) return;
       var v = c.getAttribute('data-type');
@@ -353,7 +352,7 @@
     });
     function clearAll() {
       state.f = { q: '', brand: '', type: '', color: '' };
-      $('q').value = ''; $('clearQ').hidden = true; fb.value = ''; $('fColor').value = '';
+      $('q').value = ''; $('clearQ').hidden = true; fb.value = '';
       applyFilters();
     }
     $('clearFilters').addEventListener('click', clearAll);
@@ -416,19 +415,9 @@
       return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-type="' + esc(t) + '" aria-pressed="' + on + '">' +
         esc(t) + ' <span>' + (counts[t] || 0) + '</span></button>';
     }).join('');
-    // colores
-    var cBase = filtered('color');
-    var colors = {};
-    cBase.forEach(function (x) { if (x.p.color) colors[x.p.color] = (colors[x.p.color] || 0) + 1; });
-    var fc = $('fColor');
-    var keep = state.f.color;
-    fc.innerHTML = '<option value="">Todos los colores</option>' + Object.keys(colors).sort(function (a, b) { return a.localeCompare(b, 'es'); })
-      .map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + ' (' + colors[c] + ')</option>'; }).join('') +
-      (keep && !colors[keep] ? '<option value="' + esc(keep) + '">' + esc(keep) + ' (0)</option>' : '');
-    fc.value = keep;
     $('fBrand').value = state.f.brand;
     // contador de filtros activos (móvil)
-    var n = (state.f.brand ? 1 : 0) + (state.f.type ? 1 : 0) + (state.f.color ? 1 : 0);
+    var n = (state.f.brand ? 1 : 0) + (state.f.type ? 1 : 0);
     $('filtersCount').hidden = !n; $('filtersCount').textContent = n;
     $('clearFilters').disabled = !(n || state.f.q);
     renderActiveBrand();
