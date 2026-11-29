@@ -792,10 +792,11 @@
 
   /* --------------------------------------------------------- formulario */
   var FIELDS = ['Nombre', 'Empresa', 'Cuit', 'Direccion', 'Localidad', 'Provincia', 'Cp', 'Transporte', 'Deposito', 'Comentarios'];
-  var RADIOS = { entrega: 'Entrega', embalaje: 'Embalaje', tmodo: 'Tmodo' };
+  var RADIOS = { entrega: 'Entrega', embalaje: 'Embalaje', tmodo: 'Tmodo', embalajeT: 'EmbalajeT' };
   var ENTREGA_TXT = { retiro: 'Retiro por fábrica', transporte: 'Envío por transporte', domicilio: 'Entrega a domicilio (mayorista)' };
   var EMBALAJE_TXT = { granel: 'A granel (sin embalaje)', carton: 'Caja de cartón (costo adicional)', madera: 'Cajón de madera (costo adicional)' };
-  var TMODO_TXT = { deposito: 'Llevarlo al depósito del transporte (sin costo, desde Córdoba o Buenos Aires)', retira: 'El transporte retira por fábrica' };
+  var TMODO_TXT = { deposito: 'AgroCristal lo entrega en el depósito del transporte (sin costo, desde Córdoba o Buenos Aires)', retira: 'El transporte retira por fábrica' };
+  var ADDR = ['Direccion', 'Localidad', 'Provincia', 'Cp'];
   function radioVal(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
   function entregaActual() {
     var e = state.form.entrega || '';
@@ -814,9 +815,18 @@
     $('subTransporte').hidden = e !== 'transporte';
     $('subDomicilio').hidden = e !== 'domicilio';
     qsa('.opt-card').forEach(function (c) { c.classList.toggle('on', c.querySelector('input').checked); });
-    $('wrapDeposito').hidden = !(e === 'transporte' && radioVal('tmodo') === 'deposito');
+    var tm = e === 'transporte' ? radioVal('tmodo') : '';
+    $('wrapTransporte').hidden = !tm;
+    $('wrapDeposito').hidden = tm !== 'deposito';
+    $('wrapEmbalajeT').hidden = tm !== 'retira';
+    $('noteCarton').hidden = tm !== 'deposito';
+    $('noteFlete').hidden = !tm;
+    // El domicilio del cliente solo se pide para entrega a domicilio.
+    qsa('.js-addr').forEach(function (w) { w.hidden = e !== 'domicilio'; });
+    if (e !== 'domicilio') ADDR.forEach(function (k) { setErr(k, ''); });
     if ($('wrapDeposito').hidden) setErr('Deposito', '');
-    if (e !== 'transporte') setErr('Transporte', '');
+    if ($('wrapTransporte').hidden) setErr('Transporte', '');
+    if ($('wrapEmbalajeT').hidden) setErr('EmbalajeT', '');
   }
   var touched = {};
   function fillForm() {
@@ -888,14 +898,17 @@
         if (!cuitValid(d)) return 'Ingresá un CUIT/CUIL válido. Revisá los números: el dígito verificador no coincide.';
         return '';
       case 'Direccion':
+        if (entregaActual() !== 'domicilio') return '';
         if (!c) return 'Ingresá la dirección de entrega.';
         if (c.length < 4 || !/[0-9A-Za-zÀ-ÿ]/.test(c)) return 'Indicá una dirección más completa (calle y número, ruta y km o establecimiento).';
         return '';
       case 'Localidad':
+        if (entregaActual() !== 'domicilio') return '';
         if (!c) return 'Ingresá la localidad.';
         if (c.length < 2) return 'Ingresá una localidad válida.';
         return '';
       case 'Provincia':
+        if (entregaActual() !== 'domicilio') return '';
         if (!c) return 'Elegí la provincia.';
         return '';
       case 'Entrega':
@@ -907,14 +920,17 @@
       case 'Tmodo':
         if (radioVal('entrega') === 'transporte' && !radioVal('tmodo')) return 'Elegí cómo llega el pedido al transporte.';
         return '';
+      case 'EmbalajeT':
+        if (radioVal('entrega') === 'transporte' && radioVal('tmodo') === 'retira' && !radioVal('embalajeT')) return 'Elegí caja de cartón o cajón de madera.';
+        return '';
       case 'Transporte':
-        if (radioVal('entrega') === 'transporte' && !c) return 'Indicá el nombre del transporte o expreso.';
+        if (radioVal('entrega') === 'transporte' && radioVal('tmodo') && !c) return 'Indicá el nombre del transporte o expreso.';
         return '';
       case 'Deposito':
         if (radioVal('entrega') === 'transporte' && radioVal('tmodo') === 'deposito' && c.length < 4) return 'Indicá la dirección del depósito donde dejamos el paquete.';
         return '';
       case 'Cp':
-        if (!c) return '';
+        if (!c || entregaActual() !== 'domicilio') return '';
         if (!/^[A-Za-z]?\d{4}[A-Za-z]{0,3}$/.test(c.replace(/\s/g, ''))) return 'Ingresá un código postal válido (por ejemplo 5000 o X5000ABC).';
         return '';
     }
@@ -923,7 +939,7 @@
   function validateForm(show) {
     readForm();
     var first = null;
-    var ORDER = ['Nombre', 'Empresa', 'Cuit', 'Entrega', 'Embalaje', 'Tmodo', 'Transporte', 'Deposito', 'Direccion', 'Localidad', 'Provincia', 'Cp', 'Comentarios'];
+    var ORDER = ['Nombre', 'Empresa', 'Cuit', 'Entrega', 'Embalaje', 'Tmodo', 'Transporte', 'Deposito', 'EmbalajeT', 'Direccion', 'Localidad', 'Provincia', 'Cp', 'Comentarios'];
     ORDER.forEach(function (k) {
       var m = checkField(k);
       if (show) setErr(k, m);
@@ -931,7 +947,7 @@
     });
     if (first && show) {
       var el = $('f' + first) || document.querySelector('#e' + first);
-      if (!$('f' + first)) { var grp = { Entrega: 'entrega', Embalaje: 'embalaje', Tmodo: 'tmodo' }[first]; el = document.querySelector('input[name="' + grp + '"]') || el; }
+      if (!$('f' + first)) { var grp = { Entrega: 'entrega', Embalaje: 'embalaje', Tmodo: 'tmodo', EmbalajeT: 'embalajeT' }[first]; el = document.querySelector('input[name="' + grp + '"]') || el; }
       el.focus();
       try { el.scrollIntoView({ block: 'center' }); } catch (e) { /* */ }
       toast('Completá tus datos para continuar.', 'warn');
@@ -943,7 +959,7 @@
       r.addEventListener('change', function () {
         readForm(); renderEntrega();
         var k = RADIOS[r.name]; setErr(k, '');
-        if (r.name === 'entrega') { setErr('Embalaje', ''); setErr('Tmodo', ''); }
+        if (r.name === 'entrega') { setErr('Embalaje', ''); setErr('Tmodo', ''); setErr('EmbalajeT', ''); }
       });
     });
     FIELDS.forEach(function (k) {
@@ -1004,18 +1020,24 @@
     } else if (e === 'transporte') {
       L.push('Modalidad: ' + (TMODO_TXT[f.tmodo] || ''));
       L.push('Transporte: ' + clean(f.transporte));
-      if (f.tmodo === 'deposito') L.push('Dirección del depósito: ' + clean(f.deposito));
-      L.push('Embalaje: Caja de cartón (costo adicional)');
+      if (f.tmodo === 'deposito') {
+        L.push('Dirección del depósito: ' + clean(f.deposito));
+        L.push('Embalaje: Caja de cartón (costo adicional)');
+      } else {
+        L.push('Embalaje: ' + (EMBALAJE_TXT[f.embalajeT] || ''));
+      }
       L.push('Flete: a cargo del cliente, se abona al transporte.');
     } else if (e === 'domicilio') {
       L.push('Entrega a coordinar. Entiendo que, según el destino, puede corresponder un porcentaje de flete.');
     }
-    L.push('');
-    L.push('*DATOS DE ENTREGA*');
-    L.push('Dirección: ' + clean(f.direccion));
-    L.push('Localidad: ' + clean(f.localidad));
-    L.push('Provincia: ' + clean(f.provincia));
-    if (clean(f.cp)) L.push('Código postal: ' + clean(f.cp).toUpperCase());
+    if (e === 'domicilio') {
+      L.push('');
+      L.push('*DATOS DE ENTREGA*');
+      L.push('Dirección: ' + clean(f.direccion));
+      L.push('Localidad: ' + clean(f.localidad));
+      L.push('Provincia: ' + clean(f.provincia));
+      if (clean(f.cp)) L.push('Código postal: ' + clean(f.cp).toUpperCase());
+    }
     L.push('');
     L.push('*CRISTALES SOLICITADOS*');
     state.items.forEach(function (it, i) {

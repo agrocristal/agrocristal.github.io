@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fuentes/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/barlow-semi-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261128a">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261128b">
 </head>
 <body>
 
@@ -227,11 +227,9 @@
           <h3>Envío por transporte</h3>
           <p>Coordinamos con el transporte o expreso que vos elijas, de dos maneras:</p>
           <ul class="del-list">
-            <li>Te lo llevamos <b>sin costo</b> hasta el depósito del transporte, desde Córdoba o Buenos Aires.</li>
-            <li>O el transporte <b>pasa a retirarlo</b> por nuestra fábrica.</li>
+            <li><b>A · El transporte retira por fábrica:</b> nos indicás qué transporte usás. Caja de cartón o cajón de madera, con costo adicional.</li>
+            <li><b>B · Lo llevamos al depósito del transporte, sin costo</b> (desde Córdoba o Buenos Aires): nos indicás el transporte y la dirección del depósito. Se envía en caja de cartón, con costo adicional.</li>
             <li>El flete lo abonás <b>directamente al transporte</b>.</li>
-            <li>La <b>caja de cartón</b> para el envío tiene un costo adicional.</li>
-            <li>Al cotizar nos indicás el <b>transporte</b> y la <b>dirección del depósito</b> donde dejar el paquete.</li>
           </ul>
           <span class="del-tag">Particulares y mayoristas</span>
         </article>
@@ -392,27 +390,42 @@
                 <label><input type="radio" name="embalaje" value="madera"><span>Cajón de madera <em>costo adicional</em></span></label>
               </div>
               <p class="err" id="eEmbalaje"></p>
-              <p class="sub-note"><svg aria-hidden="true"><use href="#i-info"/></svg> La dirección y el horario de retiro te los pasamos personalmente por WhatsApp.</p>
+              <p class="sub-note"><svg aria-hidden="true"><use href="#i-info"/></svg> El pedido queda listo para que lo retires por fábrica. La dirección y el horario te los pasamos personalmente por WhatsApp.</p>
             </div>
 
             <div class="sub-opts" id="subTransporte" hidden>
-              <p class="sub-title">¿Cómo llega al transporte? <span class="req">*</span></p>
+              <p class="sub-title">¿Cómo llega el pedido al transporte? <span class="req">*</span></p>
               <div class="pill-radios col">
-                <label><input type="radio" name="tmodo" value="deposito"><span>Lo llevan ustedes al depósito del transporte <em>sin costo · desde Córdoba o Buenos Aires</em></span></label>
-                <label><input type="radio" name="tmodo" value="retira"><span>El transporte pasa a retirarlo por fábrica</span></label>
+                <label><input type="radio" name="tmodo" value="retira"><span>A · El transporte retira por fábrica</span></label>
+                <label><input type="radio" name="tmodo" value="deposito"><span>B · AgroCristal lo entrega en el depósito del transporte <em>sin costo · desde Córdoba o Buenos Aires</em></span></label>
               </div>
               <p class="err" id="eTmodo"></p>
-              <label class="sub-label" for="fTransporte">Transporte o expreso <span class="req">*</span></label>
-              <input id="fTransporte" name="transporte" type="text" maxlength="80" placeholder="Nombre del transporte o expreso">
-              <p class="err" id="eTransporte"></p>
+
+              <div id="wrapTransporte" hidden>
+                <label class="sub-label" for="fTransporte">Transporte o expreso <span class="req">*</span></label>
+                <input id="fTransporte" name="transporte" type="text" maxlength="80" placeholder="Nombre del transporte o expreso">
+                <p class="err" id="eTransporte"></p>
+              </div>
+
               <div id="wrapDeposito" hidden>
                 <label class="sub-label" for="fDeposito">Dirección del depósito del transporte <span class="req">*</span></label>
-                <input id="fDeposito" name="deposito" type="text" maxlength="160" placeholder="Calle, número y localidad del depósito donde dejamos el paquete">
+                <input id="fDeposito" name="deposito" type="text" maxlength="160" placeholder="Calle, número, localidad y provincia del depósito">
                 <p class="err" id="eDeposito"></p>
               </div>
-              <ul class="sub-note list">
+
+              <div id="wrapEmbalajeT" hidden>
+                <p class="sub-title sub-gap">Embalaje <span class="req">*</span></p>
+                <div class="pill-radios">
+                  <label><input type="radio" name="embalajeT" value="carton"><span>Caja de cartón <em>costo adicional</em></span></label>
+                  <label><input type="radio" name="embalajeT" value="madera"><span>Cajón de madera <em>costo adicional</em></span></label>
+                </div>
+                <p class="err" id="eEmbalajeT"></p>
+              </div>
+
+              <p class="sub-note" id="noteCarton" hidden><svg aria-hidden="true"><use href="#i-box"/></svg> Para esta modalidad el pedido se envía en caja de cartón, que tiene un costo adicional.</p>
+
+              <ul class="sub-note list" id="noteFlete" hidden>
                 <li>El flete lo abonás directamente al transporte.</li>
-                <li>La caja de cartón para el envío tiene un costo adicional.</li>
               </ul>
             </div>
 
@@ -424,25 +437,25 @@
             </div>
           </fieldset>
 
-          <div class="f full">
+          <div class="f full js-addr" hidden>
             <label for="fDireccion"><span id="dirLabel">Dirección de entrega</span> <span class="req" id="dirReq">*</span></label>
             <input id="fDireccion" name="direccion" type="text" autocomplete="street-address" maxlength="160" placeholder="Calle y número, ruta y km, establecimiento o campo">
             <p class="hint">Si es una zona rural, podés indicar ruta, kilómetro, establecimiento o campo.</p>
             <p class="err" id="eDireccion"></p>
           </div>
-          <div class="f">
+          <div class="f js-addr" hidden>
             <label for="fLocalidad">Localidad <span class="req">*</span></label>
             <input id="fLocalidad" name="localidad" type="text" autocomplete="address-level2" maxlength="80">
             <p class="err" id="eLocalidad"></p>
           </div>
-          <div class="f">
+          <div class="f js-addr" hidden>
             <label for="fProvincia">Provincia <span class="req">*</span></label>
             <select id="fProvincia" name="provincia" autocomplete="address-level1">
               <option value="">Elegí una provincia</option>
             </select>
             <p class="err" id="eProvincia"></p>
           </div>
-          <div class="f">
+          <div class="f js-addr" hidden>
             <label for="fCp">Código postal <span class="opt">(opcional)</span></label>
             <input id="fCp" name="cp" type="text" autocomplete="postal-code" maxlength="10">
             <p class="err" id="eCp"></p>
@@ -543,8 +556,8 @@
 
 <noscript><div class="noscript">Para usar el catálogo y armar tu cotización necesitás habilitar JavaScript en tu navegador.</div></noscript>
 
-<script src="assets/js/config.js?v=20261128a"></script>
-<script src="data/catalogo.js?v=20261128a"></script>
-<script src="assets/js/app.js?v=20261128a"></script>
+<script src="assets/js/config.js?v=20261128b"></script>
+<script src="data/catalogo.js?v=20261128b"></script>
+<script src="assets/js/app.js?v=20261128b"></script>
 </body>
 </html>

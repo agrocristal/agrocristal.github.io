@@ -520,6 +520,7 @@ body.ov-drawer .fab,body.ov-modal .fab{display:none}
 .oc-txt strong{color:var(--ink);font-size:15.5px}
 .oc-txt span{font-size:13.5px;color:var(--muted)}
 .sub-opts{margin-top:10px;padding:14px;border-radius:14px;background:#fff;border:1px dashed var(--line-2)}
+.sub-gap{margin-top:14px!important}
 .sub-title{margin:0 0 8px;font-weight:700;font-size:14.5px;color:var(--ink)}
 .pill-radios{display:flex;flex-wrap:wrap;gap:8px}
 .pill-radios.col{flex-direction:column}
