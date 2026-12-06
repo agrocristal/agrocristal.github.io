@@ -44,6 +44,7 @@
   var SS = store('sessionStorage');
   function readJSON(st, key) { if (!st) return null; try { return JSON.parse(st.getItem(key)); } catch (e) { return null; } }
   function writeJSON(st, key, val) { if (!st) return; try { st.setItem(key, JSON.stringify(val)); } catch (e) { /* sin espacio */ } }
+  var CAMION_MSG = CFG.mensajeCamion || '¡Hola! Quería consultar por un parabrisas de camión. Marca y modelo: ';
   function waLink(text) {
     return 'https://wa.me/' + WA_NUM + (text ? '?text=' + encodeURIComponent(text) : '');
   }
@@ -283,6 +284,7 @@
   function initStatic() {
     var general = waLink(CFG.mensajeConsultaGeneral || '');
     ['fabBtn', 'topWa', 'heroWa', 'footWa', 'emptyWa', 'aboutWa'].forEach(function (id) { var a = $(id); if (a) a.href = general; });
+    if ($('truckWa')) $('truckWa').href = waLink(CAMION_MSG);
     $('plainWa').href = waLink('');
     $('footNumber').textContent = CFG.whatsappNumeroVisible || ('+' + WA_NUM);
     $('fallbackNumber').textContent = CFG.whatsappNumeroVisible || ('+' + WA_NUM);
@@ -436,11 +438,13 @@
       : total + ' ' + plural(total, 'resultado', 'resultados');
     renderCards(true);
     $('empty').hidden = total > 0;
+    var tn = document.querySelector('.truck-note'); if (tn) tn.hidden = !total;
     if (!total) {
       var q = (state.f.q || '').trim();
       $('emptyWa').href = waLink(q
         ? '¡Hola! Estoy buscando un cristal y no lo encuentro en el catálogo: ' + q
         : (CFG.mensajeConsultaGeneral || ''));
+      if ($('emptyTruck')) $('emptyTruck').href = waLink(CAMION_MSG + q);
     }
   }
   function renderActiveBrand() {

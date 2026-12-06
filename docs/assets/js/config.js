@@ -19,6 +19,9 @@ window.AGROCRISTAL_CONFIG = {
   minimoMayorista: 4,
 
   /* Mensaje inicial del botón flotante de WhatsApp (consulta general). */
+  /* Mensaje que se abre en WhatsApp desde el aviso de parabrisas para camiones. */
+  mensajeCamion: '¡Hola! Quería consultar por un parabrisas de camión. Marca y modelo: ',
+
   mensajeConsultaGeneral:
     "¡Hola! Quisiera realizar una consulta sobre cristales para maquinaria agrícola.",
 
