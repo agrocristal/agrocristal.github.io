@@ -438,7 +438,6 @@
       : total + ' ' + plural(total, 'resultado', 'resultados');
     renderCards(true);
     $('empty').hidden = total > 0;
-    var tn = document.querySelector('.truck-note'); if (tn) tn.hidden = !total;
     if (!total) {
       var q = (state.f.q || '').trim();
       $('emptyWa').href = waLink(q
