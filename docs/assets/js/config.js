@@ -19,6 +19,9 @@ window.AGROCRISTAL_CONFIG = {
   minimoMayorista: 4,
 
   /* Mensaje inicial del botón flotante de WhatsApp (consulta general). */
+  /* Mensaje que se abre en WhatsApp para enviar la foto de un cristal que no está en el catálogo. */
+  mensajeFoto: '¡Hola! No encuentro mi cristal en el catálogo. Les mando una foto. Marca y modelo de la máquina: ',
+
   /* Mensaje que se abre en WhatsApp desde el aviso de parabrisas para camiones. */
   mensajeCamion: '¡Hola! Quería consultar por un parabrisas de camión. Marca y modelo: ',
 
