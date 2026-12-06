@@ -3,175 +3,182 @@
  * Contiene únicamente información pública. Ver LEEME.md > "Cómo actualizar el catálogo".
  */
 window.AGROCRISTAL_CATALOGO = {
- "version": "9f7b5ed0",
+ "version": "28bd7e12",
  "marcas": [
  {
   "id": "agrinar",
   "nombre": "AGRINAR",
   "logo": "assets/marcas/agrinar.webp",
   "fondoLogo": "claro",
-  "orden": 13
+  "orden": 14
  },
  {
   "id": "bobcat",
   "nombre": "BOBCAT",
   "logo": "assets/marcas/bobcat.webp",
   "fondoLogo": "claro",
-  "orden": 19
+  "orden": 20
  },
  {
   "id": "caiman",
   "nombre": "CAIMAN",
   "logo": "assets/marcas/caiman.webp",
   "fondoLogo": "claro",
-  "orden": 12
+  "orden": 13
  },
  {
   "id": "case-ih",
   "nombre": "CASE IH",
   "logo": "assets/marcas/case-ih.webp",
   "fondoLogo": "claro",
-  "orden": 2
+  "orden": 3
  },
  {
   "id": "caterpillar",
   "nombre": "CATERPILLAR",
   "logo": "assets/marcas/caterpillar.webp",
   "fondoLogo": "claro",
-  "orden": 6
+  "orden": 7
  },
  {
   "id": "cukurova",
   "nombre": "CUKUROVA",
   "logo": "assets/marcas/cukurova.webp",
   "fondoLogo": "claro",
-  "orden": 24
+  "orden": 25
  },
  {
   "id": "hamm",
   "nombre": "HAMM",
   "logo": "assets/marcas/hamm.webp",
   "fondoLogo": "claro",
-  "orden": 22
+  "orden": 23
  },
  {
   "id": "hidromek",
   "nombre": "HIDROMEK",
   "logo": "assets/marcas/hidromek.webp",
   "fondoLogo": "claro",
-  "orden": 23
+  "orden": 24
  },
  {
   "id": "hitachi",
   "nombre": "HITACHI",
   "logo": "assets/marcas/hitachi.webp",
   "fondoLogo": "claro",
-  "orden": 15
+  "orden": 16
  },
  {
   "id": "hyundai",
   "nombre": "HYUNDAI",
   "logo": "assets/marcas/hyundai.webp",
   "fondoLogo": "claro",
-  "orden": 11
+  "orden": 12
  },
  {
   "id": "jcb",
   "nombre": "JCB",
   "logo": "assets/marcas/jcb.webp",
   "fondoLogo": "claro",
-  "orden": 10
+  "orden": 11
+ },
+ {
+  "id": "john-deere",
+  "nombre": "JOHN DEERE",
+  "logo": "assets/marcas/john-deere.webp",
+  "fondoLogo": "claro",
+  "orden": 1
  },
  {
   "id": "komatsu",
   "nombre": "KOMATSU",
   "logo": "assets/marcas/komatsu.webp",
   "fondoLogo": "claro",
-  "orden": 9
+  "orden": 10
  },
  {
   "id": "liebherr",
   "nombre": "LIEBHERR",
   "logo": "assets/marcas/liebherr.webp",
   "fondoLogo": "claro",
-  "orden": 16
+  "orden": 17
  },
  {
   "id": "liugong",
   "nombre": "LIUGONG",
   "logo": "assets/marcas/liugong.webp",
   "fondoLogo": "claro",
-  "orden": 18
+  "orden": 19
  },
  {
   "id": "massey-ferguson",
   "nombre": "MASSEY FERGUSON",
   "logo": "assets/marcas/massey-ferguson.webp",
   "fondoLogo": "claro",
-  "orden": 4
+  "orden": 5
  },
  {
   "id": "metalfor",
   "nombre": "METALFOR",
   "logo": "assets/marcas/metalfor.webp",
   "fondoLogo": "claro",
-  "orden": 7
+  "orden": 8
  },
  {
   "id": "new-holland",
   "nombre": "NEW HOLLAND",
   "logo": "assets/marcas/new-holland.webp",
   "fondoLogo": "claro",
-  "orden": 1
+  "orden": 2
  },
  {
   "id": "pauny",
   "nombre": "PAUNY",
   "logo": "assets/marcas/pauny.webp",
   "fondoLogo": "claro",
-  "orden": 3
+  "orden": 4
  },
  {
   "id": "pla",
   "nombre": "PLA",
   "logo": "assets/marcas/pla.webp",
   "fondoLogo": "claro",
-  "orden": 8
+  "orden": 9
  },
  {
   "id": "terex",
   "nombre": "TEREX",
   "logo": "assets/marcas/terex.webp",
   "fondoLogo": "claro",
-  "orden": 21
+  "orden": 22
  },
  {
   "id": "valtra",
   "nombre": "VALTRA",
   "logo": "assets/marcas/valtra.webp",
   "fondoLogo": "claro",
-  "orden": 5
+  "orden": 6
  },
  {
   "id": "volvo",
   "nombre": "VOLVO",
   "logo": "assets/marcas/volvo.webp",
   "fondoLogo": "claro",
-  "orden": 14
+  "orden": 15
  },
  {
   "id": "xcmg",
   "nombre": "XCMG",
   "logo": "assets/marcas/xcmg.webp",
   "fondoLogo": "claro",
-  "orden": 17
+  "orden": 18
  },
  {
   "id": "zanello",
   "nombre": "ZANELLO",
   "logo": "assets/marcas/zanello.webp",
   "fondoLogo": "claro",
-  "orden": 20
+  "orden": 21
  }
 ],
  "cristales": [
@@ -5820,6 +5827,1285 @@ window.AGROCRISTAL_CATALOGO = {
    "archivo": "cr-3ced89f5ff56.webp",
    "ancho": 451,
    "alto": 384
+  }
+ },
+ {
+  "id": "john-deere-60002-verde",
+  "marca": "john-deere",
+  "codigo": "60002",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado derecho - CAB-TRAC TRACTOR JOHN DEERE - INFERIOR - JDT003",
+  "color": "Verde",
+  "medidas": "665 × 445 mm",
+  "imagen": {
+   "archivo": "cr-b011de2f2bcf.webp",
+   "ancho": 571,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60000-verde",
+  "marca": "john-deere",
+  "codigo": "60000",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - CAB-TRAC TRACTOR JOHN DEERE - JDT001",
+  "color": "Verde",
+  "medidas": "1378 × 790 mm",
+  "imagen": {
+   "archivo": "cr-385eee766b39.webp",
+   "ancho": 634,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60001-verde",
+  "marca": "john-deere",
+  "codigo": "60001",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado izquierdo - CAB-TRAC TRACTOR JOHN DEERE - INFERIOR - JDT002",
+  "color": "Verde",
+  "medidas": "665 × 445 mm",
+  "imagen": {
+   "archivo": "cr-28e55945dd03.webp",
+   "ancho": 627,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60003-verde",
+  "marca": "john-deere",
+  "codigo": "60003",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda - CAB-TRAC TRACTOR JOHN DEERE - JDT004",
+  "color": "Verde",
+  "agujeros": "7",
+  "medidas": "693 × 1465 mm",
+  "imagen": {
+   "archivo": "cr-5093d83ac88d.webp",
+   "ancho": 630,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60004-verde",
+  "marca": "john-deere",
+  "codigo": "60004",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha - CAB-TRAC TRACTOR JOHN DEERE - JDT005",
+  "color": "Verde",
+  "medidas": "693 × 1465 mm",
+  "imagen": {
+   "archivo": "cr-dab0db82dfb7.webp",
+   "ancho": 605,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60005-verde",
+  "marca": "john-deere",
+  "codigo": "60005",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana izquierda - CAB-TRAC TRACTOR JOHN DEERE - JDT007",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "445 × 800 mm",
+  "imagen": {
+   "archivo": "cr-686fa66f61e7.webp",
+   "ancho": 637,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60007-verde",
+  "marca": "john-deere",
+  "codigo": "60007",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta - CAB-TRAC TRACTOR JOHN DEERE - JDT008",
+  "color": "Verde",
+  "agujeros": "8",
+  "medidas": "1375 × 790 mm",
+  "imagen": {
+   "archivo": "cr-f61775a03484.webp",
+   "ancho": 640,
+   "alto": 518
+  }
+ },
+ {
+  "id": "john-deere-60006-verde",
+  "marca": "john-deere",
+  "codigo": "60006",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana derecha - CAB-TRAC TRACTOR JOHN DEERE - JDT006",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "445 × 800 mm",
+  "imagen": {
+   "archivo": "cr-653bd6ca0453.webp",
+   "ancho": 640,
+   "alto": 457
+  }
+ },
+ {
+  "id": "john-deere-60027-verde",
+  "marca": "john-deere",
+  "codigo": "60027",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - CAB-TRAC TRACTOR JOHN DEERE - JDT 001",
+  "color": "Verde",
+  "medidas": "1368 × 760 mm",
+  "imagen": {
+   "archivo": "cr-2b9f23ffa725.webp",
+   "ancho": 561,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60026-verde",
+  "marca": "john-deere",
+  "codigo": "60026",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta - CAB-TRAC TRACTOR JOHN DEERE - JDT 008 - C/8 AGS.",
+  "color": "Verde",
+  "agujeros": "8",
+  "medidas": "1356 × 775 mm",
+  "imagen": {
+   "archivo": "cr-5e3d2d643e01.webp",
+   "ancho": 552,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60359-verde",
+  "marca": "john-deere",
+  "codigo": "60359",
+  "tipo": "Puertas",
+  "descripcion": "Puerta - CAB-TRAC TRACTOR JOHN DEERE 310 D - C/3 AG.",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "575 × 1062 mm",
+  "imagen": {
+   "archivo": "cr-1209d0e09fd6.webp",
+   "ancho": 528,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60372-verde",
+  "marca": "john-deere",
+  "codigo": "60372",
+  "tipo": "Puertas",
+  "descripcion": "Puerta - CAB-TRAC TRACTOR JOHN DEERE MOD. 310 D - C/5 AG.",
+  "color": "Verde",
+  "agujeros": "5"
+ },
+ {
+  "id": "john-deere-60395-verde",
+  "marca": "john-deere",
+  "codigo": "60395",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE 310",
+  "color": "Verde",
+  "agujeros": "8",
+  "medidas": "698 × 842 mm",
+  "imagen": {
+   "archivo": "cr-0b2ab5a8d838.webp",
+   "ancho": 640,
+   "alto": 433
+  }
+ },
+ {
+  "id": "john-deere-60387-verde",
+  "marca": "john-deere",
+  "codigo": "60387",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera móvil - JOHN DEERE 7530 C/8 AG.",
+  "color": "Verde",
+  "agujeros": "8",
+  "medidas": "581 × 1063 mm",
+  "imagen": {
+   "archivo": "cr-0cdbee85eec3.webp",
+   "ancho": 640,
+   "alto": 499
+  }
+ },
+ {
+  "id": "john-deere-60374-verde",
+  "marca": "john-deere",
+  "codigo": "60374",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete - CAB-TRAC TRACTOR JOHN DEERE MOD.310D-C/5 AG.",
+  "color": "Verde",
+  "agujeros": "5"
+ },
+ {
+  "id": "john-deere-2203049-verde",
+  "marca": "john-deere",
+  "codigo": "2203049",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE 310 MILICIC 310",
+  "color": "Verde",
+  "medidas": "600 × 1415 mm",
+  "imagen": {
+   "archivo": "cr-9f78c7c38900.webp",
+   "ancho": 607,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-6426-verde",
+  "marca": "john-deere",
+  "codigo": "6426",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta móvil - JOHN DEERE 310",
+  "color": "Verde",
+  "medidas": "1205 × 335 mm",
+  "imagen": {
+   "archivo": "cr-79d3ecfd99da.webp",
+   "ancho": 640,
+   "alto": 407
+  }
+ },
+ {
+  "id": "john-deere-60061-verde",
+  "marca": "john-deere",
+  "codigo": "60061",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda - JOHN DEERE 5090 FASE II",
+  "color": "Verde",
+  "agujeros": "7",
+  "medidas": "695 × 1452 mm",
+  "imagen": {
+   "archivo": "cr-c65778f0e348.webp",
+   "ancho": 394,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60062-verde",
+  "marca": "john-deere",
+  "codigo": "60062",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana derecha - JOHN DEERE 5090 FASE II",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "442 × 812 mm",
+  "imagen": {
+   "archivo": "cr-8cc26aaa2b30.webp",
+   "ancho": 592,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60063-verde",
+  "marca": "john-deere",
+  "codigo": "60063",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana izquierda - JOHN DEERE 5090 FASE II",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "442 × 812 mm",
+  "imagen": {
+   "archivo": "cr-082fbbfd73a8.webp",
+   "ancho": 626,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60111-verde",
+  "marca": "john-deere",
+  "codigo": "60111",
+  "tipo": "Ventanas",
+  "descripcion": "PAR móvil medio - JOHN DEERE 310 J",
+  "color": "Verde",
+  "agujeros": "6",
+  "medidas": "1005 × 510 mm",
+  "imagen": {
+   "archivo": "cr-1f9afde8fc4b.webp",
+   "ancho": 640,
+   "alto": 420
+  }
+ },
+ {
+  "id": "john-deere-62349-incoloro",
+  "marca": "john-deere",
+  "codigo": "62349",
+  "tipo": "Puertas",
+  "descripcion": "Puerta - JOHN DEERE - 6970 - C/7 AG.",
+  "color": "Incoloro",
+  "agujeros": "7",
+  "medidas": "1029 × 1524 mm",
+  "imagen": {
+   "archivo": "cr-a23984a734ad.webp",
+   "ancho": 590,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60518-gris",
+  "marca": "john-deere",
+  "codigo": "60518",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas c/BC - JOHN DEERE 5725",
+  "color": "Gris",
+  "medidas": "1300 × 834 mm",
+  "imagen": {
+   "archivo": "cr-76df46e1589c.webp",
+   "ancho": 640,
+   "alto": 442
+  }
+ },
+ {
+  "id": "john-deere-62355-verde",
+  "marca": "john-deere",
+  "codigo": "62355",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral - JOHN DEERE 310 ESQUINERO",
+  "color": "Verde",
+  "medidas": "585 × 1430 mm",
+  "imagen": {
+   "archivo": "cr-733674e8a344.webp",
+   "ancho": 583,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60521-gris",
+  "marca": "john-deere",
+  "codigo": "60521",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana fija izquierda c/BC - JOHN DEERE - DELANTERA",
+  "color": "Gris",
+  "medidas": "378 × 585 mm",
+  "imagen": {
+   "archivo": "cr-539157e0d854.webp",
+   "ancho": 508,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-2203495-verde",
+  "marca": "john-deere",
+  "codigo": "2203495",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE 310",
+  "color": "Verde",
+  "agujeros": "5",
+  "medidas": "295 × 768 mm",
+  "imagen": {
+   "archivo": "cr-7f0068d56be5.webp",
+   "ancho": 495,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-2203496-verde",
+  "marca": "john-deere",
+  "codigo": "2203496",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE 310",
+  "color": "Verde",
+  "agujeros": "5",
+  "medidas": "308 × 1011 mm",
+  "imagen": {
+   "archivo": "cr-220ea2c01f3e.webp",
+   "ancho": 491,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60075-verde",
+  "marca": "john-deere",
+  "codigo": "60075",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta móvil - JOHN DEERE 310",
+  "color": "Verde",
+  "agujeros": "6",
+  "medidas": "1005 × 620 mm",
+  "imagen": {
+   "archivo": "cr-22936bac1b74.webp",
+   "ancho": 640,
+   "alto": 402
+  }
+ },
+ {
+  "id": "john-deere-60524-gris",
+  "marca": "john-deere",
+  "codigo": "60524",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana fija derecha c/BC - JOHN DEERE - DELANTERA",
+  "color": "Gris",
+  "medidas": "389 × 590 mm",
+  "imagen": {
+   "archivo": "cr-205770e951f6.webp",
+   "ancho": 559,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62328-gris",
+  "marca": "john-deere",
+  "codigo": "62328",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete fijo - JOHN DEERE 5045 C/2AG",
+  "color": "Gris",
+  "agujeros": "2",
+  "medidas": "250 × 606 mm",
+  "imagen": {
+   "archivo": "cr-affd2f5ad0e0.webp",
+   "ancho": 485,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62325-gris",
+  "marca": "john-deere",
+  "codigo": "62325",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda - JOHN DEERE 5045 C/10AG",
+  "color": "Gris",
+  "agujeros": "10",
+  "medidas": "873 × 1417 mm",
+  "imagen": {
+   "archivo": "cr-7fb4d3c08cb0.webp",
+   "ancho": 503,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62326-gris",
+  "marca": "john-deere",
+  "codigo": "62326",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha - JOHN DEERE 5045 C/8AG",
+  "color": "Gris",
+  "agujeros": "8",
+  "medidas": "873 × 1420 mm",
+  "imagen": {
+   "archivo": "cr-f4e7e3c17977.webp",
+   "ancho": 463,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62327-gris",
+  "marca": "john-deere",
+  "codigo": "62327",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas - JOHN DEERE 5045 C/4AG.",
+  "color": "Gris",
+  "agujeros": "4",
+  "medidas": "1087 × 818 mm",
+  "imagen": {
+   "archivo": "cr-5516697b01f3.webp",
+   "ancho": 640,
+   "alto": 500
+  }
+ },
+ {
+  "id": "john-deere-60104-bronce",
+  "marca": "john-deere",
+  "codigo": "60104",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - JOHN DEERE - C/4AG",
+  "color": "Bronce",
+  "agujeros": "4",
+  "medidas": "1377 × 754 mm",
+  "imagen": {
+   "archivo": "cr-d7fda07bfe4e.webp",
+   "ancho": 640,
+   "alto": 418
+  }
+ },
+ {
+  "id": "john-deere-60068-bronce",
+  "marca": "john-deere",
+  "codigo": "60068",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado derecho - JOHN DEERE - C/2AG",
+  "color": "Bronce",
+  "agujeros": "2",
+  "medidas": "674 × 705 mm",
+  "imagen": {
+   "archivo": "cr-c364ee593e4a.webp",
+   "ancho": 640,
+   "alto": 467
+  }
+ },
+ {
+  "id": "john-deere-60067-bronce",
+  "marca": "john-deere",
+  "codigo": "60067",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado izquierdo - JOHN DEERE - C/2AG",
+  "color": "Bronce",
+  "agujeros": "2",
+  "medidas": "674 × 705 mm",
+  "imagen": {
+   "archivo": "cr-ceccf3a38da4.webp",
+   "ancho": 640,
+   "alto": 477
+  }
+ },
+ {
+  "id": "john-deere-60115-verde",
+  "marca": "john-deere",
+  "codigo": "60115",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado inferior - JOHN DEERE 310",
+  "color": "Verde",
+  "medidas": "1000 × 405 mm",
+  "imagen": {
+   "archivo": "cr-01b651cab080.webp",
+   "ancho": 640,
+   "alto": 418
+  }
+ },
+ {
+  "id": "john-deere-60116-verde",
+  "marca": "john-deere",
+  "codigo": "60116",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado inferior - JOHN DEERE",
+  "color": "Verde",
+  "medidas": "865 × 375 mm",
+  "imagen": {
+   "archivo": "cr-a18fae01be6f.webp",
+   "ancho": 640,
+   "alto": 431
+  }
+ },
+ {
+  "id": "john-deere-60492-verde",
+  "marca": "john-deere",
+  "codigo": "60492",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda - JOHN DEERE - C/3AG.",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "650 × 800 mm",
+  "imagen": {
+   "archivo": "cr-f7655b76a414.webp",
+   "ancho": 530,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60496-bronce",
+  "marca": "john-deere",
+  "codigo": "60496",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE - C/3AG-068",
+  "color": "Bronce",
+  "agujeros": "3",
+  "medidas": "495 × 791 mm",
+  "imagen": {
+   "archivo": "cr-763f19de1d40.webp",
+   "ancho": 433,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60497-bronce",
+  "marca": "john-deere",
+  "codigo": "60497",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral inferior - JOHN DEERE - C/3AG",
+  "color": "Bronce",
+  "agujeros": "3",
+  "medidas": "693 × 660 mm",
+  "imagen": {
+   "archivo": "cr-0308b4ba3e3c.webp",
+   "ancho": 473,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62378-incoloro",
+  "marca": "john-deere",
+  "codigo": "62378",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas - JOHN DEERE 200 D SUPERIOR - 160 SUPERIOR",
+  "color": "Incoloro",
+  "agujeros": "1",
+  "medidas": "840 × 1112 mm",
+  "imagen": {
+   "archivo": "cr-989d6418decc.webp",
+   "ancho": 640,
+   "alto": 409
+  }
+ },
+ {
+  "id": "john-deere-62438-verde",
+  "marca": "john-deere",
+  "codigo": "62438",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE - 6300 - C/9 AG.",
+  "color": "Verde",
+  "agujeros": "9",
+  "medidas": "719 × 1442 mm",
+  "imagen": {
+   "archivo": "cr-cdda7e6febb3.webp",
+   "ancho": 622,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60974-verde",
+  "marca": "john-deere",
+  "codigo": "60974",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha - JOHN DEERE 310 INFERIOR PUERTA",
+  "color": "Verde",
+  "agujeros": "2",
+  "medidas": "788 × 665 mm",
+  "imagen": {
+   "archivo": "cr-0a2679c54a63.webp",
+   "ancho": 640,
+   "alto": 461
+  }
+ },
+ {
+  "id": "john-deere-60975-verde",
+  "marca": "john-deere",
+  "codigo": "60975",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda c/BC - JOHN DEERE 310 INFERIOR PUERTA",
+  "color": "Verde",
+  "agujeros": "5",
+  "medidas": "788 × 665 mm",
+  "imagen": {
+   "archivo": "cr-9f628b7bd070.webp",
+   "ancho": 640,
+   "alto": 452
+  }
+ },
+ {
+  "id": "john-deere-60138-incoloro",
+  "marca": "john-deere",
+  "codigo": "60138",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco - JOHN DEERE 310 E",
+  "color": "Incoloro",
+  "medidas": "356 × 673 mm",
+  "imagen": {
+   "archivo": "cr-c96fc50589a2.webp",
+   "ancho": 640,
+   "alto": 506
+  }
+ },
+ {
+  "id": "john-deere-62487-incoloro",
+  "marca": "john-deere",
+  "codigo": "62487",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta c/BC - JOHN DEERE 200 D",
+  "color": "Incoloro",
+  "medidas": "845 × 660 mm",
+  "imagen": {
+   "archivo": "cr-7c12842a94ad.webp",
+   "ancho": 609,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60169-incoloro",
+  "marca": "john-deere",
+  "codigo": "60169",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - JOHN DEERE - EXCAVADORA-SIN DESCRIPCION DEL MODELO DE CABINA",
+  "color": "Incoloro",
+  "medidas": "817 × 1152 mm",
+  "imagen": {
+   "archivo": "cr-b668a1e5a709.webp",
+   "ancho": 540,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62517-incoloro",
+  "marca": "john-deere",
+  "codigo": "62517",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - JOHN DEERE 160",
+  "color": "Incoloro",
+  "medidas": "758 × 1106 mm",
+  "imagen": {
+   "archivo": "cr-5afb0fe57608.webp",
+   "ancho": 640,
+   "alto": 414
+  }
+ },
+ {
+  "id": "john-deere-62461-incoloro",
+  "marca": "john-deere",
+  "codigo": "62461",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE 200 D",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "medidas": "422 × 799 mm",
+  "imagen": {
+   "archivo": "cr-08dd9f79d4c9.webp",
+   "ancho": 589,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62462-incoloro",
+  "marca": "john-deere",
+  "codigo": "62462",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE 200 D",
+  "color": "Incoloro",
+  "medidas": "611 × 794 mm",
+  "imagen": {
+   "archivo": "cr-c8b28b2e5098.webp",
+   "ancho": 593,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60178-incoloro",
+  "marca": "john-deere",
+  "codigo": "60178",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco - JOHN DEERE 310 E - DERECHA",
+  "color": "Incoloro",
+  "medidas": "356 × 673 mm",
+  "imagen": {
+   "archivo": "cr-667edcba7fc3.webp",
+   "ancho": 640,
+   "alto": 509
+  }
+ },
+ {
+  "id": "john-deere-60179-incoloro",
+  "marca": "john-deere",
+  "codigo": "60179",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco - JOHN DEERE 310 E - IZQUIERDO",
+  "color": "Incoloro",
+  "medidas": "356 × 673 mm",
+  "imagen": {
+   "archivo": "cr-6dc898affcfa.webp",
+   "ancho": 640,
+   "alto": 517
+  }
+ },
+ {
+  "id": "john-deere-62473-gris",
+  "marca": "john-deere",
+  "codigo": "62473",
+  "tipo": "Puertas",
+  "descripcion": "Puerta - JOHN DEERE - CABINA SOID - INF. - 6.125 - C/4 AG",
+  "color": "Gris",
+  "agujeros": "4",
+  "medidas": "852 × 659 mm",
+  "imagen": {
+   "archivo": "cr-8a7f2016c2f7.webp",
+   "ancho": 584,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62514-verde",
+  "marca": "john-deere",
+  "codigo": "62514",
+  "tipo": "Puertas",
+  "descripcion": "Puerta móvil - CABINAS VIGNONI - JOHN DEERE-C/8AG",
+  "color": "Verde",
+  "agujeros": "8",
+  "medidas": "923 × 1492 mm",
+  "imagen": {
+   "archivo": "cr-8801ef3b73a2.webp",
+   "ancho": 421,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60990-verde",
+  "marca": "john-deere",
+  "codigo": "60990",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado c/BC - JOHN DEERE 724 K",
+  "color": "Verde",
+  "medidas": "995 × 1162 mm",
+  "imagen": {
+   "archivo": "cr-25f8ed23c1fa.webp",
+   "ancho": 625,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62422-verde",
+  "marca": "john-deere",
+  "codigo": "62422",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco derecho c/BC - JOHN DEERE 724 K",
+  "color": "Verde",
+  "medidas": "480 × 1595 mm",
+  "imagen": {
+   "archivo": "cr-eac3421b25e6.webp",
+   "ancho": 291,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62423-verde",
+  "marca": "john-deere",
+  "codigo": "62423",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco izquierdo c/BC - JOHN DEERE 724 K",
+  "color": "Verde",
+  "medidas": "480 × 1595 mm",
+  "imagen": {
+   "archivo": "cr-fe3501708998.webp",
+   "ancho": 330,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62399-incoloro",
+  "marca": "john-deere",
+  "codigo": "62399",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta - JOHN DEERE MOTONIVELADORA 670D",
+  "color": "Incoloro",
+  "medidas": "1300 × 850 mm",
+  "imagen": {
+   "archivo": "cr-4bc98c62b81d.webp",
+   "ancho": 635,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60140-verde",
+  "marca": "john-deere",
+  "codigo": "60140",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta c/BC - JOHN DEERE 724 K",
+  "color": "Verde",
+  "medidas": "1305 × 748 mm",
+  "imagen": {
+   "archivo": "cr-1581d6bc4eb2.webp",
+   "ancho": 640,
+   "alto": 479
+  }
+ },
+ {
+  "id": "john-deere-3300045-incoloro",
+  "marca": "john-deere",
+  "codigo": "3300045",
+  "tipo": "Ventiletes",
+  "descripcion": "Ventilete móvil plano - JOHN DEERE - S780 - MOD.'21",
+  "color": "Incoloro"
+ },
+ {
+  "id": "john-deere-60139-incoloro",
+  "marca": "john-deere",
+  "codigo": "60139",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco - JOHN DEERE 310",
+  "color": "Incoloro",
+  "medidas": "356 × 673 mm",
+  "imagen": {
+   "archivo": "cr-77ed04ca5170.webp",
+   "ancho": 640,
+   "alto": 504
+  }
+ },
+ {
+  "id": "john-deere-62395-incoloro",
+  "marca": "john-deere",
+  "codigo": "62395",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana trasera móvil - JOHN DEERE 200 D C/2 AG.",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "medidas": "430 × 825 mm",
+  "imagen": {
+   "archivo": "cr-816dee02b0ac.webp",
+   "ancho": 573,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62396-incoloro",
+  "marca": "john-deere",
+  "codigo": "62396",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana delantera - JOHN DEERE 200 D",
+  "color": "Incoloro",
+  "medidas": "593 × 758 mm",
+  "imagen": {
+   "archivo": "cr-859f17165ad3.webp",
+   "ancho": 590,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62398-incoloro",
+  "marca": "john-deere",
+  "codigo": "62398",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral fija - JOHN DEERE MOTONIVELADORA 670D",
+  "color": "Incoloro",
+  "medidas": "423 × 1620 mm",
+  "imagen": {
+   "archivo": "cr-cd7c273d7e87.webp",
+   "ancho": 540,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-60155-bronce",
+  "marca": "john-deere",
+  "codigo": "60155",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral - JOHN DEERE 3350 C/4 AG.",
+  "color": "Bronce",
+  "agujeros": "4",
+  "medidas": "711 × 809 mm",
+  "imagen": {
+   "archivo": "cr-0cfc0978a25e.webp",
+   "ancho": 640,
+   "alto": 490
+  }
+ },
+ {
+  "id": "john-deere-62420-verde",
+  "marca": "john-deere",
+  "codigo": "62420",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha c/BC - JOHN DEERE 724 K C/3AG.",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "329 × 941 mm",
+  "imagen": {
+   "archivo": "cr-c9e3a7ba5657.webp",
+   "ancho": 409,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62421-verde",
+  "marca": "john-deere",
+  "codigo": "62421",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda c/BC - JOHN DEERE 724 K C/3AG.",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "329 × 941 mm",
+  "imagen": {
+   "archivo": "cr-fd61d43fe7ad.webp",
+   "ancho": 409,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62413-incoloro",
+  "marca": "john-deere",
+  "codigo": "62413",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral inferior - JOHN DEERE 200 D C/2AG",
+  "color": "Incoloro",
+  "agujeros": "2",
+  "medidas": "490 × 857 mm",
+  "imagen": {
+   "archivo": "cr-7408ad594a50.webp",
+   "ancho": 585,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62414-incoloro",
+  "marca": "john-deere",
+  "codigo": "62414",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco - JOHN DEERE 670G",
+  "color": "Incoloro",
+  "medidas": "593 × 945 mm",
+  "imagen": {
+   "archivo": "cr-a1c0597beaaf.webp",
+   "ancho": 551,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62412-incoloro",
+  "marca": "john-deere",
+  "codigo": "62412",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral fija - JOHN DEERE 200 D C/AG.",
+  "color": "Incoloro",
+  "agujeros": "1",
+  "medidas": "562 × 1215 mm",
+  "imagen": {
+   "archivo": "cr-172f31dc31c2.webp",
+   "ancho": 359,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62372-verde",
+  "marca": "john-deere",
+  "codigo": "62372",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE 310 C/3AG.",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "698 × 842 mm",
+  "imagen": {
+   "archivo": "cr-90d436440e2d.webp",
+   "ancho": 640,
+   "alto": 410
+  }
+ },
+ {
+  "id": "john-deere-62400-incoloro",
+  "marca": "john-deere",
+  "codigo": "62400",
+  "tipo": "Puertas",
+  "descripcion": "Puerta móvil - JOHN DEERE MOTONIVELADORA 670D C/4AG.",
+  "color": "Incoloro",
+  "agujeros": "4",
+  "medidas": "805 × 1600 mm",
+  "imagen": {
+   "archivo": "cr-f61e21c06563.webp",
+   "ancho": 388,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62570-incoloro",
+  "marca": "john-deere",
+  "codigo": "62570",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha - JOHN DEERE - 524 KZ - C/ BC",
+  "color": "Incoloro",
+  "medidas": "591 × 1061 mm",
+  "imagen": {
+   "archivo": "cr-aaae8ebfb3c9.webp",
+   "ancho": 584,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62571-incoloro",
+  "marca": "john-deere",
+  "codigo": "62571",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda - JOHN DEERE - 524 KZ - C/ BC",
+  "color": "Incoloro",
+  "medidas": "591 × 1061 mm",
+  "imagen": {
+   "archivo": "cr-75702a813ee3.webp",
+   "ancho": 584,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62594-incoloro",
+  "marca": "john-deere",
+  "codigo": "62594",
+  "tipo": "Puertas",
+  "descripcion": "Puerta - JOHN DEERE - COSECHADORA BRASIL - C/8 AG.",
+  "color": "Incoloro",
+  "agujeros": "8",
+  "medidas": "889 × 1408 mm",
+  "imagen": {
+   "archivo": "cr-93f68bbcc210.webp",
+   "ancho": 598,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-63029-verde",
+  "marca": "john-deere",
+  "codigo": "63029",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado c/BC - JOHN DEERE 310 J RETROEXCAVADOR",
+  "color": "Verde",
+  "medidas": "1270 × 974 mm",
+  "imagen": {
+   "archivo": "cr-7426d100ecf2.webp",
+   "ancho": 603,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62565-gris",
+  "marca": "john-deere",
+  "codigo": "62565",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral c/BC - JOHN DEERE - C/3 AG.",
+  "color": "Gris",
+  "agujeros": "3",
+  "medidas": "525 × 566 mm",
+  "imagen": {
+   "archivo": "cr-9d9fe81c71be.webp",
+   "ancho": 640,
+   "alto": 396
+  }
+ },
+ {
+  "id": "john-deere-62581-incoloro",
+  "marca": "john-deere",
+  "codigo": "62581",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - JOHN DEERE - 200",
+  "color": "Incoloro",
+  "medidas": "1607 × 1350 mm",
+  "imagen": {
+   "archivo": "cr-53c0f30b37ca.webp",
+   "ancho": 640,
+   "alto": 500
+  }
+ },
+ {
+  "id": "john-deere-60210-gris",
+  "marca": "john-deere",
+  "codigo": "60210",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas c/BC - JOHN DEERE 5725",
+  "color": "Gris",
+  "medidas": "1305 × 834 mm",
+  "imagen": {
+   "archivo": "cr-cb53327c5f5a.webp",
+   "ancho": 640,
+   "alto": 455
+  }
+ },
+ {
+  "id": "john-deere-62579-incoloro",
+  "marca": "john-deere",
+  "codigo": "62579",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - JOHN DEERE - 624",
+  "color": "Incoloro",
+  "medidas": "997 × 1014 mm",
+  "imagen": {
+   "archivo": "cr-460051f6110a.webp",
+   "ancho": 584,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62638-gris",
+  "marca": "john-deere",
+  "codigo": "62638",
+  "tipo": "Puertas",
+  "descripcion": "Puerta - JOHN DEERE 5080 MF4283 - C/9 AG.",
+  "color": "Gris",
+  "agujeros": "9",
+  "medidas": "776 × 1396 mm",
+  "imagen": {
+   "archivo": "cr-89f2ff109dd2.webp",
+   "ancho": 640,
+   "alto": 436
+  }
+ },
+ {
+  "id": "john-deere-62701-incoloro",
+  "marca": "john-deere",
+  "codigo": "62701",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral móvil - JOHN DEERE - C/6 AG.",
+  "color": "Incoloro",
+  "agujeros": "6",
+  "medidas": "718 × 1442 mm",
+  "imagen": {
+   "archivo": "cr-d727b8cdd7d7.webp",
+   "ancho": 584,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62686-incoloro",
+  "marca": "john-deere",
+  "codigo": "62686",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - JOHN DEERE - C/BC",
+  "color": "Incoloro",
+  "medidas": "1405 × 660 mm",
+  "imagen": {
+   "archivo": "cr-9a18069bc9d0.webp",
+   "ancho": 640,
+   "alto": 457
+  }
+ },
+ {
+  "id": "john-deere-63035-gris",
+  "marca": "john-deere",
+  "codigo": "63035",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado inferior - JOHN DEERE 5725",
+  "color": "Gris",
+  "medidas": "1336 × 572 mm",
+  "imagen": {
+   "archivo": "cr-8c1d70008ea7.webp",
+   "ancho": 609,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62626-gris",
+  "marca": "john-deere",
+  "codigo": "62626",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - JOHN DEERE 5080 MF4283",
+  "color": "Gris",
+  "agujeros": "4",
+  "medidas": "995 × 679 mm",
+  "imagen": {
+   "archivo": "cr-784c1dc0e409.webp",
+   "ancho": 640,
+   "alto": 408
+  }
+ },
+ {
+  "id": "john-deere-62628-gris",
+  "marca": "john-deere",
+  "codigo": "62628",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha - JOHN DEERE 5080 MF4283 - C/3 AG.",
+  "color": "Gris",
+  "agujeros": "3",
+  "medidas": "585 × 852 mm",
+  "imagen": {
+   "archivo": "cr-47e74faf282a.webp",
+   "ancho": 621,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62629-gris",
+  "marca": "john-deere",
+  "codigo": "62629",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral izquierda - JOHN DEERE 5080 MF4283 - C/3 AG.",
+  "color": "Gris",
+  "agujeros": "3",
+  "medidas": "585 × 852 mm",
+  "imagen": {
+   "archivo": "cr-1baaa848c015.webp",
+   "ancho": 597,
+   "alto": 520
+  }
+ },
+ {
+  "id": "john-deere-62630-gris",
+  "marca": "john-deere",
+  "codigo": "62630",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta - JOHN DEERE 5080 -5076 - C/4 AG.",
+  "color": "Gris",
+  "agujeros": "4",
+  "medidas": "985 × 556 mm",
+  "imagen": {
+   "archivo": "cr-116176a7a3f6.webp",
+   "ancho": 640,
+   "alto": 475
   }
  }
 ]
