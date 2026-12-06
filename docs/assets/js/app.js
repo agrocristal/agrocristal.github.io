@@ -459,7 +459,7 @@
     var out = [];
     if (p.color) out.push(['Color', p.color]);
     if (p.agujeros) out.push(['Agujeros', p.agujeros]);
-    if (p.medidas) out.push(['Medidas máx.', p.medidas]);
+    if (p.medidas) out.push(['Medidas', p.medidas]);
     if (full && p.codigoFabricante) out.push([p.codigoFabricante.etiqueta, p.codigoFabricante.valor]);
     return out;
   }
