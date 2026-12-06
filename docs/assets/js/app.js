@@ -365,6 +365,7 @@
     });
     function clearAll() {
       state.f = { q: '', brand: '', type: '', color: '' };
+      state.showAll = false;
       $('q').value = ''; $('clearQ').hidden = true; fb.value = '';
       applyFilters();
     }
@@ -382,6 +383,18 @@
       scrollToCatalog();
     });
     $('loadMore').addEventListener('click', function () { renderCards(false); });
+    // vista inicial: sin listar todo el catálogo
+    var ib = $('idleBrand');
+    DATA.marcas.forEach(function (b) {
+      if (!brandCount(b.id)) return;
+      var o = document.createElement('option'); o.value = b.id; o.textContent = b.nombre; ib.appendChild(o);
+    });
+    ib.addEventListener('change', function () { if (!ib.value) return; state.f.brand = ib.value; state.f.type = ''; ib.value = ''; applyFilters(); });
+    $('idleTypes').addEventListener('click', function (e) {
+      var c = e.target.closest('[data-type]'); if (!c) return;
+      state.f.type = c.getAttribute('data-type'); applyFilters();
+    });
+    $('showAll').addEventListener('click', function () { state.showAll = true; applyFilters(); });
   }
 
   function matchesText(x, q) {
@@ -432,9 +445,22 @@
     // contador de filtros activos (móvil)
     var n = (state.f.brand ? 1 : 0) + (state.f.type ? 1 : 0);
     $('filtersCount').hidden = !n; $('filtersCount').textContent = n;
-    $('clearFilters').disabled = !(n || state.f.q);
+    $('clearFilters').disabled = !(n || state.f.q || state.showAll);
     renderActiveBrand();
     var total = current.length;
+    var idle = !state.f.q.trim() && !state.f.brand && !state.f.type && !state.showAll;
+    $('catIdle').hidden = !idle;
+    $('filters').classList.toggle('is-idle', idle);
+    if (idle) {
+      $('idleTypes').innerHTML = types.map(function (t) {
+        return '<button type="button" class="chip" data-type="' + esc(t) + '">' + esc(t) + ' <span>' + (counts[t] || 0) + '</span></button>';
+      }).join('');
+      $('showAllN').textContent = '(' + total + ')';
+      $('resultCount').textContent = total + ' cristales disponibles';
+      $('cards').innerHTML = ''; state.shown = 0;
+      $('loadMore').hidden = true; $('empty').hidden = true;
+      return;
+    }
     $('resultCount').textContent = total === PRODUCTS.length
       ? total + ' cristales disponibles'
       : total + ' ' + plural(total, 'resultado', 'resultados');

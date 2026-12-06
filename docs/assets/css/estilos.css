@@ -745,3 +745,13 @@ body.ov-lb .fab,body.ov-lb .mobile-bar{display:none}
 @media (max-width:860px){.faq-in{grid-template-columns:1fr;gap:6px}}
 .foot-info{display:flex;align-items:center;gap:8px;margin:0;color:#c7d1c1;font-size:14px}
 .foot-info svg{flex:none;width:18px;height:18px;color:var(--lime)}
+
+/* catálogo: vista inicial sin listado */
+.cat-idle{margin-top:18px;padding:26px 24px;border:1px dashed var(--line-2);border-radius:var(--r-lg);background:var(--paper);display:flex;flex-direction:column;gap:18px}
+.cat-idle-head h3{margin:0 0 4px;font:800 24px/1.15 var(--display);font-style:italic;text-transform:uppercase}
+.cat-idle-head p{margin:0;color:var(--muted)}
+.cat-idle-row{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:18px;align-items:start}
+.cat-idle .chips{flex-wrap:wrap}
+.cat-idle-all{align-self:flex-start}
+@media (max-width:760px){.cat-idle{padding:20px 16px}.cat-idle-row{grid-template-columns:1fr}.cat-idle-all{align-self:stretch;justify-content:center}}
+.filters.is-idle .filters-more,.filters.is-idle .filters-toggle{display:none!important}
