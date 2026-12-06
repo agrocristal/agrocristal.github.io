@@ -1173,7 +1173,7 @@
       }
       L.push('Flete: a cargo del cliente, se abona al transporte.');
     } else if (e === 'domicilio') {
-      L.push('Entrega a coordinar. Entiendo que, según el destino, puede corresponder un porcentaje de flete.');
+      L.push('Entrega a coordinar. Entiendo que se cobra un porcentaje en concepto de flete.');
     }
     if (e === 'domicilio') {
       L.push('');
