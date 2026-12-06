@@ -456,7 +456,10 @@
   }
   function imgHTML(p, cls, eager) {
     if (!p.imagen) {
-      return '<div class="' + cls + ' noimg">' + svg('i-image') + '<span>Imagen no disponible</span></div>';
+      return '<div class="' + cls + ' noimg"><svg class="noimg-ico" viewBox="0 0 120 80" aria-hidden="true">' +
+        '<path class="g" d="M14 66 26 16Q28 10 35 10h50q7 0 9 6l12 50q1 4-3 4H17q-4 0-3-4z"/>' +
+        '<path class="s" d="M40 22 32 52M50 22 44 44"/></svg>' +
+        '<span class="noimg-t">Croquis no disponible</span><span class="noimg-s">Consultá medidas por WhatsApp</span></div>';
     }
     return '<div class="' + cls + '"><img src="img/croquis/' + esc(p.imagen.archivo) + '" width="' + p.imagen.ancho + '" height="' + p.imagen.alto +
       '" alt="Croquis del cristal código ' + esc(p.codigo) + '" ' + (eager ? '' : 'loading="lazy" ') + 'decoding="async"></div>';

@@ -3,7 +3,7 @@
  * Contiene únicamente información pública. Ver LEEME.md > "Cómo actualizar el catálogo".
  */
 window.AGROCRISTAL_CATALOGO = {
- "version": "28bd7e12",
+ "version": "019193a3",
  "marcas": [
  {
   "id": "agrinar",
@@ -5852,8 +5852,8 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "1378 × 790 mm",
   "imagen": {
-   "archivo": "cr-385eee766b39.webp",
-   "ancho": 634,
+   "archivo": "cr-ea53ddbac615.webp",
+   "ancho": 602,
    "alto": 520
   }
  },
@@ -5895,8 +5895,8 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "693 × 1465 mm",
   "imagen": {
-   "archivo": "cr-dab0db82dfb7.webp",
-   "ancho": 605,
+   "archivo": "cr-ef2b6fcb42c1.webp",
+   "ancho": 575,
    "alto": 520
   }
  },
@@ -5925,9 +5925,9 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "8",
   "medidas": "1375 × 790 mm",
   "imagen": {
-   "archivo": "cr-f61775a03484.webp",
+   "archivo": "cr-115e80c3c465.webp",
    "ancho": 640,
-   "alto": 518
+   "alto": 462
   }
  },
  {
@@ -5940,7 +5940,7 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "3",
   "medidas": "445 × 800 mm",
   "imagen": {
-   "archivo": "cr-653bd6ca0453.webp",
+   "archivo": "cr-5e55bf85f815.webp",
    "ancho": 640,
    "alto": 457
   }
@@ -5954,8 +5954,8 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "1368 × 760 mm",
   "imagen": {
-   "archivo": "cr-2b9f23ffa725.webp",
-   "ancho": 561,
+   "archivo": "cr-92bba22cced8.webp",
+   "ancho": 543,
    "alto": 520
   }
  },
@@ -5969,8 +5969,8 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "8",
   "medidas": "1356 × 775 mm",
   "imagen": {
-   "archivo": "cr-5e3d2d643e01.webp",
-   "ancho": 552,
+   "archivo": "cr-cc823338cd5f.webp",
+   "ancho": 513,
    "alto": 520
   }
  },
@@ -6023,9 +6023,9 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "8",
   "medidas": "581 × 1063 mm",
   "imagen": {
-   "archivo": "cr-0cdbee85eec3.webp",
-   "ancho": 640,
-   "alto": 499
+   "archivo": "cr-b30d5f1b973a.webp",
+   "ancho": 532,
+   "alto": 520
   }
  },
  {
@@ -6115,14 +6115,14 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "60111",
   "tipo": "Ventanas",
-  "descripcion": "PAR móvil medio - JOHN DEERE 310 J",
+  "descripcion": "Ventana lateral (PAR móvil medio) - JOHN DEERE 310 J",
   "color": "Verde",
   "agujeros": "6",
   "medidas": "1005 × 510 mm",
   "imagen": {
-   "archivo": "cr-1f9afde8fc4b.webp",
-   "ancho": 640,
-   "alto": 420
+   "archivo": "cr-a030ed9174af.webp",
+   "ancho": 562,
+   "alto": 520
   }
  },
  {
@@ -6145,11 +6145,11 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "60518",
   "tipo": "Parabrisas",
-  "descripcion": "Parabrisas c/BC - JOHN DEERE 5725",
+  "descripcion": "Parabrisas con banda cerámica - JOHN DEERE 5725",
   "color": "Gris",
   "medidas": "1300 × 834 mm",
   "imagen": {
-   "archivo": "cr-76df46e1589c.webp",
+   "archivo": "cr-1dcb0f579217.webp",
    "ancho": 640,
    "alto": 442
   }
@@ -6173,7 +6173,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "60521",
   "tipo": "Ventanas",
-  "descripcion": "Ventana fija izquierda c/BC - JOHN DEERE - DELANTERA",
+  "descripcion": "Ventana fija izquierda con banda cerámica - JOHN DEERE - DELANTERA",
   "color": "Gris",
   "medidas": "378 × 585 mm",
   "imagen": {
@@ -6222,9 +6222,9 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "6",
   "medidas": "1005 × 620 mm",
   "imagen": {
-   "archivo": "cr-22936bac1b74.webp",
-   "ancho": 640,
-   "alto": 402
+   "archivo": "cr-eb897f094755.webp",
+   "ancho": 570,
+   "alto": 520
   }
  },
  {
@@ -6232,7 +6232,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "60524",
   "tipo": "Ventanas",
-  "descripcion": "Ventana fija derecha c/BC - JOHN DEERE - DELANTERA",
+  "descripcion": "Ventana fija derecha con banda cerámica - JOHN DEERE - DELANTERA",
   "color": "Gris",
   "medidas": "389 × 590 mm",
   "imagen": {
@@ -6326,7 +6326,7 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "2",
   "medidas": "674 × 705 mm",
   "imagen": {
-   "archivo": "cr-c364ee593e4a.webp",
+   "archivo": "cr-37a8cf527682.webp",
    "ancho": 640,
    "alto": 467
   }
@@ -6341,7 +6341,7 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "2",
   "medidas": "674 × 705 mm",
   "imagen": {
-   "archivo": "cr-ceccf3a38da4.webp",
+   "archivo": "cr-238781a66b54.webp",
    "ancho": 640,
    "alto": 477
   }
@@ -6355,9 +6355,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "1000 × 405 mm",
   "imagen": {
-   "archivo": "cr-01b651cab080.webp",
-   "ancho": 640,
-   "alto": 418
+   "archivo": "cr-b1138c79c6ee.webp",
+   "ancho": 612,
+   "alto": 520
   }
  },
  {
@@ -6369,9 +6369,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "865 × 375 mm",
   "imagen": {
-   "archivo": "cr-a18fae01be6f.webp",
-   "ancho": 640,
-   "alto": 431
+   "archivo": "cr-776bc4846d10.webp",
+   "ancho": 554,
+   "alto": 520
   }
  },
  {
@@ -6429,9 +6429,9 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "1",
   "medidas": "840 × 1112 mm",
   "imagen": {
-   "archivo": "cr-989d6418decc.webp",
-   "ancho": 640,
-   "alto": 409
+   "archivo": "cr-8f097b238fb4.webp",
+   "ancho": 517,
+   "alto": 520
   }
  },
  {
@@ -6469,7 +6469,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "60975",
   "tipo": "Ventanas",
-  "descripcion": "Ventana lateral izquierda c/BC - JOHN DEERE 310 INFERIOR PUERTA",
+  "descripcion": "Ventana lateral izquierda con banda cerámica - JOHN DEERE 310 INFERIOR PUERTA",
   "color": "Verde",
   "agujeros": "5",
   "medidas": "788 × 665 mm",
@@ -6488,9 +6488,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "356 × 673 mm",
   "imagen": {
-   "archivo": "cr-c96fc50589a2.webp",
-   "ancho": 640,
-   "alto": 506
+   "archivo": "cr-4ecf783cf56a.webp",
+   "ancho": 384,
+   "alto": 520
   }
  },
  {
@@ -6498,7 +6498,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62487",
   "tipo": "Lunetas",
-  "descripcion": "Luneta c/BC - JOHN DEERE 200 D",
+  "descripcion": "Luneta con banda cerámica - JOHN DEERE 200 D",
   "color": "Incoloro",
   "medidas": "845 × 660 mm",
   "imagen": {
@@ -6516,8 +6516,8 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "817 × 1152 mm",
   "imagen": {
-   "archivo": "cr-b668a1e5a709.webp",
-   "ancho": 540,
+   "archivo": "cr-6302431154e0.webp",
+   "ancho": 450,
    "alto": 520
   }
  },
@@ -6530,7 +6530,7 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "758 × 1106 mm",
   "imagen": {
-   "archivo": "cr-5afb0fe57608.webp",
+   "archivo": "cr-8968f7f7c261.webp",
    "ancho": 640,
    "alto": 414
   }
@@ -6573,9 +6573,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "356 × 673 mm",
   "imagen": {
-   "archivo": "cr-667edcba7fc3.webp",
-   "ancho": 640,
-   "alto": 509
+   "archivo": "cr-f5d27005afe5.webp",
+   "ancho": 429,
+   "alto": 520
   }
  },
  {
@@ -6587,9 +6587,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "356 × 673 mm",
   "imagen": {
-   "archivo": "cr-6dc898affcfa.webp",
-   "ancho": 640,
-   "alto": 517
+   "archivo": "cr-df9e68077220.webp",
+   "ancho": 614,
+   "alto": 520
   }
  },
  {
@@ -6627,12 +6627,12 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "60990",
   "tipo": "Parabrisas",
-  "descripcion": "Parabrisas laminado c/BC - JOHN DEERE 724 K",
+  "descripcion": "Parabrisas laminado con banda cerámica - JOHN DEERE 724 K",
   "color": "Verde",
   "medidas": "995 × 1162 mm",
   "imagen": {
-   "archivo": "cr-25f8ed23c1fa.webp",
-   "ancho": 625,
+   "archivo": "cr-271715ccbc4e.webp",
+   "ancho": 552,
    "alto": 520
   }
  },
@@ -6641,7 +6641,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62422",
   "tipo": "Mirasurcos",
-  "descripcion": "Mirasurco derecho c/BC - JOHN DEERE 724 K",
+  "descripcion": "Mirasurco derecho con banda cerámica - JOHN DEERE 724 K",
   "color": "Verde",
   "medidas": "480 × 1595 mm",
   "imagen": {
@@ -6655,7 +6655,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62423",
   "tipo": "Mirasurcos",
-  "descripcion": "Mirasurco izquierdo c/BC - JOHN DEERE 724 K",
+  "descripcion": "Mirasurco izquierdo con banda cerámica - JOHN DEERE 724 K",
   "color": "Verde",
   "medidas": "480 × 1595 mm",
   "imagen": {
@@ -6673,7 +6673,7 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "1300 × 850 mm",
   "imagen": {
-   "archivo": "cr-4bc98c62b81d.webp",
+   "archivo": "cr-132f00018f35.webp",
    "ancho": 635,
    "alto": 520
   }
@@ -6683,13 +6683,13 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "60140",
   "tipo": "Lunetas",
-  "descripcion": "Luneta c/BC - JOHN DEERE 724 K",
+  "descripcion": "Luneta con banda cerámica - JOHN DEERE 724 K",
   "color": "Verde",
   "medidas": "1305 × 748 mm",
   "imagen": {
-   "archivo": "cr-1581d6bc4eb2.webp",
+   "archivo": "cr-96724eef8a77.webp",
    "ancho": 640,
-   "alto": 479
+   "alto": 453
   }
  },
  {
@@ -6709,7 +6709,7 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "356 × 673 mm",
   "imagen": {
-   "archivo": "cr-77ed04ca5170.webp",
+   "archivo": "cr-879afe4b876c.webp",
    "ancho": 640,
    "alto": 504
   }
@@ -6777,7 +6777,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62420",
   "tipo": "Ventanas",
-  "descripcion": "Ventana lateral derecha c/BC - JOHN DEERE 724 K C/3AG.",
+  "descripcion": "Ventana lateral derecha con banda cerámica - JOHN DEERE 724 K C/3AG.",
   "color": "Verde",
   "agujeros": "3",
   "medidas": "329 × 941 mm",
@@ -6792,7 +6792,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62421",
   "tipo": "Ventanas",
-  "descripcion": "Ventana lateral izquierda c/BC - JOHN DEERE 724 K C/3AG.",
+  "descripcion": "Ventana lateral izquierda con banda cerámica - JOHN DEERE 724 K C/3AG.",
   "color": "Verde",
   "agujeros": "3",
   "medidas": "329 × 941 mm",
@@ -6856,7 +6856,7 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "3",
   "medidas": "698 × 842 mm",
   "imagen": {
-   "archivo": "cr-90d436440e2d.webp",
+   "archivo": "cr-fe9569a82116.webp",
    "ancho": 640,
    "alto": 410
   }
@@ -6881,7 +6881,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62570",
   "tipo": "Puertas",
-  "descripcion": "Puerta derecha - JOHN DEERE - 524 KZ - C/ BC",
+  "descripcion": "Puerta derecha - JOHN DEERE - 524 KZ - con banda cerámica",
   "color": "Incoloro",
   "medidas": "591 × 1061 mm",
   "imagen": {
@@ -6895,7 +6895,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62571",
   "tipo": "Puertas",
-  "descripcion": "Puerta izquierda - JOHN DEERE - 524 KZ - C/ BC",
+  "descripcion": "Puerta izquierda - JOHN DEERE - 524 KZ - con banda cerámica",
   "color": "Incoloro",
   "medidas": "591 × 1061 mm",
   "imagen": {
@@ -6924,7 +6924,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "63029",
   "tipo": "Parabrisas",
-  "descripcion": "Parabrisas laminado c/BC - JOHN DEERE 310 J RETROEXCAVADOR",
+  "descripcion": "Parabrisas laminado con banda cerámica - JOHN DEERE 310 J RETROEXCAVADOR",
   "color": "Verde",
   "medidas": "1270 × 974 mm",
   "imagen": {
@@ -6938,12 +6938,12 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62565",
   "tipo": "Ventanas",
-  "descripcion": "Ventana lateral c/BC - JOHN DEERE - C/3 AG.",
+  "descripcion": "Ventana lateral con banda cerámica - JOHN DEERE - C/3 AG.",
   "color": "Gris",
   "agujeros": "3",
   "medidas": "525 × 566 mm",
   "imagen": {
-   "archivo": "cr-9d9fe81c71be.webp",
+   "archivo": "cr-0714b31df1a3.webp",
    "ancho": 640,
    "alto": 396
   }
@@ -6967,13 +6967,13 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "60210",
   "tipo": "Parabrisas",
-  "descripcion": "Parabrisas c/BC - JOHN DEERE 5725",
+  "descripcion": "Parabrisas con banda cerámica - JOHN DEERE 5725",
   "color": "Gris",
   "medidas": "1305 × 834 mm",
   "imagen": {
-   "archivo": "cr-cb53327c5f5a.webp",
+   "archivo": "cr-4df6e0b42cda.webp",
    "ancho": 640,
-   "alto": 455
+   "alto": 467
   }
  },
  {
@@ -7025,7 +7025,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62686",
   "tipo": "Parabrisas",
-  "descripcion": "Parabrisas templado - JOHN DEERE - C/BC",
+  "descripcion": "Parabrisas templado - JOHN DEERE - con banda cerámica",
   "color": "Incoloro",
   "medidas": "1405 × 660 mm",
   "imagen": {
@@ -7058,9 +7058,9 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "4",
   "medidas": "995 × 679 mm",
   "imagen": {
-   "archivo": "cr-784c1dc0e409.webp",
+   "archivo": "cr-b0d05b249f0e.webp",
    "ancho": 640,
-   "alto": 408
+   "alto": 449
   }
  },
  {
