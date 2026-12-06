@@ -73,8 +73,12 @@
       code: norm(p.codigo), codeC: compact(p.codigo), fabC: compact(fab)
     };
   });
+  // Dentro de cada marca, los códigos van de menor a mayor (orden numérico).
+  function cmpCodigo(a, b) {
+    return String(a).localeCompare(String(b), 'es', { numeric: true, sensitivity: 'base' });
+  }
   PRODUCTS.sort(function (a, b) {
-    return BRAND_POS[a.p.marca] - BRAND_POS[b.p.marca] || a.i - b.i;
+    return BRAND_POS[a.p.marca] - BRAND_POS[b.p.marca] || cmpCodigo(a.p.codigo, b.p.codigo) || a.i - b.i;
   });
   var BY_ID = {};
   PRODUCTS.forEach(function (x) { BY_ID[x.p.id] = x; });
