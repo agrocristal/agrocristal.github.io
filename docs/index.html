@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fuentes/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/barlow-semi-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261206c">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261206e">
 </head>
 <body>
 
@@ -526,6 +526,22 @@
   </article>
 </div>
 
+<!-- Croquis ampliado -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <div class="lb-top">
+    <p class="lb-title" id="lbTitle"></p>
+    <button type="button" class="lb-btn" data-lb="close" aria-label="Cerrar croquis ampliado"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="lb-tools" role="group" aria-label="Zoom">
+    <button type="button" class="lb-btn" data-lb="out" aria-label="Alejar"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+    <span class="lb-pct" id="lbPct" aria-live="polite">100%</span>
+    <button type="button" class="lb-btn" data-lb="in" aria-label="Acercar"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <button type="button" class="lb-fit" data-lb="fit">Ajustar</button>
+  </div>
+  <p class="lb-hint" id="lbHint"></p>
+</div>
+
 <!-- Confirmación -->
 <div class="confirm" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText" hidden>
   <div class="modal-scrim" data-confirm="no"></div>
@@ -556,8 +572,8 @@
 
 <noscript><div class="noscript">Para usar el catálogo y armar tu cotización necesitás habilitar JavaScript en tu navegador.</div></noscript>
 
-<script src="assets/js/config.js?v=20261206c"></script>
-<script src="data/catalogo.js?v=20261206c"></script>
-<script src="assets/js/app.js?v=20261206c"></script>
+<script src="assets/js/config.js?v=20261206e"></script>
+<script src="data/catalogo.js?v=20261206e"></script>
+<script src="assets/js/app.js?v=20261206e"></script>
 </body>
 </html>

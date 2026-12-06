@@ -234,7 +234,7 @@
     }
   }
   function overlayEl(name) {
-    return { drawer: $('drawer'), modal: $('pModal'), confirm: $('confirm'), mp: $('modePicker') }[name];
+    return { drawer: $('drawer'), modal: $('pModal'), lb: $('lightbox'), confirm: $('confirm'), mp: $('modePicker') }[name];
   }
   window.addEventListener('popstate', function () {
     if (overlays.length) hideOverlay(overlays[overlays.length - 1]);
@@ -588,7 +588,7 @@
     var p = x.p;
     openProductId = id;
     $('pMedia').innerHTML = imgHTML(p, 'pm-img', true) +
-      (p.imagen ? '<p class="pm-hint">Tocá el croquis para ampliarlo.</p>' : '');
+      (p.imagen ? '<p class="pm-hint">' + svg('i-search') + 'Tocá el croquis para verlo en pantalla completa.</p>' : '');
     var rows = detailsHTML(p, true);
     $('pInfo').innerHTML =
       '<div class="pm-brand">' + logoHTML(x.brand, 'pm-logo') + '<span class="tag-type">' + esc(p.tipo) + '</span></div>' +
@@ -606,9 +606,11 @@
     renderProductStatus();
     var img = $('pMedia').querySelector('img');
     if (img) {
-      img.addEventListener('click', function () { $('pMedia').classList.toggle('zoom'); });
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.addEventListener('click', function () { openLightbox(p); });
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(p); } });
     }
-    $('pMedia').classList.remove('zoom');
     openOverlay($('pModal'), 'modal');
     setTimeout(function () { $('pModal').querySelector('.modal-x').focus(); }, 30);
   }
@@ -617,6 +619,132 @@
     if (s) s.innerHTML = statusHTML(findItem(openProductId));
   }
   qsa('[data-close-modal]').forEach(function (b) { b.addEventListener('click', function () { closeOverlay('modal'); }); });
+
+  /* ------------------------------------------- croquis en pantalla completa */
+  var LB = { top: 0, bot: 0, s: 1, tx: 0, ty: 0, bw: 0, bh: 0, W: 0, H: 0, max: 8, ptrs: {}, pinch: null, drag: null, tap: 0, tapX: 0, tapY: 0 };
+  var lbStage = $('lightbox') ? $('lbStage') : null, lbImg = lbStage ? $('lbImg') : null;
+  function lbLayout(keep) {
+    var r = lbStage.getBoundingClientRect();
+    var nw = lbImg.naturalWidth || 1, nh = lbImg.naturalHeight || 1;
+    var pad = window.innerWidth < 700 ? 10 : 40;
+    // espacio libre entre la barra superior y los controles de zoom
+    LB.top = $('lightbox').querySelector('.lb-top').offsetHeight + 4;
+    LB.bot = r.height - $('lightbox').querySelector('.lb-tools').getBoundingClientRect().top + 10;
+    var k = Math.min((r.width - pad * 2) / nw, (r.height - LB.top - LB.bot) / nh);
+    var oldBw = LB.bw;
+    LB.W = r.width; LB.H = r.height; LB.bw = nw * k; LB.bh = nh * k;
+    // permite ver el croquis hasta 4 veces su resolución real y al menos 4x el ajuste
+    LB.max = Math.max(4, (nw * 4) / LB.bw);
+    lbImg.style.width = LB.bw + 'px'; lbImg.style.height = LB.bh + 'px';
+    if (keep && oldBw) { LB.s = LB.s * oldBw / LB.bw; } else { LB.s = 1; }
+    lbApply();
+  }
+  function lbClamp() {
+    var w = LB.bw * LB.s, h = LB.bh * LB.s;
+    LB.tx = w <= LB.W ? (LB.W - w) / 2 : Math.min(0, Math.max(LB.W - w, LB.tx));
+    var aH = LB.H - LB.top - LB.bot;
+    LB.ty = h <= aH ? LB.top + (aH - h) / 2 : h <= LB.H ? Math.min(LB.top, Math.max(LB.H - LB.bot - h, LB.ty)) : Math.min(0, Math.max(LB.H - h, LB.ty));
+  }
+  function lbApply(anim) {
+    lbClamp();
+    lbImg.classList.toggle('anim', !!anim);
+    lbImg.style.transform = 'translate(' + LB.tx + 'px,' + LB.ty + 'px) scale(' + LB.s + ')';
+    $('lbPct').textContent = Math.round(LB.s * 100) + '%';
+    lbStage.classList.toggle('zoomed', LB.s > 1.01);
+  }
+  function lbZoomAt(ns, px, py, anim) {
+    ns = Math.min(LB.max, Math.max(1, ns));
+    LB.tx = px - (px - LB.tx) * (ns / LB.s);
+    LB.ty = py - (py - LB.ty) * (ns / LB.s);
+    LB.s = ns;
+    lbApply(anim);
+  }
+  function lbPoint(e) { var r = lbStage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function openLightbox(p) {
+    if (!lbStage || !p.imagen) return;
+    LB.s = 1; LB.bw = 0;
+    $('lbTitle').textContent = 'Código ' + p.codigo + ' · ' + p.descripcion;
+    $('lbHint').textContent = matchMedia('(pointer: coarse)').matches
+      ? 'Pellizcá para zoom · arrastrá para mover · doble toque'
+      : 'Rueda del mouse para hacer zoom · arrastrá para mover · doble clic para acercar';
+    lbImg.alt = 'Croquis del cristal código ' + p.codigo;
+    lbImg.onload = function () { lbLayout(); };
+    lbImg.src = 'img/croquis/' + p.imagen.archivo;
+    openOverlay($('lightbox'), 'lb');
+    if (lbImg.complete && lbImg.naturalWidth) lbLayout();
+    setTimeout(function () { $('lightbox').querySelector('[data-lb="close"]').focus(); }, 30);
+  }
+  if (lbStage) {
+    qsa('[data-lb]', $('lightbox')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var a = b.getAttribute('data-lb');
+        if (a === 'close') closeOverlay('lb');
+        else if (a === 'fit') { LB.s = 1; lbApply(true); }
+        else lbZoomAt(LB.s * (a === 'in' ? 1.6 : 1 / 1.6), LB.W / 2, LB.H / 2, true);
+      });
+    });
+    lbStage.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var pt = lbPoint(e);
+      lbZoomAt(LB.s * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018)), pt.x, pt.y);
+    }, { passive: false });
+    lbStage.addEventListener('pointerdown', function (e) {
+      lbStage.setPointerCapture && lbStage.setPointerCapture(e.pointerId);
+      LB.ptrs[e.pointerId] = lbPoint(e);
+      var ids = Object.keys(LB.ptrs);
+      if (ids.length === 2) {
+        var a = LB.ptrs[ids[0]], b = LB.ptrs[ids[1]];
+        LB.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: LB.s };
+        LB.drag = null;
+      } else if (ids.length === 1) {
+        LB.drag = { x: LB.ptrs[ids[0]].x, y: LB.ptrs[ids[0]].y, tx: LB.tx, ty: LB.ty, moved: false };
+      }
+    });
+    lbStage.addEventListener('pointermove', function (e) {
+      if (!LB.ptrs[e.pointerId]) return;
+      LB.ptrs[e.pointerId] = lbPoint(e);
+      var ids = Object.keys(LB.ptrs);
+      if (LB.pinch && ids.length >= 2) {
+        var a = LB.ptrs[ids[0]], b = LB.ptrs[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        lbZoomAt(LB.pinch.s * d / LB.pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      } else if (LB.drag) {
+        var pt = LB.ptrs[e.pointerId];
+        var dx = pt.x - LB.drag.x, dy = pt.y - LB.drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) LB.drag.moved = true;
+        LB.tx = LB.drag.tx + dx; LB.ty = LB.drag.ty + dy;
+        lbApply();
+      }
+    });
+    function lbUp(e) {
+      if (!LB.ptrs[e.pointerId]) return;
+      var pt = LB.ptrs[e.pointerId];
+      delete LB.ptrs[e.pointerId];
+      var left = Object.keys(LB.ptrs);
+      if (LB.pinch) {
+        LB.pinch = null;
+        if (left.length === 1) { var q = LB.ptrs[left[0]]; LB.drag = { x: q.x, y: q.y, tx: LB.tx, ty: LB.ty, moved: true }; }
+        return;
+      }
+      var wasDrag = LB.drag && LB.drag.moved;
+      LB.drag = null;
+      if (e.type !== 'pointerup' || wasDrag) return;
+      var now = Date.now();
+      if (now - LB.tap < 320 && Math.hypot(pt.x - LB.tapX, pt.y - LB.tapY) < 30) {
+        LB.tap = 0;
+        if (LB.s > 1.01) { LB.s = 1; lbApply(true); } else lbZoomAt(2.5, pt.x, pt.y, true);
+      } else { LB.tap = now; LB.tapX = pt.x; LB.tapY = pt.y; }
+    }
+    lbStage.addEventListener('pointerup', lbUp);
+    lbStage.addEventListener('pointercancel', lbUp);
+    document.addEventListener('keydown', function (e) {
+      if (overlays[overlays.length - 1] !== 'lb') return;
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); lbZoomAt(LB.s * 1.6, LB.W / 2, LB.H / 2, true); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); lbZoomAt(LB.s / 1.6, LB.W / 2, LB.H / 2, true); }
+      else if (e.key === '0') { e.preventDefault(); LB.s = 1; lbApply(true); }
+    });
+    window.addEventListener('resize', function () { if (overlays.indexOf('lb') >= 0) lbLayout(true); });
+  }
 
   /* -------------------------------------------------------- modalidad */
   function renderMode() {
