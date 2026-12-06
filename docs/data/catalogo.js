@@ -3,7 +3,7 @@
  * Contiene únicamente información pública. Ver LEEME.md > "Cómo actualizar el catálogo".
  */
 window.AGROCRISTAL_CATALOGO = {
- "version": "019193a3",
+ "version": "4b419a1f",
  "marcas": [
  {
   "id": "agrinar",
@@ -352,9 +352,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "24406"
   },
   "imagen": {
-   "archivo": "cr-8b74462b5550.webp",
+   "archivo": "cr-af5312c8b8c2.webp",
    "ancho": 515,
-   "alto": 386
+   "alto": 384
   }
  },
  {
@@ -369,9 +369,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "24407"
   },
   "imagen": {
-   "archivo": "cr-5aa1bba915ac.webp",
+   "archivo": "cr-678f7290b431.webp",
    "ancho": 558,
-   "alto": 386
+   "alto": 384
   }
  },
  {
@@ -442,9 +442,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "206145161"
   },
   "imagen": {
-   "archivo": "cr-0539f12b04c5.webp",
-   "ancho": 560,
-   "alto": 373
+   "archivo": "cr-3fbce5710484.webp",
+   "ancho": 474,
+   "alto": 371
   }
  },
  {
@@ -461,9 +461,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "206145162"
   },
   "imagen": {
-   "archivo": "cr-5c1289896e67.webp",
+   "archivo": "cr-89c32319f78f.webp",
    "ancho": 444,
-   "alto": 376
+   "alto": 374
   }
  },
  {
@@ -480,9 +480,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "CAB060106"
   },
   "imagen": {
-   "archivo": "cr-b4f70b32a2dc.webp",
+   "archivo": "cr-d4d0c4bc6e70.webp",
    "ancho": 599,
-   "alto": 383
+   "alto": 381
   }
  },
  {
@@ -535,9 +535,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "CAB060107"
   },
   "imagen": {
-   "archivo": "cr-037646c1bc10.webp",
+   "archivo": "cr-a72b78ec320c.webp",
    "ancho": 574,
-   "alto": 383
+   "alto": 381
   }
  },
  {
@@ -589,9 +589,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "206220102"
   },
   "imagen": {
-   "archivo": "cr-e5f7b3b89af8.webp",
-   "ancho": 581,
-   "alto": 388
+   "archivo": "cr-26b712bb7634.webp",
+   "ancho": 399,
+   "alto": 386
   }
  },
  {
@@ -625,9 +625,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "CAB040054"
   },
   "imagen": {
-   "archivo": "cr-d3bb4fc86a4e.webp",
+   "archivo": "cr-5e7d918192d6.webp",
    "ancho": 546,
-   "alto": 375
+   "alto": 373
   }
  },
  {
@@ -643,9 +643,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "CAB040054"
   },
   "imagen": {
-   "archivo": "cr-d3bb4fc86a4e.webp",
+   "archivo": "cr-5e7d918192d6.webp",
    "ancho": 546,
-   "alto": 375
+   "alto": 373
   }
  },
  {
@@ -677,9 +677,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "CAB060139"
   },
   "imagen": {
-   "archivo": "cr-e7603decdaa8.webp",
+   "archivo": "cr-6be8c0757cf3.webp",
    "ancho": 564,
-   "alto": 381
+   "alto": 379
   }
  },
  {
@@ -731,9 +731,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "206220284"
   },
   "imagen": {
-   "archivo": "cr-a72074a8f0d5.webp",
-   "ancho": 488,
-   "alto": 389
+   "archivo": "cr-f1f83818dfb6.webp",
+   "ancho": 483,
+   "alto": 387
   }
  },
  {
@@ -749,9 +749,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "CAB040052"
   },
   "imagen": {
-   "archivo": "cr-ce15e2ea0ac6.webp",
+   "archivo": "cr-df6f8e51f8ee.webp",
    "ancho": 490,
-   "alto": 373
+   "alto": 371
   }
  },
  {
@@ -767,9 +767,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "CAB040052"
   },
   "imagen": {
-   "archivo": "cr-ce15e2ea0ac6.webp",
+   "archivo": "cr-df6f8e51f8ee.webp",
    "ancho": 490,
-   "alto": 373
+   "alto": 371
   }
  },
  {
@@ -784,9 +784,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "CAB060122"
   },
   "imagen": {
-   "archivo": "cr-a518a9b205c8.webp",
+   "archivo": "cr-376909eb665d.webp",
    "ancho": 597,
-   "alto": 393
+   "alto": 391
   }
  },
  {
@@ -801,9 +801,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "CAB060111"
   },
   "imagen": {
-   "archivo": "cr-92cdb0fe5d0d.webp",
+   "archivo": "cr-39ae091a2ff2.webp",
    "ancho": 604,
-   "alto": 388
+   "alto": 386
   }
  },
  {
@@ -820,9 +820,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "C040501356"
   },
   "imagen": {
-   "archivo": "cr-d95b57edd64e.webp",
+   "archivo": "cr-b1eb2d595c81.webp",
    "ancho": 583,
-   "alto": 385
+   "alto": 384
   }
  },
  {
@@ -924,9 +924,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "C010501131"
   },
   "imagen": {
-   "archivo": "cr-818061b31ae4.webp",
+   "archivo": "cr-a65d0110b31c.webp",
    "ancho": 542,
-   "alto": 375
+   "alto": 374
   }
  },
  {
@@ -1013,9 +1013,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "601051104 / 37453"
   },
   "imagen": {
-   "archivo": "cr-ed80fb1fc732.webp",
-   "ancho": 576,
-   "alto": 382
+   "archivo": "cr-dc44d96e20e5.webp",
+   "ancho": 387,
+   "alto": 380
   }
  },
  {
@@ -1031,9 +1031,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "601051103 / 37452"
   },
   "imagen": {
-   "archivo": "cr-3fd5aadcb44d.webp",
+   "archivo": "cr-b2508eb8da3d.webp",
    "ancho": 505,
-   "alto": 382
+   "alto": 380
   }
  },
  {
@@ -1099,9 +1099,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "601051107 / 37450"
   },
   "imagen": {
-   "archivo": "cr-d6e10880b1e1.webp",
+   "archivo": "cr-0e07eb179eec.webp",
    "ancho": 572,
-   "alto": 382
+   "alto": 380
   }
  },
  {
@@ -1116,9 +1116,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "601051117 / 37451"
   },
   "imagen": {
-   "archivo": "cr-007af1fceee6.webp",
-   "ancho": 596,
-   "alto": 381
+   "archivo": "cr-0f91b2a747b4.webp",
+   "ancho": 408,
+   "alto": 380
   }
  },
  {
@@ -1130,9 +1130,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Gris",
   "agujeros": "8",
   "imagen": {
-   "archivo": "cr-e22b201bd3a4.webp",
-   "ancho": 274,
-   "alto": 404
+   "archivo": "cr-6bcfe1df7971.webp",
+   "ancho": 272,
+   "alto": 402
   }
  },
  {
@@ -1561,9 +1561,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "5",
   "imagen": {
-   "archivo": "cr-49adcd80bfff.webp",
-   "ancho": 486,
-   "alto": 375
+   "archivo": "cr-77b8a37170ae.webp",
+   "ancho": 405,
+   "alto": 373
   }
  },
  {
@@ -1670,9 +1670,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado INF. CATERPILLAR 320 CABINA RECTA",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-db7a029c7573.webp",
-   "ancho": 588,
-   "alto": 394
+   "archivo": "cr-fc8cc17eb8f5.webp",
+   "ancho": 468,
+   "alto": 392
   }
  },
  {
@@ -1683,9 +1683,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado CATERPILLAR - CABINA 320 MODIFICADA",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-e1272800a8f9.webp",
-   "ancho": 610,
-   "alto": 388
+   "archivo": "cr-b3a5f9dee636.webp",
+   "ancho": 490,
+   "alto": 386
   }
  },
  {
@@ -1709,9 +1709,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado INF. CATERPILLAR 320",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-55e984b770c9.webp",
-   "ancho": 568,
-   "alto": 400
+   "archivo": "cr-a353c6dd06b0.webp",
+   "ancho": 402,
+   "alto": 398
   }
  },
  {
@@ -1761,9 +1761,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas laminado CATERPILLAR 924",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-a07f9d09cbce.webp",
-   "ancho": 463,
-   "alto": 393
+   "archivo": "cr-9d57c07ac241.webp",
+   "ancho": 403,
+   "alto": 391
   }
  },
  {
@@ -1774,9 +1774,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas laminado CATERPILLAR 416-F",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-a8f366ef5f5a.webp",
+   "archivo": "cr-152634dfbdc4.webp",
    "ancho": 478,
-   "alto": 389
+   "alto": 387
   }
  },
  {
@@ -1800,9 +1800,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado SUP. CATERPILLAR 320",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-24327d4cf09a.webp",
+   "archivo": "cr-e1ed31f1e287.webp",
    "ancho": 570,
-   "alto": 393
+   "alto": 392
   }
  },
  {
@@ -1813,9 +1813,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado INF. CATERPILLAR 320",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-5b4e8244485b.webp",
-   "ancho": 600,
-   "alto": 372
+   "archivo": "cr-f2b7f5525449.webp",
+   "ancho": 594,
+   "alto": 370
   }
  },
  {
@@ -1865,9 +1865,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado CATERPILLAR 320 2D",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-dd4713bac72e.webp",
+   "archivo": "cr-e1cf0c86d77a.webp",
    "ancho": 602,
-   "alto": 380
+   "alto": 378
   }
  },
  {
@@ -1944,9 +1944,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta superior CATERPILLAR 416E",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-8b26ba8f8b17.webp",
-   "ancho": 541,
-   "alto": 396
+   "archivo": "cr-b28f8dbde4e9.webp",
+   "ancho": 483,
+   "alto": 394
   }
  },
  {
@@ -1958,9 +1958,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "4",
   "imagen": {
-   "archivo": "cr-d4416cd89020.webp",
-   "ancho": 495,
-   "alto": 398
+   "archivo": "cr-5d715feec50c.webp",
+   "ancho": 415,
+   "alto": 396
   }
  },
  {
@@ -2012,9 +2012,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "6",
   "imagen": {
-   "archivo": "cr-71fdf03fe408.webp",
+   "archivo": "cr-edbea8fc9da2.webp",
    "ancho": 503,
-   "alto": 393
+   "alto": 391
   }
  },
  {
@@ -2026,9 +2026,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "6",
   "imagen": {
-   "archivo": "cr-a6ab76592ca6.webp",
-   "ancho": 519,
-   "alto": 399
+   "archivo": "cr-9cb1c6b77720.webp",
+   "ancho": 430,
+   "alto": 397
   }
  },
  {
@@ -2094,9 +2094,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "8",
   "imagen": {
-   "archivo": "cr-781a8d2c7bd4.webp",
+   "archivo": "cr-94ba5d6876da.webp",
    "ancho": 484,
-   "alto": 399
+   "alto": 397
   }
  },
  {
@@ -2108,9 +2108,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "8",
   "imagen": {
-   "archivo": "cr-0f041244af7d.webp",
-   "ancho": 531,
-   "alto": 399
+   "archivo": "cr-8bc795fbaf8b.webp",
+   "ancho": 419,
+   "alto": 397
   }
  },
  {
@@ -2268,9 +2268,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "1",
   "imagen": {
-   "archivo": "cr-4339ae6a2deb.webp",
+   "archivo": "cr-4684fdb8483a.webp",
    "ancho": 522,
-   "alto": 383
+   "alto": 381
   }
  },
  {
@@ -2403,9 +2403,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Mirasurco CATERPILLAR 416E",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-96d641ee6a4a.webp",
-   "ancho": 542,
-   "alto": 397
+   "archivo": "cr-9f3c2b3cd78f.webp",
+   "ancho": 394,
+   "alto": 395
   }
  },
  {
@@ -2416,9 +2416,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Mirasurco izquierda CATERPILLAR 416E",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-f8ca1be46cf2.webp",
-   "ancho": 542,
-   "alto": 397
+   "archivo": "cr-4bb1cccd2fdf.webp",
+   "ancho": 374,
+   "alto": 395
   }
  },
  {
@@ -2549,9 +2549,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "5",
   "imagen": {
-   "archivo": "cr-82d607b27a87.webp",
-   "ancho": 543,
-   "alto": 404
+   "archivo": "cr-fd19cd3d0bd6.webp",
+   "ancho": 424,
+   "alto": 399
   }
  },
  {
@@ -2563,9 +2563,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "6",
   "imagen": {
-   "archivo": "cr-55d083c2cb76.webp",
+   "archivo": "cr-dc500bde9bc5.webp",
    "ancho": 476,
-   "alto": 402
+   "alto": 400
   }
  },
  {
@@ -2645,9 +2645,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta CASE MOTONIVELADORA 845B",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-0aa08ca290e9.webp",
+   "archivo": "cr-355ac512e4fe.webp",
    "ancho": 268,
-   "alto": 394
+   "alto": 393
   }
  },
  {
@@ -2658,9 +2658,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta derecha CASE MOTONIVELADORA",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-b12687f27d30.webp",
-   "ancho": 504,
-   "alto": 381
+   "archivo": "cr-009d752c453c.webp",
+   "ancho": 423,
+   "alto": 378
   }
  },
  {
@@ -2672,9 +2672,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "9",
   "imagen": {
-   "archivo": "cr-abcce442fb2d.webp",
+   "archivo": "cr-d9d265683ea0.webp",
    "ancho": 477,
-   "alto": 399
+   "alto": 397
   }
  },
  {
@@ -2699,9 +2699,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "4",
   "imagen": {
-   "archivo": "cr-79d52088a2cf.webp",
-   "ancho": 571,
-   "alto": 373
+   "archivo": "cr-9d73936146c3.webp",
+   "ancho": 367,
+   "alto": 371
   }
  },
  {
@@ -2716,9 +2716,9 @@ window.AGROCRISTAL_CATALOGO = {
    "valor": "T0307749"
   },
   "imagen": {
-   "archivo": "cr-d6670cabf1a8.webp",
+   "archivo": "cr-ab134e4c3652.webp",
    "ancho": 572,
-   "alto": 381
+   "alto": 379
   }
  },
  {
@@ -2742,9 +2742,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta superior CASE 580N",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-e3d63640c138.webp",
-   "ancho": 545,
-   "alto": 390
+   "archivo": "cr-203a1ba842fd.webp",
+   "ancho": 402,
+   "alto": 388
   }
  },
  {
@@ -2756,9 +2756,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "4",
   "imagen": {
-   "archivo": "cr-a762cc92105b.webp",
-   "ancho": 571,
-   "alto": 373
+   "archivo": "cr-11e4936ee63f.webp",
+   "ancho": 365,
+   "alto": 371
   }
  },
  {
@@ -2769,9 +2769,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta inferior CASE 580N",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-eea148fa28a4.webp",
-   "ancho": 588,
-   "alto": 386
+   "archivo": "cr-fe0e2a6a66c0.webp",
+   "ancho": 380,
+   "alto": 384
   }
  },
  {
@@ -2811,9 +2811,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "14",
   "imagen": {
-   "archivo": "cr-e2e114a858db.webp",
-   "ancho": 594,
-   "alto": 390
+   "archivo": "cr-dc43766f2682.webp",
+   "ancho": 381,
+   "alto": 388
   }
  },
  {
@@ -3133,9 +3133,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado NEW HOLLAND B90B RETRO PALA",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-696fd32dc04c.webp",
+   "archivo": "cr-f92005e657d6.webp",
    "ancho": 465,
-   "alto": 387
+   "alto": 385
   }
  },
  {
@@ -3159,9 +3159,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado NEW HOLLAND MOTONIVELADORA superior",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-9aaa1fb5c97b.webp",
+   "archivo": "cr-2277c13ce052.webp",
    "ancho": 520,
-   "alto": 384
+   "alto": 378
   }
  },
  {
@@ -3232,9 +3232,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "2",
   "imagen": {
-   "archivo": "cr-4ca8e7da5046.webp",
+   "archivo": "cr-b5d8b6e3d172.webp",
    "ancho": 403,
-   "alto": 393
+   "alto": 391
   }
  },
  {
@@ -3458,9 +3458,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral NEW HOLLAND B90B RETRO PALA",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-7443ae7fb62b.webp",
-   "ancho": 479,
-   "alto": 390
+   "archivo": "cr-ee3b5db5d61d.webp",
+   "ancho": 345,
+   "alto": 388
   }
  },
  {
@@ -3945,9 +3945,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Gris",
   "agujeros": "4",
   "imagen": {
-   "archivo": "cr-5a10244a580c.webp",
+   "archivo": "cr-efe321921001.webp",
    "ancho": 509,
-   "alto": 393
+   "alto": 392
   }
  },
  {
@@ -3959,9 +3959,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Gris",
   "agujeros": "4",
   "imagen": {
-   "archivo": "cr-00437ed34d02.webp",
+   "archivo": "cr-a4ef676e29bb.webp",
    "ancho": 464,
-   "alto": 393
+   "alto": 392
   }
  },
  {
@@ -4124,9 +4124,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta izquierda JCB 541-70",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-80f9f42c3256.webp",
+   "archivo": "cr-542beb56fa8b.webp",
    "ancho": 423,
-   "alto": 380
+   "alto": 378
   }
  },
  {
@@ -4177,9 +4177,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "4",
   "imagen": {
-   "archivo": "cr-a4c59c21a1c0.webp",
+   "archivo": "cr-0b0476b395c7.webp",
    "ancho": 591,
-   "alto": 369
+   "alto": 367
   }
  },
  {
@@ -4190,9 +4190,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado JCB - 225",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-49513a7e8992.webp",
-   "ancho": 586,
-   "alto": 380
+   "archivo": "cr-538bad88d692.webp",
+   "ancho": 423,
+   "alto": 378
   }
  },
  {
@@ -4203,9 +4203,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas JCB - 531.70",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-6cf11dab55ab.webp",
+   "archivo": "cr-cb6cf03b1d48.webp",
    "ancho": 557,
-   "alto": 380
+   "alto": 378
   }
  },
  {
@@ -4217,9 +4217,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "6",
   "imagen": {
-   "archivo": "cr-1f59732510d5.webp",
-   "ancho": 528,
-   "alto": 398
+   "archivo": "cr-e085c0ff23ce.webp",
+   "ancho": 458,
+   "alto": 396
   }
  },
  {
@@ -4230,9 +4230,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana derecha JCB RETROEXCAVADORA",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-3786a5886c19.webp",
+   "archivo": "cr-5559f5185c2f.webp",
    "ancho": 585,
-   "alto": 385
+   "alto": 383
   }
  },
  {
@@ -4348,9 +4348,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta derecha KOMATSU MOTONIVELADORA",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-179b959e2ed5.webp",
-   "ancho": 595,
-   "alto": 380
+   "archivo": "cr-7ac204181496.webp",
+   "ancho": 423,
+   "alto": 378
   }
  },
  {
@@ -4361,9 +4361,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta izquierda KOMATSU MOTONIVELADORA",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-b597d1aa45e3.webp",
+   "archivo": "cr-ae925526b454.webp",
    "ancho": 423,
-   "alto": 380
+   "alto": 378
   }
  },
  {
@@ -4375,9 +4375,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "8",
   "imagen": {
-   "archivo": "cr-e022dfe8986f.webp",
-   "ancho": 531,
-   "alto": 385
+   "archivo": "cr-62554d2d3d8d.webp",
+   "ancho": 396,
+   "alto": 384
   }
  },
  {
@@ -4388,9 +4388,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado KOMATSU WA-250",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-60184f186944.webp",
+   "archivo": "cr-e03ca3dc1697.webp",
    "ancho": 557,
-   "alto": 380
+   "alto": 378
   }
  },
  {
@@ -4401,9 +4401,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado INF. KOMATSU PC 220-LC6",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-e6073afb8e37.webp",
-   "ancho": 579,
-   "alto": 374
+   "archivo": "cr-ad06325a9a33.webp",
+   "ancho": 404,
+   "alto": 372
   }
  },
  {
@@ -4441,9 +4441,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado KOMATSU WA200-6",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-dc21a7a7d23b.webp",
+   "archivo": "cr-ff0c39253163.webp",
    "ancho": 447,
-   "alto": 380
+   "alto": 378
   }
  },
  {
@@ -4587,9 +4587,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas laminado VOLVO PALA L90F",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-0d321454a795.webp",
+   "archivo": "cr-af1e352d223b.webp",
    "ancho": 502,
-   "alto": 393
+   "alto": 391
   }
  },
  {
@@ -4665,9 +4665,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana FIJA VOLVO S/MODELO 220 LC",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-58ea27053260.webp",
+   "archivo": "cr-83b6ec9425dc.webp",
    "ancho": 489,
-   "alto": 389
+   "alto": 387
   }
  },
  {
@@ -4691,9 +4691,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado LIEBHERR KR CABINA OPERADOR",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-4bac3887944e.webp",
+   "archivo": "cr-9c88194257cb.webp",
    "ancho": 468,
-   "alto": 385
+   "alto": 384
   }
  },
  {
@@ -4759,9 +4759,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "6",
   "imagen": {
-   "archivo": "cr-69ba169bef5a.webp",
-   "ancho": 476,
-   "alto": 387
+   "archivo": "cr-7e0a9b6f8236.webp",
+   "ancho": 397,
+   "alto": 385
   }
  },
  {
@@ -4774,9 +4774,9 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "8",
   "medidas": "1460 × 952 mm",
   "imagen": {
-   "archivo": "cr-a20db2051610.webp",
+   "archivo": "cr-bc329f031490.webp",
    "ancho": 359,
-   "alto": 398
+   "alto": 396
   }
  },
  {
@@ -4787,9 +4787,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado HITACHI 200 EXCAVADORA",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-e59e9536bfdf.webp",
-   "ancho": 466,
-   "alto": 401
+   "archivo": "cr-c47f34ea5a30.webp",
+   "ancho": 396,
+   "alto": 398
   }
  },
  {
@@ -4800,9 +4800,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado INF. HITACHI ZX135US",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-dcb114b5ca5e.webp",
-   "ancho": 545,
-   "alto": 385
+   "archivo": "cr-fb7d8b079c9c.webp",
+   "ancho": 489,
+   "alto": 384
   }
  },
  {
@@ -4814,9 +4814,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "1",
   "imagen": {
-   "archivo": "cr-03b216160512.webp",
+   "archivo": "cr-dafce78c21a2.webp",
    "ancho": 433,
-   "alto": 398
+   "alto": 395
   }
  },
  {
@@ -4842,9 +4842,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "4",
   "imagen": {
-   "archivo": "cr-fe5d776db915.webp",
+   "archivo": "cr-0940fb8eec44.webp",
    "ancho": 424,
-   "alto": 380
+   "alto": 378
   }
  },
  {
@@ -4869,9 +4869,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado - HYUNDAI",
   "color": "Bronce",
   "imagen": {
-   "archivo": "cr-ad4d1ae121f6.webp",
-   "ancho": 580,
-   "alto": 383
+   "archivo": "cr-420cfed247d5.webp",
+   "ancho": 387,
+   "alto": 381
   }
  },
  {
@@ -4895,9 +4895,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado HYUNDAI - agrícola",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-7fe8d1401a7b.webp",
-   "ancho": 584,
-   "alto": 375
+   "archivo": "cr-0931f07370fa.webp",
+   "ancho": 473,
+   "alto": 360
   }
  },
  {
@@ -4908,9 +4908,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado INF. HYUNDAI - 220",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-19eeab66abe3.webp",
-   "ancho": 579,
-   "alto": 374
+   "archivo": "cr-fa53271b699b.webp",
+   "ancho": 404,
+   "alto": 372
   }
  },
  {
@@ -4921,9 +4921,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado HYUNDAI 220 EXCAVADORA",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-23afe41d1120.webp",
-   "ancho": 466,
-   "alto": 401
+   "archivo": "cr-131ddcdc6444.webp",
+   "ancho": 391,
+   "alto": 398
   }
  },
  {
@@ -4934,9 +4934,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado HYUNDAI - LC7",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-2cf356161546.webp",
-   "ancho": 568,
-   "alto": 374
+   "archivo": "cr-ecc1c5e8d0dd.webp",
+   "ancho": 404,
+   "alto": 372
   }
  },
  {
@@ -4947,9 +4947,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado HYUNDAI - inferior",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-a8b5633cec9f.webp",
-   "ancho": 597,
-   "alto": 388
+   "archivo": "cr-344ffbe79dae.webp",
+   "ancho": 366,
+   "alto": 386
   }
  },
  {
@@ -4960,9 +4960,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas laminado HYUNDAI HL780",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-0d49bcd4f3b6.webp",
-   "ancho": 466,
-   "alto": 393
+   "archivo": "cr-e5c34a013af2.webp",
+   "ancho": 426,
+   "alto": 391
   }
  },
  {
@@ -4973,9 +4973,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado HYUNDAI",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-ac8565091ec4.webp",
-   "ancho": 574,
-   "alto": 372
+   "archivo": "cr-128f8a8d8679.webp",
+   "ancho": 365,
+   "alto": 370
   }
  },
  {
@@ -5007,9 +5007,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado SUP. HYUNDAI HL780 - HL750",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-fb1938087d35.webp",
-   "ancho": 396,
-   "alto": 395
+   "archivo": "cr-468be8418696.webp",
+   "ancho": 376,
+   "alto": 392
   }
  },
  {
@@ -5111,9 +5111,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral HYUNDAI",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-3d006e081ed0.webp",
-   "ancho": 583,
-   "alto": 378
+   "archivo": "cr-4cbb5501464e.webp",
+   "ancho": 516,
+   "alto": 376
   }
  },
  {
@@ -5151,9 +5151,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado LIUGONG 855H",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-14fac7ea7ab9.webp",
-   "ancho": 589,
-   "alto": 400
+   "archivo": "cr-0f4c356f697d.webp",
+   "ancho": 426,
+   "alto": 398
   }
  },
  {
@@ -5164,9 +5164,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado LIUGONG 915D",
   "color": "Incoloro",
   "imagen": {
-   "archivo": "cr-e6f0d6c6c058.webp",
-   "ancho": 571,
-   "alto": 373
+   "archivo": "cr-51afa066b26c.webp",
+   "ancho": 374,
+   "alto": 371
   }
  },
  {
@@ -5234,9 +5234,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "11",
   "imagen": {
-   "archivo": "cr-516c1fbec15f.webp",
+   "archivo": "cr-5aa1075c2bee.webp",
    "ancho": 563,
-   "alto": 382
+   "alto": 380
   }
  },
  {
@@ -5248,9 +5248,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "11",
   "imagen": {
-   "archivo": "cr-858d341e08aa.webp",
+   "archivo": "cr-149544517010.webp",
    "ancho": 563,
-   "alto": 382
+   "alto": 380
   }
  },
  {
@@ -5261,9 +5261,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta BOBCAT",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-827804339c0d.webp",
-   "ancho": 603,
-   "alto": 387
+   "archivo": "cr-2da6251b3ec2.webp",
+   "ancho": 413,
+   "alto": 385
   }
  },
  {
@@ -5274,9 +5274,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta LAMINADA BOBCAT",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-56e00b38625c.webp",
-   "ancho": 567,
-   "alto": 339
+   "archivo": "cr-716271eed6ad.webp",
+   "ancho": 485,
+   "alto": 337
   }
  },
  {
@@ -5302,9 +5302,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "agujeros": "2",
   "imagen": {
-   "archivo": "cr-37ad029e088c.webp",
-   "ancho": 426,
-   "alto": 402
+   "archivo": "cr-81cd2df6aeb7.webp",
+   "ancho": 340,
+   "alto": 400
   }
  },
  {
@@ -5443,9 +5443,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "10",
   "imagen": {
-   "archivo": "cr-63dfa0228334.webp",
+   "archivo": "cr-00a35d61b35c.webp",
    "ancho": 525,
-   "alto": 388
+   "alto": 386
   }
  },
  {
@@ -5456,9 +5456,9 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado TEREX GRUA",
   "color": "Verde",
   "imagen": {
-   "archivo": "cr-da41e6d5952d.webp",
+   "archivo": "cr-e2794b382317.webp",
    "ancho": 589,
-   "alto": 388
+   "alto": 386
   }
  },
  {
@@ -5470,9 +5470,9 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "agujeros": "2",
   "imagen": {
-   "archivo": "cr-c9916b66624e.webp",
+   "archivo": "cr-9b524e948f50.webp",
    "ancho": 444,
-   "alto": 380
+   "alto": 378
   }
  },
  {
@@ -5969,7 +5969,7 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "8",
   "medidas": "1356 × 775 mm",
   "imagen": {
-   "archivo": "cr-cc823338cd5f.webp",
+   "archivo": "cr-d9bb4d2aaa90.webp",
    "ancho": 513,
    "alto": 520
   }
