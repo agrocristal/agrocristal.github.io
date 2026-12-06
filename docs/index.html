@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fuentes/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/barlow-semi-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261206b">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261206c">
 </head>
 <body>
 
@@ -104,7 +104,7 @@
         <div><dt id="factCristales">—</dt><dd>cristales en catálogo</dd></div>
         <div><dt id="factMarcas">—</dt><dd>marcas de maquinaria</dd></div>
         <div><dt>1</dt><dd>unidad mínima para clientes particulares</dd></div>
-        <div><dt id="factMin">6</dt><dd>unidades combinables para cotización mayorista</dd></div>
+        <div><dt id="factMin">4</dt><dd>unidades mínimas por código en cotización mayorista</dd></div>
       </dl>
     </div>
   </section>
@@ -129,7 +129,7 @@
           <span class="mode-ico"><svg aria-hidden="true"><use href="#i-store"/></svg></span>
           <span class="mode-txt">
             <strong>Soy cliente mayorista</strong>
-            <span>Solicitá una cotización mayorista a partir de <b class="js-min">6</b> unidades, combinando los cristales que necesites.</span>
+            <span>Solicitá una cotización mayorista con un mínimo de <b class="js-min">4</b> unidades por código.</span>
           </span>
           <span class="mode-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </button>
@@ -547,7 +547,7 @@
     <p>Podés cambiarla cuando quieras, sin perder tu selección.</p>
     <div class="mp-options">
       <button type="button" class="mode-card small" data-mode="particular"><span class="mode-ico"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span class="mode-txt"><strong>Cliente particular</strong><span>Desde 1 unidad.</span></span></button>
-      <button type="button" class="mode-card small" data-mode="mayorista"><span class="mode-ico"><svg aria-hidden="true"><use href="#i-store"/></svg></span><span class="mode-txt"><strong>Cliente mayorista</strong><span>Desde <b class="js-min">6</b> unidades combinables.</span></span></button>
+      <button type="button" class="mode-card small" data-mode="mayorista"><span class="mode-ico"><svg aria-hidden="true"><use href="#i-store"/></svg></span><span class="mode-txt"><strong>Cliente mayorista</strong><span>Desde <b class="js-min">4</b> unidades por código.</span></span></button>
     </div>
   </div>
 </div>
@@ -556,8 +556,8 @@
 
 <noscript><div class="noscript">Para usar el catálogo y armar tu cotización necesitás habilitar JavaScript en tu navegador.</div></noscript>
 
-<script src="assets/js/config.js?v=20261206b"></script>
-<script src="data/catalogo.js?v=20261206b"></script>
-<script src="assets/js/app.js?v=20261206b"></script>
+<script src="assets/js/config.js?v=20261206c"></script>
+<script src="data/catalogo.js?v=20261206c"></script>
+<script src="assets/js/app.js?v=20261206c"></script>
 </body>
 </html>

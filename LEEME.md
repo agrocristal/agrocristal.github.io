@@ -48,7 +48,7 @@ debe publicar hasta corregirlo.
 | Qué | Campo |
 |---|---|
 | Número comercial de WhatsApp | `whatsappNumero` (solo dígitos: `5493512962499`) y `whatsappNumeroVisible` |
-| Cantidad mínima mayorista | `minimoMayorista` (hoy `6`) |
+| Cantidad mínima mayorista por código | `minimoMayorista` (hoy `4`) |
 | Mensaje del botón flotante | `mensajeConsultaGeneral` |
 | Texto de la burbuja | `burbujaWhatsapp` |
 | Límite para solicitudes muy extensas | `largoMaximoEnlace` |
@@ -93,10 +93,10 @@ flotante, mensajes, validaciones, barra de progreso y textos).
 ## 5. Qué hace la aplicación
 
 - Catálogo con buscador (código, marca, modelo o descripción; tolera mayúsculas,
-  acentos, espacios y guiones), filtros de marca, tipo/ubicación y color, y botón
+  acentos, espacios y guiones), filtros de marca y tipo/ubicación, y botón
   para limpiar filtros.
-- Modalidad **particular** (desde 1 unidad) o **mayorista** (mínimo configurable,
-  6 hoy, sumando unidades de cualquier combinación de códigos), cambiable en
+- Modalidad **particular** (desde 1 unidad) o **mayorista** (mínimo configurable
+  por código, 4 hoy: cada código de la solicitud debe llegar a ese mínimo), cambiable en
   cualquier momento sin perder la selección.
 - "Mi cotización" en 3 pasos: cristales → datos y entrega → WhatsApp.
 - Barra de progreso mayorista, validación de CUIT/CUIL con dígito verificador,

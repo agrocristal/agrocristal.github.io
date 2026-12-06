@@ -14,9 +14,9 @@ window.AGROCRISTAL_CONFIG = {
   /* Cómo se muestra el número a las personas (texto visible). */
   whatsappNumeroVisible: "+54 9 351 296-2499",
 
-  /* Cantidad mínima TOTAL de unidades para una cotización mayorista.
-     Se cuenta la suma de unidades, sin importar cuántos códigos distintos. */
-  minimoMayorista: 6,
+  /* Cantidad mínima de unidades POR CÓDIGO para una cotización mayorista.
+     Cada código de la solicitud debe tener al menos esta cantidad. */
+  minimoMayorista: 4,
 
   /* Mensaje inicial del botón flotante de WhatsApp (consulta general). */
   mensajeConsultaGeneral:

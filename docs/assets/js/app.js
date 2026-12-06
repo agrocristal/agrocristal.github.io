@@ -8,7 +8,7 @@
 
   var CFG = window.AGROCRISTAL_CONFIG || {};
   var DATA = window.AGROCRISTAL_CATALOGO;
-  var MIN = Math.max(1, parseInt(CFG.minimoMayorista, 10) || 6);
+  var MIN = Math.max(1, parseInt(CFG.minimoMayorista, 10) || 4);
   var WA_NUM = String(CFG.whatsappNumero || '').replace(/\D/g, '');
   var MAX_URL = parseInt(CFG.largoMaximoEnlace, 10) || 3800;
   var PAGE = parseInt(CFG.tarjetasPorTanda, 10) || 24;
@@ -120,6 +120,8 @@
   function saveForm() { writeJSON(SS, KEY_FORM, state.form); }
   function saveUI() { writeJSON(SS, KEY_UI, { step: state.step }); }
 
+  function defQty() { return state.mode === 'mayorista' ? MIN : 1; }
+  function underMin() { return state.mode === 'mayorista' ? state.items.filter(function (it) { return it.qty < MIN; }) : []; }
   function totalUnits() { return state.items.reduce(function (s, it) { return s + it.qty; }, 0); }
   function findItem(id) { for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i]; return null; }
 
@@ -153,9 +155,12 @@
     saveQuote();
     renderMode();
     renderDrawer();
+    if (changed) {
+      qsa('.card-actions .stepper input, #pModal .stepper input').forEach(function (i) { i.value = defQty(); i.removeAttribute('aria-invalid'); });
+    }
     if (changed && !silent) {
       toast(m === 'mayorista'
-        ? 'Modalidad mayorista: necesitás al menos ' + MIN + ' unidades en total.'
+        ? 'Modalidad mayorista: mínimo ' + MIN + ' unidades por código.'
         : 'Modalidad particular: podés cotizar desde una unidad.', 'info');
     }
   }
@@ -484,7 +489,7 @@
       (d.length ? '<ul class="card-specs">' + d.map(function (r) { return '<li><span>' + esc(r[0]) + '</span> ' + esc(r[1]) + '</li>'; }).join('') + '</ul>' : '') +
       (p.codigoFabricante ? '<p class="card-fab">' + esc(p.codigoFabricante.etiqueta) + ': <b>' + esc(p.codigoFabricante.valor) + '</b></p>' : '') +
       '<div class="card-status" aria-live="polite">' + statusHTML(it) + '</div>' +
-      '<div class="card-actions">' + stepperHTML(p.id, 1, true) +
+      '<div class="card-actions">' + stepperHTML(p.id, defQty(), true) +
       '<button type="button" class="btn btn-dark add" data-add="' + esc(p.id) + '">' + svg('i-plus') + '<span>Agregar a mi cotización</span></button></div>' +
       '</div></article>';
   }
@@ -592,7 +597,7 @@
       '<dl class="pm-specs"><div><dt>Marca</dt><dd>' + esc(x.brand.nombre) + '</dd></div><div><dt>Tipo / ubicación</dt><dd>' + esc(p.tipo) + '</dd></div>' +
       rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
       '<div class="card-status pm-status" aria-live="polite"></div>' +
-      '<div class="card-actions">' + stepperHTML(p.id, 1, false) +
+      '<div class="card-actions">' + stepperHTML(p.id, defQty(), false) +
       '<button type="button" class="btn btn-dark add grow" data-add="' + esc(p.id) + '">' + svg('i-plus') + '<span>Agregar a mi cotización</span></button></div>' +
       '<a class="btn btn-text pm-wa" href="' + esc(waLink('¡Hola! Quisiera consultar por este cristal:\nCódigo: ' + p.codigo +
         '\nMarca: ' + x.brand.nombre + '\nDescripción: ' + p.descripcion + (p.color ? '\nColor: ' + p.color : ''))) +
@@ -655,9 +660,11 @@
     var u = totalUnits();
     if (!state.items.length) return 'Todavía no seleccionaste ningún cristal.';
     if (!state.mode) return 'Elegí si sos cliente particular o mayorista para continuar.';
-    if (state.mode === 'mayorista' && u < MIN) {
-      var f = MIN - u;
-      return 'La cotización mayorista requiere al menos ' + MIN + ' unidades en total. Te ' + plural(f, 'falta ', 'faltan ') + unidades(f) + '.';
+    var bajo = underMin();
+    if (bajo.length) {
+      var cods = bajo.map(function (it) { return BY_ID[it.id].p.codigo; });
+      return 'La cotización mayorista requiere al menos ' + MIN + ' unidades de cada código. ' +
+        (cods.length === 1 ? 'Completá el código ' + cods[0] + '.' : 'Completá los códigos ' + cods.slice(0, -1).join(', ') + ' y ' + cods[cods.length - 1] + '.');
     }
     return '';
   }
@@ -670,13 +677,15 @@
     $('clearQuote').hidden = !items.length;
     $('qList').innerHTML = items.map(function (it) {
       var x = BY_ID[it.id]; var p = x.p;
-      return '<li class="q-item">' +
+      var falt = state.mode === 'mayorista' && it.qty < MIN ? MIN - it.qty : 0;
+      return '<li class="q-item' + (falt ? ' q-under' : '') + '">' +
         '<button type="button" class="q-thumb" data-open="' + esc(p.id) + '" aria-label="Ver ficha ' + esc(p.codigo) + '">' + imgHTML(p, 'q-img') + '</button>' +
         '<div class="q-info"><div class="q-code">' + esc(p.codigo) + ' <span>' + esc(x.brand.nombre) + '</span></div>' +
         '<p class="q-desc">' + esc(p.descripcion) + '</p>' +
         '<p class="q-meta">' + esc(p.tipo) + (p.color ? ' · ' + esc(p.color) : '') + '</p>' +
         '<div class="q-row">' + stepperHTML(p.id, it.qty, true).replace('class="stepper sm"', 'class="stepper sm" data-q') +
         '<button type="button" class="icon-btn q-del" data-del="' + esc(p.id) + '" aria-label="Eliminar código ' + esc(p.codigo) + '">' + svg('i-trash') + '</button></div>' +
+        (falt ? '<p class="q-warn">Mínimo ' + MIN + ' por código: ' + plural(falt, 'falta ', 'faltan ') + unidades(falt) + '.</p>' : '') +
         '</div></li>';
     }).join('');
     $('tCodes').textContent = items.length;
@@ -684,7 +693,7 @@
     // modo
     var m = state.mode;
     $('modeHint').textContent = m === 'mayorista'
-      ? 'Mínimo ' + MIN + ' unidades en total. Podés combinar distintos códigos.'
+      ? 'Mínimo ' + MIN + ' unidades por código.'
       : m === 'particular' ? 'Podés solicitar tu cotización desde una unidad.'
         : 'Elegí tu modalidad para continuar con la solicitud.';
     $('modeHint').classList.toggle('need', !m);
@@ -692,17 +701,18 @@
     var pr = $('wholesaleProgress');
     pr.hidden = m !== 'mayorista';
     if (m === 'mayorista') {
-      var pct = Math.min(100, Math.round(u / MIN * 100));
+      var nT = items.length, nOk = nT - underMin().length;
+      var pct = nT ? Math.round(nOk / nT * 100) : 0;
       $('progressFill').style.width = pct + '%';
-      $('progressBar').setAttribute('aria-valuemax', MIN);
-      $('progressBar').setAttribute('aria-valuenow', Math.min(u, MIN));
-      var ok = u >= MIN;
+      $('progressBar').setAttribute('aria-valuemax', nT);
+      $('progressBar').setAttribute('aria-valuenow', nOk);
+      var ok = nT > 0 && nOk === nT;
       pr.classList.toggle('ok', ok);
-      var falta = MIN - u;
+      var nf = nT - nOk;
       $('progressText').textContent = ok
-        ? (u === MIN ? '¡Ya podés solicitar tu cotización mayorista!' : 'Cantidad mínima alcanzada.')
-        : 'Te ' + plural(falta, 'falta ', 'faltan ') + unidades(falta) + '.';
-      $('progressCount').textContent = ok ? unidades(u) + ' seleccionadas' : u + ' de ' + MIN + ' ' + plural(u, 'unidad seleccionada', 'unidades seleccionadas');
+        ? '¡Ya podés solicitar tu cotización mayorista!'
+        : (nf === 1 ? 'Falta completar 1 código.' : 'Falta completar ' + nf + ' códigos.');
+      $('progressCount').textContent = nOk + ' de ' + nT + ' ' + plural(nT, 'código', 'códigos') + ' con ' + MIN + ' o más';
       $('progressBar').setAttribute('aria-valuetext', $('progressCount').textContent);
     }
     var issue = quoteIssue();
