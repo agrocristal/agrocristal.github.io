@@ -967,7 +967,7 @@
   /* --------------------------------------------------------- formulario */
   var FIELDS = ['Nombre', 'Empresa', 'Cuit', 'Direccion', 'Localidad', 'Provincia', 'Cp', 'Transporte', 'Deposito', 'Comentarios'];
   var RADIOS = { entrega: 'Entrega', embalaje: 'Embalaje', tmodo: 'Tmodo', embalajeT: 'EmbalajeT' };
-  var ENTREGA_TXT = { retiro: 'Retiro por fábrica', transporte: 'Envío por transporte', domicilio: 'Entrega a domicilio (mayorista)' };
+  var ENTREGA_TXT = { retiro: 'Retiro por fábrica (Córdoba o Buenos Aires)', transporte: 'Envío por transporte', domicilio: 'Entrega a domicilio (mayorista)' };
   var EMBALAJE_TXT = { granel: 'A granel (sin embalaje)', carton: 'Caja de cartón (costo adicional)', madera: 'Cajón de madera (costo adicional)' };
   var TMODO_TXT = { deposito: 'AgroCristal lo entrega en el depósito del transporte (sin costo, desde Córdoba o Buenos Aires)', retira: 'El transporte retira por fábrica' };
   var ADDR = ['Direccion', 'Localidad', 'Provincia', 'Cp'];
