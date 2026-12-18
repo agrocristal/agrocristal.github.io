@@ -207,7 +207,7 @@
   function lockScroll() {
     document.documentElement.classList.toggle('lock', overlays.length > 0);
   }
-  function openOverlay(el, name) {
+  function openOverlay(el, name, replace) {
     if (overlays.indexOf(name) >= 0) return;
     lastFocus.push(document.activeElement);
     overlays.push(name);
@@ -215,7 +215,10 @@
     requestAnimationFrame(function () { el.classList.add('open'); });
     lockScroll();
     if (historyOK) {
-      try { history.pushState({ ag: name }, ''); } catch (e) { historyOK = false; }
+      try {
+        if (replace && history.state && history.state.ag) history.replaceState({ ag: name }, '');
+        else history.pushState({ ag: name }, '');
+      } catch (e) { historyOK = false; }
     }
     document.body.classList.add('ov-' + name);
   }
@@ -240,10 +243,14 @@
     }
   }
   function overlayEl(name) {
-    return { drawer: $('drawer'), modal: $('pModal'), lb: $('lightbox'), confirm: $('confirm'), mp: $('modePicker') }[name];
+    return { drawer: $('drawer'), modal: $('pModal'), lb: $('lightbox'), confirm: $('confirm'), mp: $('modePicker'), nav: $('navMenu'), info: $('infoPanel') }[name];
   }
+  var pendingScroll = null;
+  // Los overlays usan el historial; evitamos que el navegador restaure el scroll al cerrarlos.
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { /* */ }
   window.addEventListener('popstate', function () {
     if (overlays.length) hideOverlay(overlays[overlays.length - 1]);
+    if (pendingScroll) { var id = pendingScroll; pendingScroll = null; setTimeout(function () { scrollToId(id); }, 40); }
   });
   document.addEventListener('keydown', function (e) {
     if (!overlays.length) return;
@@ -284,15 +291,18 @@
   /* ------------------------------------------------- textos y enlaces */
   function initStatic() {
     var general = waLink(CFG.mensajeConsultaGeneral || '');
-    ['fabBtn', 'topWa', 'heroWa', 'footWa', 'emptyWa', 'aboutWa'].forEach(function (id) { var a = $(id); if (a) a.href = general; });
+    ['fabBtn', 'topWa', 'heroWa', 'footWa', 'emptyWa', 'aboutWa', 'navWa'].forEach(function (id) { var a = $(id); if (a) a.href = general; });
     if ($('truckWa')) $('truckWa').href = waLink(CAMION_MSG);
     if ($('photoWa')) $('photoWa').href = waLink(FOTO_MSG);
+    if ($('brandEmptyWa')) $('brandEmptyWa').href = waLink(FOTO_MSG);
     $('plainWa').href = waLink('');
     $('footNumber').textContent = CFG.whatsappNumeroVisible || ('+' + WA_NUM);
     $('fallbackNumber').textContent = CFG.whatsappNumeroVisible || ('+' + WA_NUM);
     $('year').textContent = new Date().getFullYear();
     $('factCristales').textContent = PRODUCTS.length;
     $('factMarcas').textContent = DATA.marcas.length;
+    $('factMarcasTxt').textContent = DATA.marcas.length + ' marcas de maquinaria';
+    $('factCristalesTxt').textContent = PRODUCTS.length + ' cristales';
     $('factMin').textContent = MIN;
     qsa('.js-min').forEach(function (e) { e.textContent = MIN; });
     var sel = $('fProvincia');
@@ -340,6 +350,102 @@
     var el = $('catalogo');
     var y = el.getBoundingClientRect().top + window.pageYOffset - (document.querySelector('.top').offsetHeight + 8);
     window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  function scrollToId(id) {
+    var el = $(id); if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - (document.querySelector('.top').offsetHeight + 8);
+    window.scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  /* ---------------------------------------------------- buscador de marcas */
+  function initBrandSearch() {
+    var inp = $('brandQ'), g = $('brandGrid');
+    function run() {
+      var q = norm(inp.value).trim(), qc = compact(inp.value), shown = 0, last = null;
+      qsa('.brand-tile', g).forEach(function (t) {
+        var b = BRANDS[t.getAttribute('data-brand')];
+        var hay = norm(b.nombre), hc = compact(b.nombre);
+        var ok = !q || hay.indexOf(q) >= 0 || (qc && hc.indexOf(qc) >= 0) ||
+          hay.split(/\s+/).some(function (w) { return w.indexOf(q) === 0; });
+        t.hidden = !ok; if (ok) { shown++; last = t; }
+      });
+      $('brandQClear').hidden = !inp.value;
+      $('brandEmpty').hidden = shown > 0;
+      g.hidden = shown === 0;
+      $('brandHint').textContent = !q ? 'Tocá una marca para ver sus cristales.' :
+        shown ? (shown === 1 ? '1 marca encontrada. Tocala para ver sus cristales.' : shown + ' marcas encontradas.') : '';
+      return { shown: shown, last: last };
+    }
+    function clear() { inp.value = ''; run(); }
+    inp.addEventListener('input', run);
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); var r = run(); if (r.shown === 1) r.last.click(); }
+      else if (e.key === 'Escape' && inp.value) { e.preventDefault(); e.stopPropagation(); clear(); }
+    });
+    $('brandQClear').addEventListener('click', function () { clear(); inp.focus(); });
+    $('brandEmptyClear').addEventListener('click', function () { clear(); inp.focus(); });
+  }
+
+  /* ------------------------------------------------- menú e información */
+  var INFO = ['entregas', 'preguntas', 'nosotros'];
+  var INFO_TITLE = { entregas: 'Formas de entrega', preguntas: 'Preguntas frecuentes', nosotros: 'Quiénes somos' };
+  function showInfo(id) {
+    INFO.forEach(function (k) { $(k).hidden = k !== id; });
+    qsa('.info-tab').forEach(function (t) {
+      var on = t.getAttribute('data-info') === id;
+      t.classList.toggle('on', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    $('infoTitle').textContent = INFO_TITLE[id];
+    $('infoBody').scrollTop = 0;
+  }
+  function openInfo(id) {
+    showInfo(id);
+    if (overlays.indexOf('info') >= 0) return;
+    var fromNav = overlays.length && overlays[overlays.length - 1] === 'nav';
+    if (fromNav) hideOverlay('nav');
+    openOverlay($('infoPanel'), 'info', fromNav);
+    setTimeout(function () { var x = $('infoPanel').querySelector('.info-head .icon-btn'); if (x) x.focus({ preventScroll: true }); }, 30);
+  }
+  function openNav() {
+    openOverlay($('navMenu'), 'nav');
+    $('menuBtn').setAttribute('aria-expanded', 'true');
+    setTimeout(function () { $('navMenu').querySelector('.nav-link').focus({ preventScroll: true }); }, 30);
+  }
+  function initNav() {
+    $('menuBtn').addEventListener('click', openNav);
+    qsa('[data-close-nav]').forEach(function (b) { b.addEventListener('click', function () { closeOverlay('nav'); }); });
+    qsa('[data-close-info]').forEach(function (b) { b.addEventListener('click', function () { closeOverlay('info'); }); });
+    new MutationObserver(function () { if ($('navMenu').hidden) $('menuBtn').setAttribute('aria-expanded', 'false'); })
+      .observe($('navMenu'), { attributes: true, attributeFilter: ['hidden'] });
+    $('navQuote').addEventListener('click', function () {
+      hideOverlay('nav');
+      openDrawer(1, true);
+    });
+    // Enlaces internos: secciones de información en panel; el resto, desplazamiento suave.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]'); if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      if (INFO.indexOf(id) >= 0) { e.preventDefault(); openInfo(id); return; }
+      var inNav = a.closest('#navMenu'), inInfo = a.closest('#infoPanel');
+      if (!inNav && !inInfo) return;
+      if (!$(id)) return;
+      e.preventDefault();
+      var name = inNav ? 'nav' : 'info';
+      var viaHistory = historyOK && history.state && history.state.ag === name;
+      if (viaHistory) pendingScroll = id;
+      closeOverlay(name);
+      if (!viaHistory) setTimeout(function () { scrollToId(id); }, 30);
+    });
+    function fromHash() {
+      var h = (location.hash || '').slice(1);
+      if (INFO.indexOf(h) < 0) return;
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* */ }
+      openInfo(h);
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
 
   /* ----------------------------------------------------------- filtros */
@@ -787,7 +893,7 @@
       b.classList.toggle('on', on);
       if (b.getAttribute('role') === 'radio') b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    $('modeChipText').innerHTML = m === 'mayorista' ? '<span class="mc-pre">Cliente </span><span class="mc-m">mayorista</span>' : m === 'particular' ? '<span class="mc-pre">Cliente </span><span class="mc-m">particular</span>' : 'Elegí tu modalidad';
+    $('modeChipText').innerHTML = m === 'mayorista' ? '<span class="mc-pre">Cliente </span><span class="mc-m">mayorista</span>' : m === 'particular' ? '<span class="mc-pre">Cliente </span><span class="mc-m">particular</span>' : '<span class="mc-pre">Elegí tu </span><span class="mc-m">modalidad</span>';
     $('modeChip').classList.toggle('set', !!m);
     $('modeChip').classList.toggle('wholesale', m === 'mayorista');
     $('wrapEmpresa').hidden = m !== 'mayorista';
@@ -813,6 +919,7 @@
     $('openQuote').setAttribute('aria-label', 'Mi cotización, ' + unidades(u));
     $('mobileBarText').textContent = '— ' + unidades(u);
     $('mobileBar').hidden = u === 0;
+    $('navQuoteTxt').textContent = u ? unidades(u) + ' seleccionadas' : 'Tu selección de cristales';
     document.body.classList.toggle('has-bar', u > 0);
   }
 
@@ -904,13 +1011,13 @@
     if (n === 2) { fillForm(); renderMode(); }
     if (n === 3) { resetSendState(); renderPreview(); }
   }
-  function openDrawer(step) {
+  function openDrawer(step, replace) {
     var s = step || state.step || 1;
     if (s > 1 && quoteIssue()) s = 1;
     if (s === 3 && !validateForm(false)) s = 2;
     renderDrawer();
     goStep(s);
-    openOverlay($('drawer'), 'drawer');
+    openOverlay($('drawer'), 'drawer', replace);
     setTimeout(function () { $('drawer').querySelector('.drawer-head .icon-btn').focus(); }, 40);
   }
   function initDrawer() {
@@ -967,9 +1074,9 @@
   /* --------------------------------------------------------- formulario */
   var FIELDS = ['Nombre', 'Empresa', 'Cuit', 'Direccion', 'Localidad', 'Provincia', 'Cp', 'Transporte', 'Deposito', 'Comentarios'];
   var RADIOS = { entrega: 'Entrega', embalaje: 'Embalaje', tmodo: 'Tmodo', embalajeT: 'EmbalajeT' };
-  var ENTREGA_TXT = { retiro: 'Retiro por fábrica (Córdoba o Buenos Aires)', transporte: 'Envío por transporte', domicilio: 'Entrega a domicilio (mayorista)' };
+  var ENTREGA_TXT = { retiro: 'Retiro por fábrica (Córdoba o Buenos Aires)', transporte: 'Envío por transporte', domicilio: 'Entrega a domicilio con camión (mayorista, sujeta a evaluación)' };
   var EMBALAJE_TXT = { granel: 'A granel (sin embalaje)', carton: 'Caja de cartón (costo adicional)', madera: 'Cajón de madera (costo adicional)' };
-  var TMODO_TXT = { deposito: 'AgroCristal lo entrega en el depósito del transporte (sin costo, desde Córdoba o Buenos Aires)', retira: 'El transporte retira por fábrica' };
+  var TMODO_TXT = { deposito: 'AgroCristal lo lleva al depósito del transporte (sin costo)', retira: 'Mi transporte retira por fábrica (Córdoba o Buenos Aires)' };
   var ADDR = ['Direccion', 'Localidad', 'Provincia', 'Cp'];
   function radioVal(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
   function entregaActual() {
@@ -984,7 +1091,20 @@
       var r = document.querySelector('input[name="entrega"][value="domicilio"]'); if (r) r.checked = false;
       saveForm();
     }
-    $('optDomicilio').hidden = state.mode !== 'mayorista';
+    var may = state.mode === 'mayorista';
+    // Particulares: sin opción a granel ni retiro con transporte propio.
+    [['embalaje', 'granel'], ['tmodo', 'retira']].forEach(function (k) {
+      var r = document.querySelector('input[name="' + k[0] + '"][value="' + k[1] + '"]');
+      if (!may && r && r.checked) { r.checked = false; state.form[k[0]] = ''; saveForm(); }
+    });
+    $('optGranel').hidden = !may;
+    $('optRetira').hidden = !may;
+    if (!may && e === 'transporte' && !radioVal('tmodo')) {
+      var dep = document.querySelector('input[name="tmodo"][value="deposito"]');
+      dep.checked = true; state.form.tmodo = 'deposito'; saveForm();
+    }
+    $('optDomicilio').hidden = !may;
+    $('ocTransTxt').textContent = may ? 'Lo llevamos a tu transporte sin costo, o tu transporte lo retira por fábrica.' : 'Lo llevamos al transporte que elijas, sin costo.';
     $('subRetiro').hidden = e !== 'retiro';
     $('subTransporte').hidden = e !== 'transporte';
     $('subDomicilio').hidden = e !== 'domicilio';
@@ -1089,7 +1209,7 @@
         if (!radioVal('entrega') || (radioVal('entrega') === 'domicilio' && state.mode !== 'mayorista')) return 'Elegí cómo querés recibir tu pedido.';
         return '';
       case 'Embalaje':
-        if (radioVal('entrega') === 'retiro' && !radioVal('embalaje')) return 'Elegí si lo llevás a granel, en caja de cartón o en cajón de madera.';
+        if (radioVal('entrega') === 'retiro' && !radioVal('embalaje')) return state.mode === 'mayorista' ? 'Elegí si lo llevás a granel, en caja de cartón o en cajón de madera.' : 'Elegí caja de cartón o cajón de madera.';
         return '';
       case 'Tmodo':
         if (radioVal('entrega') === 'transporte' && !radioVal('tmodo')) return 'Elegí cómo llega el pedido al transporte.';
@@ -1202,7 +1322,7 @@
       }
       L.push('Flete: a cargo del cliente, se abona al transporte.');
     } else if (e === 'domicilio') {
-      L.push('Entrega a coordinar. Entiendo que se cobra un porcentaje en concepto de flete.');
+      L.push('Solicito evaluar la entrega a domicilio. Entiendo que está sujeta a confirmación por WhatsApp y que, si se realiza, se cobra un porcentaje en concepto de flete.');
     }
     if (e === 'domicilio') {
       L.push('');
@@ -1370,7 +1490,9 @@
   loadState();
   initStatic();
   renderBrands();
+  initBrandSearch();
   initFilters();
+  initNav();
   initMode();
   initDrawer();
   initForm();

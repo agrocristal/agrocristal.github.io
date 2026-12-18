@@ -41,7 +41,7 @@
 </script>
 <link rel="preload" href="assets/fuentes/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/barlow-semi-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261213c">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261218a">
 </head>
 <body>
 
@@ -73,6 +73,9 @@
   <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-8-4.8-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.6C20 15.2 12 20 12 20z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17v.4"/></g></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
 </svg>
 
@@ -80,20 +83,15 @@
 
 <header class="top" id="arriba">
   <div class="top-in wrap">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-haspopup="dialog" aria-controls="navMenu" aria-expanded="false">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg><span class="menu-btn-label">Menú</span>
+    </button>
     <a class="top-logo" href="#inicio" aria-label="AGROCRISTAL, ir al inicio">
       <img src="assets/img/logo-agrocristal.webp" width="800" height="149" alt="AGROCRISTAL">
     </a>
-    <nav class="top-nav" aria-label="Secciones">
-      <a href="#catalogo">Catálogo</a>
-      <a href="#marcas">Marcas</a>
-      <a href="#modalidades">Modalidades</a>
-      <a href="#entregas">Entregas</a>
-      <a href="#preguntas">Preguntas</a>
-      <a href="#nosotros">Quiénes somos</a>
-    </nav>
     <div class="top-actions">
       <button type="button" class="mode-chip" id="modeChip" aria-haspopup="dialog">
-        <span class="mode-chip-dot" aria-hidden="true"></span><span id="modeChipText">Elegí tu modalidad</span>
+        <span class="mode-chip-dot" aria-hidden="true"></span><span id="modeChipText"><span class="mc-pre">Elegí tu </span><span class="mc-m">modalidad</span></span>
       </button>
       <button type="button" class="quote-btn" id="openQuote" aria-label="Mi cotización">
         <svg aria-hidden="true"><use href="#i-list"/></svg>
@@ -108,38 +106,59 @@
   <section class="hero">
     <div class="hero-deco" aria-hidden="true"></div>
     <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="eyebrow">Catálogo de cristales · Maquinaria agrícola y vial</p>
-        <h1>Encontrá el cristal que tu maquinaria <em>necesita.</em></h1>
-        <p class="hero-lead">Buscá por marca, código o descripción, armá tu selección y solicitá una cotización personalizada por WhatsApp.</p>
-        <form class="hero-search" id="heroSearch" role="search">
-          <label class="sr" for="heroQ">Buscar cristal</label>
-          <svg aria-hidden="true"><use href="#i-search"/></svg>
-          <input id="heroQ" type="search" inputmode="search" autocomplete="off" placeholder="Código, marca, modelo o descripción">
-          <button type="submit" class="btn btn-lime">Buscar mi cristal</button>
-        </form>
-        <div class="hero-ctas">
-          <a class="btn btn-ghost-light" href="#catalogo">Explorar catálogo <svg aria-hidden="true"><use href="#i-right"/></svg></a>
-          <a class="btn btn-wa-outline" id="heroWa" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg> Contactanos por WhatsApp</a>
-        </div>
-      </div>
+      <img class="hero-logo" src="assets/img/logo-agrocristal-completo.webp" width="800" height="165" alt="AGROCRISTAL · Cristales para maquinaria" fetchpriority="high">
+      <p class="hero-title">Catálogo de cristales para maquinaria agrícola y vial</p>
+      <h1>Encontrá el cristal que tu maquinaria <em>necesita.</em></h1>
+      <form class="hero-search" id="heroSearch" role="search">
+        <label class="sr" for="heroQ">Buscar cristal</label>
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="heroQ" type="search" inputmode="search" autocomplete="off" placeholder="Código, marca, modelo o descripción">
+        <button type="submit" class="btn btn-lime">Buscar mi cristal</button>
+      </form>
+      <nav class="hero-quick" aria-label="Accesos rápidos">
+        <a class="hq" href="#marcas"><span class="hq-ico"><svg aria-hidden="true"><use href="#i-grid"/></svg></span><span class="hq-txt"><b>Buscar por marca</b><small id="factMarcasTxt">Marcas de maquinaria</small></span></a>
+        <a class="hq" href="#catalogo"><span class="hq-ico"><svg aria-hidden="true"><use href="#i-list"/></svg></span><span class="hq-txt"><b>Explorar catálogo</b><small id="factCristalesTxt">Cristales en catálogo</small></span></a>
+        <a class="hq hq-wa" id="heroWa" href="#" target="_blank" rel="noopener noreferrer"><span class="hq-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span class="hq-txt"><b>Contactanos</b><small>Por WhatsApp</small></span></a>
+      </nav>
       <dl class="hero-facts" aria-label="El catálogo en números">
         <div><dt id="factCristales">—</dt><dd>cristales en catálogo</dd></div>
         <div><dt id="factMarcas">—</dt><dd>marcas de maquinaria</dd></div>
-        <div><dt>1</dt><dd>unidad mínima para clientes particulares</dd></div>
-        <div><dt id="factMin">4</dt><dd>unidades mínimas por código en cotización mayorista</dd></div>
+        <div><dt>1</dt><dd>unidad mínima para particulares</dd></div>
+        <div><dt id="factMin">4</dt><dd>unidades mínimas por código para mayoristas</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="trust" aria-label="Por qué elegirnos">
-    <ul class="wrap trust-in">
-      <li><svg aria-hidden="true"><use href="#i-truck"/></svg><span><b>Envíos a todo el país</b>Coordinamos cada entrega con vos</span></li>
-      <li><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Respondemos en el día</b>Tu cotización, el mismo día</span></li>
-      <li><svg aria-hidden="true"><use href="#i-flag"/></svg><span><b>Fabricación nacional</b>Stock en algunos códigos y el resto a pedido</span></li>
-      <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span><b>Lunes a viernes</b>de 8 a 17 h</span></li>
-      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Córdoba</b>Entregas también en Buenos Aires</span></li>
-    </ul>
+  <section class="section brands" id="marcas" aria-labelledby="brandsTitle">
+    <div class="wrap">
+      <div class="section-head row">
+        <div>
+          <p class="eyebrow dark">Marcas</p>
+          <h2 id="brandsTitle">Elegí la marca de tu maquinaria</h2>
+        </div>
+        <div class="brand-search" role="search">
+          <label class="sr" for="brandQ">Buscar marca</label>
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="brandQ" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Escribí la marca, por ej. John Deere">
+          <button type="button" class="clear-q" id="brandQClear" aria-label="Borrar marca" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <p class="brand-hint" id="brandHint" aria-live="polite">Tocá una marca para ver sus cristales.</p>
+      <div class="brand-grid" id="brandGrid"></div>
+      <div class="brand-empty" id="brandEmpty" hidden>
+        <p><b>No encontramos esa marca en el catálogo.</b> Consultanos por WhatsApp con la marca y el modelo de tu maquinaria y te confirmamos la disponibilidad.</p>
+        <div class="brand-empty-actions">
+          <a class="btn btn-wa" id="brandEmptyWa" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg> Consultar por WhatsApp</a>
+          <button type="button" class="btn btn-soft" id="brandEmptyClear">Ver todas las marcas</button>
+        </div>
+      </div>
+
+      <aside class="truck-note" aria-label="Parabrisas para camiones">
+        <span class="truck-ico" aria-hidden="true"><svg><use href="#i-truck"/></svg></span>
+        <p><b>¿Buscás parabrisas para camión?</b> Consultanos por WhatsApp con la marca y el modelo, y te confirmamos la disponibilidad.</p>
+        <a class="truck-link" id="truckWa" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg> Consultar</a>
+      </aside>
+    </div>
   </section>
 
   <section class="section modes" id="modalidades" aria-labelledby="modesTitle">
@@ -147,7 +166,7 @@
       <div class="section-head">
         <p class="eyebrow dark">Modalidades de cotización</p>
         <h2 id="modesTitle">¿Cómo querés cotizar?</h2>
-        <p>Elegí tu modalidad cuando quieras: podés cambiarla en cualquier momento sin perder los cristales seleccionados.</p>
+        <p>Podés cambiarla en cualquier momento sin perder los cristales seleccionados.</p>
       </div>
       <div class="mode-cards" role="radiogroup" aria-label="Modalidad de cliente">
         <button type="button" class="mode-card" data-mode="particular" role="radio" aria-checked="false">
@@ -167,25 +186,6 @@
           <span class="mode-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </button>
       </div>
-    </div>
-  </section>
-
-  <section class="section brands" id="marcas" aria-labelledby="brandsTitle">
-    <div class="wrap">
-      <div class="section-head row">
-        <div>
-          <p class="eyebrow dark">Marcas</p>
-          <h2 id="brandsTitle">Elegí la marca de tu maquinaria</h2>
-        </div>
-        <p class="section-note">Tocá una marca para ver sus cristales.</p>
-      </div>
-      <div class="brand-grid" id="brandGrid"></div>
-
-      <aside class="truck-note" aria-label="Parabrisas para camiones">
-        <span class="truck-ico" aria-hidden="true"><svg><use href="#i-truck"/></svg></span>
-        <p><b>¿Buscás parabrisas para camión?</b> Consultanos por WhatsApp con la marca y el modelo, y te confirmamos la disponibilidad.</p>
-        <a class="truck-link" id="truckWa" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg> Consultar</a>
-      </aside>
     </div>
   </section>
 
@@ -270,45 +270,152 @@
     </div>
   </section>
 
+  <section class="trust" aria-label="Por qué elegirnos">
+    <ul class="wrap trust-in">
+      <li><svg aria-hidden="true"><use href="#i-truck"/></svg><span><b>Envíos a todo el país</b>Coordinamos cada entrega con vos</span></li>
+      <li><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Respondemos en el día</b>Tu cotización, el mismo día</span></li>
+      <li><svg aria-hidden="true"><use href="#i-flag"/></svg><span><b>Fabricación nacional</b>Stock en algunos códigos y el resto a pedido</span></li>
+      <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span><b>Lunes a viernes</b>de 8 a 17 h</span></li>
+      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Córdoba</b>Entregas también en Buenos Aires</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/img/logo-agrocristal-completo.webp" width="800" height="165" alt="AGROCRISTAL · Cristales para maquinaria" loading="lazy">
+      <p>Cristales para maquinaria agrícola y vial. Catálogo bajo modalidad de cotización personalizada.</p>
+      <h3 class="soc-title">Seguinos</h3>
+      <div class="social" aria-label="Redes sociales">
+        <a class="soc soc-ig" href="https://www.instagram.com/agro.cristal1/" target="_blank" rel="noopener noreferrer"><span class="soc-ico"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span class="soc-txt"><small>Instagram</small>@agro.cristal1</span></a>
+        <a class="soc soc-fb" href="https://www.facebook.com/share/18ogZhNFpR/" target="_blank" rel="noopener noreferrer"><span class="soc-ico"><svg aria-hidden="true"><use href="#i-fb"/></svg></span><span class="soc-txt"><small>Facebook</small>AGROCRISTAL</span></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h3>Navegación</h3>
+      <a href="#catalogo">Catálogo de cristales</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#modalidades">Particulares y mayoristas</a>
+      <a href="#entregas">Formas de entrega</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
+      <a href="#nosotros">Quiénes somos</a>
+      <button type="button" class="linklike" id="footQuote">Mi cotización</button>
+    </div>
+    <div class="foot-col">
+      <h3>Contacto</h3>
+      <a class="foot-wa" id="footWa" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg> <span id="footNumber"></span></a>
+      <p class="foot-info"><svg aria-hidden="true"><use href="#i-clock"/></svg> Lunes a viernes de 8 a 17 h</p>
+      <p class="foot-info"><svg aria-hidden="true"><use href="#i-pin"/></svg> Córdoba · Entregas también en Buenos Aires</p>
+      <p class="foot-info"><svg aria-hidden="true"><use href="#i-truck"/></svg> Envíos a todo el país</p>
+    </div>
+  </div>
+  <div class="wrap foot-legal">© <span id="year"></span> AGROCRISTAL · Las marcas y logos de maquinaria pertenecen a sus respectivos titulares y se muestran solo para identificar la compatibilidad de los cristales.</div>
+</footer>
+
+<!-- Barra inferior móvil -->
+<div class="info" id="infoPanel" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+  <div class="drawer-scrim" data-close-info></div>
+  <div class="info-panel">
+    <header class="info-head">
+      <div class="info-head-top">
+        <h2 class="info-title" id="infoTitle">Información</h2>
+        <button type="button" class="icon-btn" data-close-info aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <nav class="info-tabs" aria-label="Secciones de información">
+        <a class="info-tab" href="#entregas" data-info="entregas"><svg aria-hidden="true"><use href="#i-truck"/></svg>Formas de entrega</a>
+        <a class="info-tab" href="#preguntas" data-info="preguntas"><svg aria-hidden="true"><use href="#i-help"/></svg>Preguntas frecuentes</a>
+        <a class="info-tab" href="#nosotros" data-info="nosotros"><svg aria-hidden="true"><use href="#i-heart"/></svg>Quiénes somos</a>
+      </nav>
+    </header>
+    <div class="info-body" id="infoBody">
   <section class="section delivery" id="entregas" aria-labelledby="delTitle">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow dark">Formas de entrega</p>
         <h2 id="delTitle">¿Cómo te llega tu pedido?</h2>
-        <p>Cada entrega la coordinamos con vos por WhatsApp. Elegís la opción cuando armás tu cotización y te confirmamos los detalles junto con el presupuesto.</p>
+        <p>Elegís la forma de entrega cuando armás tu cotización y la coordinamos con vos por WhatsApp.</p>
       </div>
-      <div class="del-grid">
-        <article class="del-card">
-          <div class="del-ico"><svg aria-hidden="true"><use href="#i-factory"/></svg></div>
-          <h3>Retiro por fábrica</h3>
-          <p>Pasás a buscar tu pedido. La dirección y los horarios de retiro te los pasamos personalmente por WhatsApp.</p>
-          <ul class="del-list">
-            <li><b>A granel:</b> sin embalaje.</li>
-            <li><b>Caja de cartón:</b> tiene un costo adicional.</li>
-            <li><b>Cajón de madera:</b> tiene un costo adicional.</li>
-          </ul>
-          <span class="del-tag">Particulares y mayoristas</span>
+
+      <ul class="del-keys" aria-label="Condiciones generales">
+        <li><svg aria-hidden="true"><use href="#i-box"/></svg><span>La <b>caja de cartón</b> y el <b>cajón de madera</b> tienen un <b>costo adicional</b>.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-truck"/></svg><span>Llevar tu pedido hasta el transporte que elijas es <b>sin costo</b>. El flete lo abonás <b>directamente al transporte</b>.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Los retiros por fábrica son en <b>Córdoba o Buenos Aires</b>.</span></li>
+      </ul>
+
+      <div class="del-groups">
+        <article class="del-group" aria-labelledby="delPart">
+          <header class="del-group-head">
+            <span class="del-group-ico"><svg aria-hidden="true"><use href="#i-user"/></svg></span>
+            <div><h3 id="delPart">Clientes particulares</h3><p>2 alternativas</p></div>
+          </header>
+          <div class="del-opt">
+            <span class="del-letter">A</span>
+            <div>
+              <h4>Retiro por fábrica</h4>
+              <p>Retirás tu pedido por tus propios medios en Córdoba o Buenos Aires.</p>
+              <p class="del-pack"><b>Embalaje:</b> caja de cartón o cajón de madera <em>costo adicional</em></p>
+            </div>
+          </div>
+          <div class="del-opt">
+            <span class="del-letter">B</span>
+            <div>
+              <h4>Entrega en el transporte que elijas</h4>
+              <p>Llevamos tu pedido hasta el depósito del transporte, <b>sin costo</b>. El flete lo abonás al transporte.</p>
+              <p class="del-pack"><b>Embalaje:</b> solo caja de cartón <em>costo adicional</em></p>
+              <p class="del-small">No incluye el traslado de cajones de madera hasta el transporte.</p>
+            </div>
+          </div>
         </article>
-        <article class="del-card">
-          <div class="del-ico"><svg aria-hidden="true"><use href="#i-truck"/></svg></div>
-          <h3>Envío por transporte</h3>
-          <p>Coordinamos con el transporte o expreso que vos elijas, de dos maneras:</p>
-          <ul class="del-list">
-            <li><b>A · El transporte retira por fábrica:</b> nos indicás qué transporte usás. Caja de cartón o cajón de madera, con costo adicional.</li>
-            <li><b>B · Lo llevamos al depósito del transporte, sin costo</b> (desde Córdoba o Buenos Aires): nos indicás el transporte y la dirección del depósito. Se envía en caja de cartón, con costo adicional.</li>
-            <li>El flete lo abonás <b>directamente al transporte</b>.</li>
-          </ul>
-          <span class="del-tag">Particulares y mayoristas</span>
+
+        <article class="del-group wholesale" aria-labelledby="delMay">
+          <header class="del-group-head">
+            <span class="del-group-ico"><svg aria-hidden="true"><use href="#i-store"/></svg></span>
+            <div><h3 id="delMay">Clientes mayoristas</h3><p>Desde <b class="js-min">4</b> unidades por código · 4 alternativas</p></div>
+          </header>
+          <div class="del-opt">
+            <span class="del-letter">A</span>
+            <div>
+              <h4>Retiro por fábrica</h4>
+              <p>Retirás tu pedido en Córdoba o Buenos Aires.</p>
+              <p class="del-pack"><b>Embalaje:</b> a granel, caja de cartón o cajón de madera <em>cartón y madera con costo adicional</em></p>
+            </div>
+          </div>
+          <div class="del-opt">
+            <span class="del-letter">B</span>
+            <div>
+              <h4>Entrega en el transporte que elijas</h4>
+              <p>Llevamos tu pedido hasta el depósito del transporte, <b>sin costo</b>. El flete lo abonás al transporte.</p>
+              <p class="del-pack"><b>Embalaje:</b> caja de cartón <em>costo adicional</em></p>
+            </div>
+          </div>
+          <div class="del-opt">
+            <span class="del-letter">C</span>
+            <div>
+              <h4>Tu transporte retira por fábrica</h4>
+              <p>Enviás tu propio transporte a retirar el pedido por fábrica, en Córdoba o Buenos Aires.</p>
+              <p class="del-pack"><b>Embalaje:</b> caja de cartón o cajón de madera, según lo que pidas <em>costo adicional</em></p>
+            </div>
+          </div>
+          <div class="del-opt eval">
+            <span class="del-letter">D</span>
+            <div>
+              <h4>Entrega a domicilio con camión <span class="del-badge">Sujeta a evaluación</span></h4>
+              <p>Existe la posibilidad de coordinar una entrega a domicilio con fecha a convenir. Se evalúa según el pedido completo y las condiciones del traslado, por lo que <b>no todos los pedidos califican</b>.</p>
+              <p class="del-small">Una vez hecha la cotización, te confirmamos por WhatsApp si es posible o si conviene otra de las alternativas.</p>
+            </div>
+          </div>
         </article>
-        <article class="del-card wholesale">
-          <div class="del-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></div>
-          <h3>Entrega a domicilio</h3>
-          <p>Para ventas mayoristas hacemos entregas en todo el país, a coordinar según el destino.</p>
-          <ul class="del-list">
-            <li>Se cobra un <b>porcentaje en concepto de flete</b>, que te informamos al cotizar.</li>
-          </ul>
-          <span class="del-tag">Solo mayoristas</span>
-        </article>
+      </div>
+
+      <div class="del-need">
+        <h3><svg aria-hidden="true"><use href="#i-info"/></svg> ¿Qué datos necesitamos para coordinar?</h3>
+        <ul>
+          <li><b>Entrega en el transporte:</b> nombre del transporte y dirección del depósito donde dejamos el pedido.</li>
+          <li><b>Retiro por fábrica:</b> el embalaje que preferís. La dirección y el horario te los pasamos por WhatsApp.</li>
+          <li><b>Entrega a domicilio (mayoristas):</b> dirección, localidad y provincia, para evaluar si es posible.</li>
+        </ul>
+        <p>Todas las entregas se coordinan por WhatsApp una vez confeccionada la cotización.</p>
       </div>
     </div>
   </section>
@@ -381,46 +488,45 @@
       <ul class="about-points">
         <li><span><svg aria-hidden="true"><use href="#i-heart"/></svg></span><div><strong>Empresa familiar</strong><p>Detrás de cada respuesta hay una familia que trabaja en esto todos los días.</p></div></li>
         <li><span><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>Venta y distribución a todo el país</strong><p>Entregas a coordinar según tu ubicación y el tipo de compra.</p></div></li>
-        <li><span><svg aria-hidden="true"><use href="#i-truck"/></svg></span><div><strong>Reparto a coordinar</strong><p>Retiro por fábrica, envío por transporte o entrega a domicilio para mayoristas.</p></div></li>
+        <li><span><svg aria-hidden="true"><use href="#i-truck"/></svg></span><div><strong>Entregas a coordinar</strong><p>Retiro por fábrica, entrega en el transporte que elijas o, para mayoristas, entrega a domicilio sujeta a evaluación.</p></div></li>
         <li><span><svg aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>Atención directa por WhatsApp</strong><p>Hablás con nosotros, sin intermediarios ni respuestas automáticas.</p></div></li>
       </ul>
     </div>
   </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div class="foot-brand">
-      <img src="assets/img/logo-agrocristal-completo.webp" width="800" height="165" alt="AGROCRISTAL · Cristales para maquinaria" loading="lazy">
-      <p>Cristales para maquinaria agrícola y vial. Catálogo bajo modalidad de cotización personalizada.</p>
-      <h3 class="soc-title">Seguinos</h3>
-      <div class="social" aria-label="Redes sociales">
-        <a class="soc soc-ig" href="https://www.instagram.com/agro.cristal1/" target="_blank" rel="noopener noreferrer"><span class="soc-ico"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span class="soc-txt"><small>Instagram</small>@agro.cristal1</span></a>
-        <a class="soc soc-fb" href="https://www.facebook.com/share/18ogZhNFpR/" target="_blank" rel="noopener noreferrer"><span class="soc-ico"><svg aria-hidden="true"><use href="#i-fb"/></svg></span><span class="soc-txt"><small>Facebook</small>AGROCRISTAL</span></a>
-      </div>
-    </div>
-    <div class="foot-col">
-      <h3>Navegación</h3>
-      <a href="#catalogo">Catálogo de cristales</a>
-      <a href="#marcas">Marcas</a>
-      <a href="#modalidades">Particulares y mayoristas</a>
-      <a href="#entregas">Formas de entrega</a>
-      <a href="#preguntas">Preguntas frecuentes</a>
-      <a href="#nosotros">Quiénes somos</a>
-      <button type="button" class="linklike" id="footQuote">Mi cotización</button>
-    </div>
-    <div class="foot-col">
-      <h3>Contacto</h3>
-      <a class="foot-wa" id="footWa" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg> <span id="footNumber"></span></a>
-      <p class="foot-info"><svg aria-hidden="true"><use href="#i-clock"/></svg> Lunes a viernes de 8 a 17 h</p>
-      <p class="foot-info"><svg aria-hidden="true"><use href="#i-pin"/></svg> Córdoba · Entregas también en Buenos Aires</p>
-      <p class="foot-info"><svg aria-hidden="true"><use href="#i-truck"/></svg> Envíos a todo el país</p>
     </div>
   </div>
-  <div class="wrap foot-legal">© <span id="year"></span> AGROCRISTAL · Las marcas y logos de maquinaria pertenecen a sus respectivos titulares y se muestran solo para identificar la compatibilidad de los cristales.</div>
-</footer>
+</div>
 
-<!-- Barra inferior móvil -->
+<div class="nav" id="navMenu" role="dialog" aria-modal="true" aria-labelledby="navTitle" hidden>
+  <div class="drawer-scrim" data-close-nav></div>
+  <div class="nav-panel">
+    <header class="nav-head">
+      <img src="assets/img/logo-agrocristal.webp" width="800" height="149" alt="AGROCRISTAL">
+      <button type="button" class="icon-btn" data-close-nav aria-label="Cerrar menú"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <h2 class="sr" id="navTitle">Menú</h2>
+    <nav class="nav-body" aria-label="Menú principal">
+      <p class="nav-label">Catálogo</p>
+      <a class="nav-link" href="#catalogo"><span class="nl-ico"><svg aria-hidden="true"><use href="#i-list"/></svg></span><span class="nl-txt"><b>Catálogo de cristales</b><small>Buscá por código, marca o tipo</small></span><svg class="nl-go" aria-hidden="true"><use href="#i-right"/></svg></a>
+      <a class="nav-link" href="#marcas"><span class="nl-ico"><svg aria-hidden="true"><use href="#i-grid"/></svg></span><span class="nl-txt"><b>Marcas</b><small>Elegí la marca de tu maquinaria</small></span><svg class="nl-go" aria-hidden="true"><use href="#i-right"/></svg></a>
+      <a class="nav-link" href="#modalidades"><span class="nl-ico"><svg aria-hidden="true"><use href="#i-store"/></svg></span><span class="nl-txt"><b>Particulares y mayoristas</b><small>¿Cómo querés cotizar?</small></span><svg class="nl-go" aria-hidden="true"><use href="#i-right"/></svg></a>
+      <button type="button" class="nav-link" id="navQuote"><span class="nl-ico"><svg aria-hidden="true"><use href="#i-list"/></svg></span><span class="nl-txt"><b>Mi cotización</b><small id="navQuoteTxt">Tu selección de cristales</small></span><svg class="nl-go" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <p class="nav-label">Información</p>
+      <a class="nav-link" href="#entregas"><span class="nl-ico"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><span class="nl-txt"><b>Cómo llega tu pedido</b><small>Formas de entrega</small></span><svg class="nl-go" aria-hidden="true"><use href="#i-right"/></svg></a>
+      <a class="nav-link" href="#preguntas"><span class="nl-ico"><svg aria-hidden="true"><use href="#i-help"/></svg></span><span class="nl-txt"><b>Preguntas frecuentes</b><small>Stock, pagos, factura y envíos</small></span><svg class="nl-go" aria-hidden="true"><use href="#i-right"/></svg></a>
+      <a class="nav-link" href="#nosotros"><span class="nl-ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><span class="nl-txt"><b>Quiénes somos</b><small>Una empresa familiar</small></span><svg class="nl-go" aria-hidden="true"><use href="#i-right"/></svg></a>
+    </nav>
+    <footer class="nav-foot">
+      <a class="btn btn-wa" id="navWa" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg> Escribinos por WhatsApp</a>
+      <p class="nav-hours"><svg aria-hidden="true"><use href="#i-clock"/></svg> Lunes a viernes de 8 a 17 h</p>
+      <div class="nav-soc">
+        <a href="https://www.instagram.com/agro.cristal1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a href="https://www.facebook.com/share/18ogZhNFpR/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+      </div>
+    </footer>
+  </div>
+</div>
+
 <button type="button" class="mobile-bar" id="mobileBar" hidden>
   <span class="mb-ico"><svg aria-hidden="true"><use href="#i-list"/></svg></span>
   <span class="mb-txt"><strong>Mi cotización</strong> <span id="mobileBarText">0 unidades</span></span>
@@ -507,15 +613,15 @@
             <legend>Forma de entrega <span class="req">*</span></legend>
             <div class="opt-cards">
               <label class="opt-card"><input type="radio" name="entrega" value="retiro"><span class="oc-ico"><svg aria-hidden="true"><use href="#i-factory"/></svg></span><span class="oc-txt"><strong>Retiro por fábrica <em class="oc-note">(solo Córdoba o Buenos Aires)</em></strong><span>Te pasamos la dirección y el horario por WhatsApp.</span></span></label>
-              <label class="opt-card"><input type="radio" name="entrega" value="transporte"><span class="oc-ico"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><span class="oc-txt"><strong>Envío por transporte</strong><span>Coordinamos con el expreso que elijas.</span></span></label>
-              <label class="opt-card" id="optDomicilio"><input type="radio" name="entrega" value="domicilio"><span class="oc-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="oc-txt"><strong>Entrega a domicilio</strong><span>Solo mayoristas · a todo el país, a coordinar.</span></span></label>
+              <label class="opt-card"><input type="radio" name="entrega" value="transporte"><span class="oc-ico"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><span class="oc-txt"><strong>Envío por transporte</strong><span id="ocTransTxt">Lo llevamos al transporte que elijas, sin costo.</span></span></label>
+              <label class="opt-card" id="optDomicilio"><input type="radio" name="entrega" value="domicilio"><span class="oc-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="oc-txt"><strong>Entrega a domicilio con camión</strong><span>Solo mayoristas · sujeta a evaluación.</span></span></label>
             </div>
             <p class="err" id="eEntrega"></p>
 
             <div class="sub-opts" id="subRetiro" hidden>
               <p class="sub-title">¿Cómo querés llevarlo? <span class="req">*</span></p>
               <div class="pill-radios">
-                <label><input type="radio" name="embalaje" value="granel"><span>A granel (sin embalaje)</span></label>
+                <label id="optGranel"><input type="radio" name="embalaje" value="granel"><span>A granel (sin embalaje)</span></label>
                 <label><input type="radio" name="embalaje" value="carton"><span>Caja de cartón <em>costo adicional</em></span></label>
                 <label><input type="radio" name="embalaje" value="madera"><span>Cajón de madera <em>costo adicional</em></span></label>
               </div>
@@ -526,8 +632,8 @@
             <div class="sub-opts" id="subTransporte" hidden>
               <p class="sub-title">¿Cómo llega el pedido al transporte? <span class="req">*</span></p>
               <div class="pill-radios col">
-                <label><input type="radio" name="tmodo" value="retira"><span>A · El transporte retira por fábrica</span></label>
-                <label><input type="radio" name="tmodo" value="deposito"><span>B · AgroCristal lo entrega en el depósito del transporte <em>sin costo · desde Córdoba o Buenos Aires</em></span></label>
+                <label><input type="radio" name="tmodo" value="deposito"><span>AgroCristal lo lleva al depósito del transporte <em>sin costo · en caja de cartón</em></span></label>
+                <label id="optRetira"><input type="radio" name="tmodo" value="retira"><span>Tu transporte retira por fábrica <em>Córdoba o Buenos Aires · solo mayoristas</em></span></label>
               </div>
               <p class="err" id="eTmodo"></p>
 
@@ -561,8 +667,9 @@
 
             <div class="sub-opts" id="subDomicilio" hidden>
               <ul class="sub-note list">
-                <li>Entregas a todo el país para ventas mayoristas, a coordinar.</li>
-                <li>Se cobra un porcentaje en concepto de flete, que te informamos junto con la cotización.</li>
+                <li>Es una posibilidad, no una entrega garantizada: se evalúa según el pedido completo y las condiciones del traslado.</li>
+                <li>Una vez hecha la cotización, te confirmamos por WhatsApp si es posible (con fecha a convenir) o si conviene otra alternativa.</li>
+                <li>Si se realiza, se cobra un porcentaje en concepto de flete, que te informamos al confirmarla.</li>
               </ul>
             </div>
           </fieldset>
@@ -702,8 +809,8 @@
 
 <noscript><div class="noscript">Para usar el catálogo y armar tu cotización necesitás habilitar JavaScript en tu navegador.</div></noscript>
 
-<script src="assets/js/config.js?v=20261213c"></script>
-<script src="data/catalogo.js?v=20261213c"></script>
-<script src="assets/js/app.js?v=20261213c"></script>
+<script src="assets/js/config.js?v=20261218a"></script>
+<script src="data/catalogo.js?v=20261218a"></script>
+<script src="assets/js/app.js?v=20261218a"></script>
 </body>
 </html>
