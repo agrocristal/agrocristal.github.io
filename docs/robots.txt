@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://agrocristal.github.io/sitemap.xml
+Sitemap: https://agrocristal.com.ar/sitemap.xml
