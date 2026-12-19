@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presupuestador AGROCRISTAL</title>
+<meta name="claude:search" content="Sistema interno de cotizaciones de cristales para maquinaria. Importa proformas PDF del proveedor, mantiene una base de productos con listas de precios particular y mayorista, arma cotizaciones con margen y descuentos, genera el presupuesto en PDF y guarda el historial con estados. Es un cotizador, gestor de listas de precios o generador de presupuestos.">
+<link rel="icon" href="data:image/png;base64,__FAV__">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f4ec,#0c100b);--card:light-dark(#fff,#151b13);--ink:light-dark(#121711,#eef3ea);--mut:light-dark(#5b6757,#9aa894);--line:light-dark(#dde3d6,#2a3327);--lime:#86d508;--soft:light-dark(#eef9dc,#1c2a10);--warn:light-dark(#9a5b00,#f0b45a);--warnbg:light-dark(#fff4e5,#2b1f0c);--bad:light-dark(#b42318,#ff8a7a);--badbg:light-dark(#fdecea,#3a1512);--ok:light-dark(#2f6206,#a5ee2c);--carbon:#0c100b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h2{font-size:24px}h3{font-size:19px;margin:18px 0 8px}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-height:42px}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+label>input,label>select,label>textarea{margin-top:3px;color:var(--ink);font-weight:400}
+button{min-height:42px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button.pri{background:var(--lime);border-color:var(--lime);color:#0c100b}
+button.dan{color:var(--bad)}
+button.sm{min-height:34px;padding:4px 10px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.note{font-size:14px;color:var(--mut)}
+.hide{display:none!important}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-size:12.5px;text-align:left;color:var(--mut);font-weight:600;padding:7px 6px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td input,td select{min-height:36px;padding:4px 7px}
+.int{color:var(--mut)}
+.msg{border-radius:9px;padding:8px 12px;margin:6px 0;font-size:14.5px}
+.msg.w{background:var(--warnbg);color:var(--warn)}.msg.e{background:var(--badbg);color:var(--bad)}.msg.o{background:var(--soft);color:var(--ok)}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12.5px;font-weight:700;background:var(--soft);color:var(--ok);white-space:nowrap}
+.tag.w{background:var(--warnbg);color:var(--warn)}.tag.e{background:var(--badbg);color:var(--bad)}.tag.g{background:var(--line);color:var(--mut)}
+.chk{display:flex;gap:8px;align-items:center;min-height:42px;font-weight:600;color:var(--ink);font-size:15px}
+.chk input{width:20px;height:20px;min-height:0;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--carbon);color:#eef3ea;border-bottom:4px solid var(--lime)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding-block:10px}
+header h1{font-size:24px;color:#fff}header h1 span{color:var(--lime)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{color:#cfd9c9;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap;min-height:40px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--lime);color:#0c100b}
+#sync{font-size:13px;color:#a9b6a3}
+</style>
+<header><div class="wrap">
+  <h1>AGRO<span>CRISTAL</span> · Cotizaciones</h1>
+  <nav><a href="#cotizar">Cotizar</a><a href="#historial">Historial</a><a href="#productos">Productos</a><a href="#ajustes">Ajustes</a></nav>
+  <div class="row"><span id="sync">Conectando con la base…</span><button id="instalar" class="sm pri hide">Instalar app</button></div>
+</div></header>
+
+<main class="wrap">
+<div id="banner"></div>
+
+<!-- ============ COTIZAR ============ -->
+<section id="v-cotizar">
+<style>
+#drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;cursor:pointer;background:var(--soft);display:block}
+#drop.on{border-color:var(--lime)}#drop strong{display:block;font-size:17px;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;min-width:120px}
+.seg button[aria-pressed=true]{background:var(--lime);color:#0c100b}
+.tot{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-top:14px}
+.tot div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.tot span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.tot strong{font-size:21px;font-family:"Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.tot .big{background:var(--carbon);color:#fff}.tot .big span{color:#a5ee2c}
+#it .d{min-width:200px}#it .q{width:64px}#it .p{width:118px;text-align:right}#it .pc{width:64px;text-align:right}
+tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
+#sres{position:relative}
+#slist{position:absolute;left:0;right:0;top:100%;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#slist button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400}
+</style>
+<div class="card">
+  <div class="row between"><h2 id="cTitle">Nueva cotización</h2>
+    <div class="row"><span id="cEstado"></span><button id="cNueva" class="sm">Empezar otra</button></div></div>
+  <div id="cLock"></div>
+  <div class="grid" style="margin-top:12px">
+    <div>
+      <label id="drop" for="pdfIn"><strong>Importar proforma del proveedor (PDF)</strong><span class="note">Tocá para elegir el archivo o arrastralo acá</span></label>
+      <input id="pdfIn" type="file" accept="application/pdf,.pdf" class="hide">
+    </div>
+    <div id="sres">
+      <label>Agregar desde la base de productos<input id="sq" placeholder="Código, descripción, marca o modelo" autocomplete="off"></label>
+      <div id="slist" class="hide"></div>
+      <button id="manual" class="sm" style="margin-top:8px">+ Cristal a mano (sin proforma ni base)</button>
+    </div>
+  </div>
+</div>
+
+<!-- revisión de importación -->
+<div class="card hide" id="impCard">
+  <h2>Revisar la proforma importada</h2>
+  <p class="note" id="impHead"></p>
+  <div id="impMsgs"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Código</th><th>Color</th><th>Descripción</th><th>Marca</th><th>Modelo</th><th class="n">Cant.</th><th class="n">Precio lista</th><th class="n">Desc. %</th><th class="n">Costo unit.</th><th class="n">Total</th><th>En la base</th></tr></thead>
+    <tbody id="impTb"></tbody>
+  </table></div>
+  <div id="impPie" class="note" style="margin-top:8px"></div>
+  <div class="row" style="margin-top:12px">
+    <label class="chk"><input type="checkbox" id="impAdd" checked>Agregar estos cristales a la cotización</label>
+  </div>
+  <div class="row"><button class="pri" id="impOk">Confirmar: guardar costos en la base</button><button id="impNo">Descartar</button></div>
+</div>
+
+<div class="card">
+  <h2>Cliente</h2>
+  <details style="margin:10px 0"><summary class="note" style="cursor:pointer;min-height:36px">Pegar el mensaje de WhatsApp de la web (completa datos y cantidades)</summary>
+    <textarea id="waMsg" rows="4" placeholder="*SOLICITUD DE COTIZACIÓN* …" style="margin-top:6px"></textarea>
+    <div class="row" style="margin-top:6px"><button id="waGo" class="sm pri">Completar</button><span id="waRes" class="note"></span></div>
+  </details>
+  <div class="row" style="margin-bottom:12px"><span class="note">Modalidad</span>
+    <div class="seg" role="group" aria-label="Modalidad"><button data-m="particular" aria-pressed="true">Particular</button><button data-m="mayorista" aria-pressed="false">Mayorista</button></div></div>
+  <div class="grid">
+    <label>Nombre y apellido<input id="c_nombre" list="cliList" autocomplete="off"></label>
+    <label>Empresa<input id="c_empresa" autocomplete="off"></label>
+    <label>CUIT/CUIL<input id="c_cuit" inputmode="numeric" autocomplete="off"></label>
+    <label>Teléfono<input id="c_tel" inputmode="tel" autocomplete="off"></label>
+    <label>Email<input id="c_email" inputmode="email" autocomplete="off"></label>
+    <label>Localidad / provincia<input id="c_loc" autocomplete="off"></label>
+  </div>
+  <datalist id="cliList"></datalist>
+</div>
+
+<div class="card">
+  <div class="row between"><h2>Cristales y precios</h2><span class="note" id="regla"></span></div>
+  <div class="scroll" style="margin-top:8px"><table id="it">
+    <thead><tr><th>Código</th><th>Descripción</th><th class="n">Cant.</th><th class="n">Costo</th><th class="n">Precio lista</th><th class="n">Precio a mano</th><th class="n">Desc. %</th><th class="n">Subtotal</th><th class="n">Rentab.</th><th></th></tr></thead>
+    <tbody id="itTb"></tbody>
+  </table></div>
+  <div class="row" style="margin-top:10px"><button id="addEx" class="sm">+ Concepto (embalaje, flete, otro)</button></div>
+  <div class="grid" style="margin-top:12px">
+    <label>Descuento comercial sobre el total (%)<input id="dtoG" type="number" inputmode="decimal" step="0.5" min="0"></label>
+  </div>
+  <div id="cMsgs" style="margin-top:8px"></div>
+  <div class="tot">
+    <div><span>Costo</span><strong id="tCosto">$ 0</strong></div>
+    <div><span>Ganancia</span><strong id="tGan">$ 0</strong></div>
+    <div><span>Rentabilidad</span><strong id="tRent">—</strong></div>
+    <div class="big"><span>Total al cliente</span><strong id="tTotal">$ 0</strong></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Condiciones</h2>
+  <div class="grid" style="margin-top:10px">
+    <label>Fecha de emisión<input id="p_fecha" type="date"></label>
+    <label>Validez (días)<input id="p_val" type="number" inputmode="numeric" min="1"></label>
+    <label>Condiciones de pago<input id="p_pago"></label>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <label>Forma de entrega<select id="p_entSel">
+      <option value="">Elegir…</option>
+      <option value="retiro">Retiro por fábrica (Córdoba o Buenos Aires)</option>
+      <option value="deposito">Lo llevamos sin costo al transporte que elija</option>
+      <option value="retira">Su transporte retira por fábrica (mayorista)</option>
+      <option value="domicilio">Entrega a domicilio, sujeta a evaluación (mayorista)</option>
+    </select></label>
+    <label>Transporte<input id="p_transp"></label>
+    <label>Dirección del depósito / entrega<input id="p_dir"></label>
+    <label>Embalaje<select id="p_emb"><option value="">—</option><option value="granel">A granel</option><option value="carton">Caja de cartón</option><option value="madera">Cajón de madera</option></select></label>
+  </div>
+  <label style="margin-top:12px">Condiciones de entrega o envío (texto del presupuesto)<textarea id="p_ent" rows="2"></textarea></label>
+  <label style="margin-top:12px">Observaciones<textarea id="p_obs" rows="2"></textarea></label>
+</div>
+
+<div class="card">
+  <div class="row">
+    <button id="bGuardar">Guardar borrador</button>
+    <button id="bPdf" class="pri">Generar PDF y registrar</button>
+    <button id="bWa">Copiar texto para WhatsApp</button>
+    <button id="bVer">Vista previa</button>
+  </div>
+  <p id="cEst" class="note" aria-live="polite"></p>
+</div>
+</section>
+
+<!-- ============ HISTORIAL ============ -->
+<section id="v-historial" class="hide">
+<div class="card">
+  <div class="row between"><h2>Historial de cotizaciones</h2><span class="note" id="hRes"></span></div>
+  <div class="grid" style="margin-top:12px">
+    <label>Buscar<input id="hq" placeholder="Número, cliente, código"></label>
+    <label>Estado<select id="hEst"><option value="">Todos</option><option>Borrador</option><option>Enviado</option><option>Aceptado</option><option>Rechazado</option><option>Vencido</option></select></label>
+    <label>Modalidad<select id="hMod"><option value="">Todas</option><option value="particular">Particular</option><option value="mayorista">Mayorista</option></select></label>
+  </div>
+  <div class="scroll" style="margin-top:12px"><table>
+    <thead><tr><th>N°</th><th>Fecha</th><th>Cliente</th><th>Modalidad</th><th class="n">Ítems</th><th class="n">Costo</th><th class="n">Venta</th><th class="n">Ganancia</th><th>Estado</th><th>Archivos</th><th></th></tr></thead>
+    <tbody id="hTb"></tbody>
+  </table></div>
+</div>
+</section>
+
+<!-- ============ PRODUCTOS ============ -->
+<section id="v-productos" class="hide">
+<style>
+#pTb tr.sel td{background:var(--soft)}
+.ed{background:var(--bg);border-radius:12px;padding:14px;margin:6px 0}
+</style>
+<div class="card">
+  <div class="row between"><h2>Productos y listas de precios</h2>
+    <div class="row"><button id="pNuevo" class="sm">+ Producto a mano</button><button id="pXls" class="sm pri">Exportar a Excel</button></div></div>
+  <p class="note">Uso interno. Los precios se calculan con el último costo y los criterios de Ajustes, salvo los productos con regla propia.</p>
+  <div class="grid">
+    <label>Buscar<input id="pq" placeholder="Código, descripción, marca o modelo"></label>
+    <label>Mostrar<select id="pFil"><option value="">Todos</option><option value="viejo">Costo desactualizado</option><option value="regla">Con regla propia</option><option value="bajo">Rentabilidad baja</option></select></label>
+  </div>
+  <div class="scroll" style="margin-top:12px"><table>
+    <thead><tr><th>Código</th><th>Descripción</th><th>Marca / modelo</th><th class="n">Últ. costo</th><th>Actualizado</th><th class="n">Particular</th><th class="n">Rentab. P</th><th class="n">Mayorista</th><th class="n">Rentab. M</th></tr></thead>
+    <tbody id="pTb"></tbody>
+  </table></div>
+  <p class="note" id="pRes"></p>
+</div>
+</section>
+
+<!-- ============ AJUSTES ============ -->
+<section id="v-ajustes" class="hide">
+<style>#logoPrev{max-width:260px;max-height:70px;background:#fff;border-radius:6px;padding:6px}</style>
+<div class="card">
+  <h2>Datos comerciales de AGROCRISTAL</h2>
+  <p class="note">Salen en el encabezado de cada presupuesto.</p>
+  <div class="grid">
+    <label>Nombre<input data-c="empresa.nombre"></label>
+    <label>Rubro / bajada<input data-c="empresa.rubro"></label>
+    <label>Dirección<input data-c="empresa.direccion"></label>
+    <label>Teléfono / WhatsApp<input data-c="empresa.telefono"></label>
+    <label>Email<input data-c="empresa.email"></label>
+    <label>Sitio web<input data-c="empresa.web"></label>
+    <label>CUIT<input data-c="empresa.cuit"></label>
+    <label>Condición frente al IVA<input data-c="empresa.condIva" placeholder="Por ejemplo: Monotributo"></label>
+  </div>
+  <div class="row" style="margin-top:12px"><img id="logoPrev" alt="Logo actual"><label class="row" style="color:var(--ink)"><button id="logoBtn" class="sm" type="button">Cambiar logo</button><input id="logoIn" type="file" accept="image/png,image/jpeg,image/webp" class="hide"></label><button id="logoDef" class="sm">Usar el logo actual de la web</button></div>
+</div>
+
+<div class="card">
+  <h2>Criterios de precios</h2>
+  <div class="grid" style="margin-top:10px">
+    <label>Cómo se aplica el porcentaje<select data-c="precios.metodo"><option value="recargo">Recargo sobre el costo (precio = costo × (1 + %))</option><option value="margen">Margen sobre el precio de venta (precio = costo ÷ (1 − %))</option></select></label>
+    <label>% general particulares<input data-c="precios.particular" type="number" step="0.5" inputmode="decimal"></label>
+    <label>% general mayoristas<input data-c="precios.mayorista" type="number" step="0.5" inputmode="decimal"></label>
+    <label>Rentabilidad mínima (%) — avisa por debajo<input data-c="precios.minimo" type="number" step="0.5" inputmode="decimal"></label>
+    <label>Redondeo del precio unitario<select data-c="precios.redondeo"><option value="0">Sin redondeo</option><option value="10">A $10</option><option value="100">A $100</option><option value="500">A $500</option><option value="1000">A $1.000</option></select></label>
+    <label>Sentido del redondeo<select data-c="precios.redModo"><option value="arriba">Hacia arriba</option><option value="cercano">Al más cercano</option></select></label>
+    <label>IVA de la proforma<select data-c="precios.ivaCosto"><option value="no">No sumarlo: costo = neto sin IVA</option><option value="si">Sumarlo al costo (no se recupera)</option></select></label>
+    <label>Costo desactualizado después de (días)<input data-c="costoDias" type="number" inputmode="numeric"></label>
+  </div>
+  <p class="note" id="ejemplo"></p>
+</div>
+
+<div class="card">
+  <h2>Clientes mayoristas y presupuesto</h2>
+  <div class="grid" style="margin-top:10px">
+    <label>Mínimo mayorista (unidades)<input data-c="mayorista.minimo" type="number" inputmode="numeric"></label>
+    <label>Cómo se cuenta el mínimo<select data-c="mayorista.tipo"><option value="total">Total de unidades (se combinan códigos)</option><option value="codigo">Por cada código</option></select></label>
+    <label>Validez por defecto (días)<input data-c="validez" type="number" inputmode="numeric"></label>
+    <label>Pago particulares<input data-c="pago.particular"></label>
+    <label>Pago mayoristas<input data-c="pago.mayorista"></label>
+    <label>Leyenda al pie<input data-c="leyenda"></label>
+  </div>
+  <label style="margin-top:12px">Condiciones generales (una por línea)<textarea data-c="condiciones" rows="4"></textarea></label>
+  <div class="grid" style="margin-top:12px"><label>Último número de cotización usado<input id="numUlt" type="number" inputmode="numeric" min="0"></label></div>
+  <p class="note" id="ajEst"></p>
+</div>
+
+<div class="card">
+  <h2>Copias de seguridad</h2>
+  <p class="note">Bajá una copia completa (productos, cotizaciones, clientes y ajustes) en un archivo .json. Para restaurar, elegí ese archivo: se reescriben los datos que contiene.</p>
+  <div class="row"><button id="bkDl" class="pri">Descargar copia de seguridad</button><label><button id="bkUpBtn" type="button">Restaurar desde archivo</button><input id="bkIn" type="file" accept=".json,application/json" class="hide"></label></div>
+  <p class="note" id="bkEst"></p>
+</div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:14px;padding:0;max-width:min(880px,96vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .in{padding:18px}
+.paper{background:#fff;color:#121711;padding:22px;font-size:13px}
+.paper img{width:220px;max-width:60%}
+.paper .top{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid #86d508;padding-bottom:10px;flex-wrap:wrap}
+.paper .top div{text-align:right}.paper b.t{font:800 22px "Barlow Semi Condensed",sans-serif;display:block}
+.paper .cli{background:#f1f4ec;border-radius:6px;padding:10px 12px;margin:10px 0}
+.paper th{background:#151b13;color:#fff;border:0}.paper td{border-color:#dde3d6}
+.paper .tt{text-align:right;margin-top:8px;font-size:14px}.paper .tt strong{font:800 20px "Barlow Semi Condensed",sans-serif}
+</style>
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+/* ================= utilidades ================= */
+const CAT = __CAT__;
+const LOGO_DEF = 'data:image/png;base64,__LOGO__';
+const COLOR = {'2':'Incoloro','3':'Verde','5':'Gris','7':'Bronce'};
+const ESTADOS = ['Borrador','Enviado','Aceptado','Rechazado','Vencido'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const money = n => isFinite(n) ? '$ ' + r2(n).toLocaleString('es-AR', {minimumFractionDigits:2, maximumFractionDigits:2}) : '—';
+const pct = n => isFinite(n) ? (Math.round(n * 10) / 10).toLocaleString('es-AR') + ' %' : '—';
+const num = v => { if (v === '' || v == null) return NaN; const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : NaN; };
+const nz = v => { const n = num(v); return isFinite(n) ? n : 0; };
+const hoyISO = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+const fISO = iso => { if (!iso) return '—'; const [y, m, d] = iso.slice(0, 10).split('-'); return d + '/' + m + '/' + y; };
+const diasDesde = iso => { if (!iso) return Infinity; const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return Math.floor((new Date() - new Date(y, m - 1, d)) / 864e5); };
+const addDias = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(y, m - 1, d + n); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+const pad = n => String(n).padStart(5, '0');
+const clone = o => JSON.parse(JSON.stringify(o));
+const keyOf = (cod, color) => (String(cod) + (color ? '-' + color : '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 120);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const getP = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+const setP = (o, p, v) => { const ks = p.split('.'); let a = o; ks.slice(0, -1).forEach(k => a = a[k] = a[k] || {}); a[ks.at(-1)] = v; };
+
+/* ================= lector de proformas ================= */
+//PARSER_START
+function parseProforma(items){
+  const rows = [];
+  for (const it of items){
+    if (!String(it.s).trim()) continue;
+    let r = rows.find(r => r.p === it.p && Math.abs(r.y - it.y) < 3);
+    if (!r){ r = {p:it.p, y:it.y, c:[]}; rows.push(r); }
+    r.c.push({...it, s:String(it.s).trim(), r:it.x + (it.w || 0)});
+  }
+  rows.sort((a, b) => a.p - b.p || b.y - a.y);
+  rows.forEach(r => r.c.sort((a, b) => a.x - b.x));
+  const MON = /^-?\d{1,3}(,\d{3})*\.\d{2}$|^-?\d+\.\d{2}$/;
+  const toN = s => parseFloat(String(s).replace(/,/g, ''));
+  const out = {numero:'', fecha:'', items:[], pie:{}, avisos:[]};
+  let H = null, body = false, last = null;
+  for (const r of rows){
+    const txt = r.c.map(c => c.s).join(' ');
+    if (!out.numero){ const m = txt.match(/N[úu]mero:?\s*([\d]{3,5}-[\d]{4,10}(?:\s*\/\s*\d+)?)/); if (m) out.numero = m[1].replace(/\s/g, ''); }
+    if (!out.fecha && !/Inicio de Actividades/i.test(txt)){ const f = txt.match(/\b(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(20\d{2})\b/); if (f) out.fecha = f[3] + '-' + f[2].padStart(2, '0') + '-' + f[1].padStart(2, '0'); }
+    const hc = n => r.c.find(c => n.test(c.s));
+    const hq = hc(/^Cant\.?$/i), ht = hc(/^Total$/i);
+    if (hq && ht){
+      const hp = hc(/^Precio$/i), hu = hc(/^Pr\.?\s*Unit\.?$/i), hd = hc(/^Descripci/i);
+      H = {cant:hq.r, precio:hp ? hp.r : null, punit:hu ? hu.r : null, total:ht.r, desc:hd ? hd.x : null, cantX:hq.x};
+      body = true; last = null; continue;
+    }
+    if (!body){
+      if (H) parsePie(txt, r);
+      continue;
+    }
+    if (/Cantidad total/i.test(txt) || /SUB-?TOTAL/i.test(txt)){ body = false; last = null; parsePie(txt, r); continue; }
+    const first = r.c[0].s;
+    const nums = r.c.filter(c => MON.test(c.s) || /^\d+(\.\d+)?\s*%?$/.test(c.s));
+    const hasMoney = r.c.some(c => MON.test(c.s));
+    if (/^\d{4,8}$/.test(first) && hasMoney){
+      let k = 1, suf = '';
+      if (r.c[1] && /^\d$/.test(r.c[1].s) && (!H.desc || r.c[1].x < H.desc - 20)){ suf = r.c[1].s; k = 2; }
+      const rest = r.c.slice(k);
+      const desc = [], col = {cant:null, precio:null, punit:null, total:null, dtos:[]};
+      for (const c of rest){
+        const isNum = MON.test(c.s) || /^\d+(\.\d+)?\s*%?$/.test(c.s);
+        if (!isNum || c.r < H.cantX - 4){ desc.push(c.s); continue; }
+        const cands = [['cant', H.cant], ['precio', H.precio], ['punit', H.punit], ['total', H.total]].filter(x => x[1] != null);
+        let best = null, bd = 1e9; for (const [n, x] of cands){ const d = Math.abs(c.r - x); if (d < bd){ bd = d; best = n; } }
+        if (bd <= 14 && col[best] == null) col[best] = c.s;
+        else if (H.precio != null && H.punit != null && c.r > H.precio + 4 && c.r < H.punit - 4) col.dtos.push(c.s);
+        else col.dtos.push(c.s);
+      }
+      const it = {codigo:first, suf, descProv:desc.join(' '),
+        cant: col.cant != null ? parseFloat(col.cant) : null,
+        precio: col.precio != null ? toN(col.precio) : null,
+        punit: col.punit != null ? toN(col.punit) : null,
+        total: col.total != null ? toN(col.total) : null,
+        dtos: col.dtos.map(s => parseFloat(s.replace(/[,%\s]/g, ''))).filter(isFinite)};
+      out.items.push(it); last = it;
+    } else if (last && !hasMoney){
+      last.descProv += ' ' + txt;
+    }
+  }
+  function parsePie(txt, r){
+    const mon = r.c.filter(c => MON.test(c.s)).map(c => toN(c.s));
+    const v = mon.length ? mon[mon.length - 1] : null;
+    let m;
+    if ((m = txt.match(/Cantidad total:?\s*(\d+)/i))) out.pie.cantTotal = parseFloat(m[1]);
+    if (/SUB-?TOTAL/i.test(txt) && v != null) out.pie.subtotal = v;
+    else if (/\bNETO\b/i.test(txt) && v != null) out.pie.neto = v;
+    else if (/\bIVA\b/.test(txt) && v != null && (m = txt.match(/IVA\s*([\d.,]+)\s*%/i))){ out.pie.ivaPct = parseFloat(m[1].replace(',', '.')); out.pie.iva = v; }
+    else if (/(^|[^-\w])TOTAL\b/.test(txt) && !/SUB-?TOTAL/.test(txt) && v != null) out.pie.total = v;
+    if ((m = txt.match(/\bBONIF\w*\.?\s*([\d.,]+)\s*%/i))) out.pie.bonifPct = parseFloat(m[1].replace(',', '.'));
+  }
+  return out;
+}
+//PARSER_END
+
+function validarProforma(r){
+  const A = [];
+  const near = (a, b, tol = 0.02) => Math.abs(a - b) <= Math.max(tol, Math.abs(b) * 1e-6);
+  if (!r.items.length) A.push(['e', 'No se encontraron líneas de productos.']);
+  if (!r.numero) A.push(['w', 'No se pudo identificar el número de la proforma.']);
+  if (!r.fecha) A.push(['w', 'No se pudo identificar la fecha de la proforma: completala abajo.']);
+  const seen = {};
+  r.items.forEach(it => {
+    const id = it.codigo + (it.suf ? '/' + it.suf : '');
+    if (seen[id]) A.push(['w', `El código ${id} aparece más de una vez.`]); seen[id] = 1;
+    if (it.cant == null) A.push(['e', `${id}: no se identificó la cantidad.`]);
+    if (it.total == null) A.push(['e', `${id}: no se identificó el importe total.`]);
+    if (it.punit == null && it.total != null && it.cant) A.push(['w', `${id}: no se identificó el precio unitario; se usa Total ÷ Cant.`]);
+    if (it.punit != null && it.cant && it.total != null && !near(it.punit * it.cant, it.total)) A.push(['e', `${id}: Cant. × Pr.Unit. (${money(it.punit * it.cant)}) no coincide con el Total (${money(it.total)}).`]);
+    if (it.precio != null && it.punit != null && !near(it.precio, it.punit) && !it.dtos.length) A.push(['w', `${id}: el precio unitario es distinto del precio de lista, sin descuento informado (${pct((1 - it.punit / it.precio) * 100)} de diferencia).`]);
+    if (!it.suf) A.push(['w', `${id}: no se identificó el color (sufijo del código).`]);
+  });
+  const sum = r.items.reduce((a, b) => a + (b.total || 0), 0);
+  const p = r.pie;
+  const base = p.subtotal ?? p.neto;
+  if (base == null) A.push(['w', 'No se encontró el subtotal/neto de la proforma para controlar la suma.']);
+  else if (!near(sum, base, 0.05)) A.push(['e', `La suma de las líneas (${money(sum)}) no coincide con el subtotal de la proforma (${money(base)}). Puede faltar alguna línea.`]);
+  if (p.neto != null && p.subtotal != null && !near(p.neto, p.subtotal, 0.05) && p.bonifPct == null) A.push(['w', `El neto (${money(p.neto)}) es distinto del subtotal (${money(p.subtotal)}): puede haber una bonificación general.`]);
+  if (p.neto != null && p.iva != null && p.ivaPct != null && !near(p.neto * p.ivaPct / 100, p.iva, 0.05)) A.push(['w', 'El IVA informado no coincide con el neto por la alícuota.']);
+  if (p.neto != null && p.iva != null && p.total != null && !near(p.neto + p.iva, p.total, 0.05)) A.push(['w', 'Neto + IVA no coincide con el total de la proforma.']);
+  if (p.cantTotal != null){ const q = r.items.reduce((a, b) => a + (b.cant || 0), 0); if (q !== p.cantTotal) A.push(['e', `La suma de cantidades (${q}) no coincide con la cantidad total de la proforma (${p.cantTotal}).`]); }
+  if (p.ivaPct == null) A.push(['w', 'No se identificó la alícuota de IVA; se toma 21 %.']);
+  return A;
+}
+
+function findCat(cod, suf){
+  const all = CAT.filter(r => r[0] === cod); if (!all.length) return null;
+  const col = COLOR[suf]; return all.find(r => col && r[3] === col) || (all.length === 1 ? all[0] : null);
+}
+function splitModelo(desc, marca){
+  if (!marca) return '';
+  const i = desc.toUpperCase().indexOf(marca.toUpperCase());
+  return i < 0 ? '' : desc.slice(i + marca.length).replace(/^[\s\-–]+/, '').trim();
+}
+function limpiarDesc(s){
+  return String(s).replace(/\bPTA\.?\s*IZQ\.?/i, 'Puerta izquierda ').replace(/\bPTA\.?\s*DER\.?/i, 'Puerta derecha ')
+    .replace(/\bPSAS\.?/i, 'Parabrisas ').replace(/\bTEMP\.?/i, 'templado ').replace(/C\/BC\.?/i, 'con banda cerámica ')
+    .replace(/-?\s*ART\s*\d+/i, '').replace(/\s+/g, ' ').replace(/[\s-]+$/, '').trim();
+}
+
+/* ================= configuración ================= */
+const DEF = {
+  empresa:{nombre:'AGROCRISTAL', rubro:'Cristales para maquinaria agrícola y vial', direccion:'Córdoba, Argentina', telefono:'+54 9 351 296-2499', email:'', web:'agrocristal.com.ar', cuit:'', condIva:'', logoId:''},
+  precios:{metodo:'recargo', particular:0, mayorista:0, minimo:0, redondeo:'0', redModo:'arriba', ivaCosto:'no'},
+  mayorista:{minimo:6, tipo:'total'}, costoDias:30, validez:7,
+  pago:{particular:'Transferencia bancaria.', mayorista:'Transferencia bancaria o eCheq.'},
+  condiciones:'Precios finales en pesos argentinos.\nDisponibilidad y plazo de entrega a confirmar al momento de la compra.\nVencida la validez, los precios pueden modificarse sin previo aviso.\nCristales compatibles. No somos concesionarios oficiales de las marcas mencionadas.',
+  leyenda:'Presupuesto comercial. Documento no válido como factura.'
+};
+const merge = (a, b) => { const o = clone(a); for (const k in b || {}) o[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && o[k] && typeof o[k] === 'object') ? merge(o[k], b[k]) : b[k]; return o; };
+
+/* ================= datos ================= */
+let DB = null, ASSETS = null, DL = null;
+const D = {cfg:clone(DEF), cfgLoaded:false, ultimo:0, prods:new Map(), cots:new Map(), clis:new Map()};
+const C = () => D.cfg;
+let loaded = {cfg:false, prods:false, cots:false};
+function banner(html){ $('banner').innerHTML = html; }
+
+async function guardar(path, data){
+  if (!DB) throw {code:'sin_base', message:'sin base de datos'};
+  try { await DB.doc(path).set(data); }
+  catch(e){ if (e && e.code === 'unavailable'){ await new Promise(r => setTimeout(r, 600 + Math.random() * 600)); await DB.doc(path).set(data); } else throw e; }
+}
+function errTxt(e){ const c = e && e.code; return c === 'quota_exceeded' ? 'la base está llena' : c === 'sin_base' ? 'no hay conexión con la base' : (e && e.message) || c || 'error'; }
+
+(async () => {
+  try { DB = window.claude ? await window.claude.use('db') : null; } catch(e){ DB = null; }
+  try { ASSETS = window.claude ? await window.claude.use('assets') : null; } catch(e){ ASSETS = null; }
+  try { DL = window.claude ? await window.claude.use('downloads') : null; } catch(e){ DL = null; }
+  if (!DB){
+    $('sync').textContent = 'Sin base de datos';
+    banner('<div class="msg e">No hay conexión con la base de datos: abrí esta página en claude.ai con tu cuenta. Mientras tanto podés probar, pero nada se guarda.</div>');
+    D.cfgLoaded = true; loaded = {cfg:true, prods:true, cots:true}; renderAll(); return;
+  }
+  const t = setTimeout(() => { if (!loaded.prods || !loaded.cots) $('sync').textContent = 'La base tarda en responder…'; }, 10000);
+  const fail = e => { $('sync').textContent = 'Sin conexión con la base'; banner('<div class="msg e">Se perdió la conexión con la base (' + esc(errTxt(e)) + '). Recargá la página.</div>'); };
+  DB.doc('config/general').onSnapshot(s => { if (s.exists) D.cfg = merge(DEF, s.data()); if (!s.metadata.fromCache){ D.cfgLoaded = true; loaded.cfg = true; } renderAjustes(); renderCot(); syncLabel(); }, fail);
+  DB.doc('config/numeracion').onSnapshot(s => { D.ultimo = s.exists ? (s.data().ultimo || 0) : 0; if (document.activeElement !== $('numUlt')) $('numUlt').value = D.ultimo; }, fail);
+  DB.collection('productos').onSnapshot(s => { D.prods = new Map(s.docs.map(d => [d.id, d.data()])); if (!s.metadata.fromCache) loaded.prods = true; renderProductos(); renderCot(); syncLabel(); }, fail);
+  DB.collection('cotizaciones').onSnapshot(s => { D.cots = new Map(s.docs.map(d => [d.id, d.data()])); if (!s.metadata.fromCache) loaded.cots = true; renderHist(); syncLabel(); }, fail);
+  DB.collection('clientes').onSnapshot(s => { D.clis = new Map(s.docs.map(d => [d.id, d.data()])); $('cliList').innerHTML = [...D.clis.values()].map(c => `<option value="${esc(c.nombre)}">${esc([c.empresa, c.cuit].filter(Boolean).join(' · '))}</option>`).join(''); }, fail);
+  function syncLabel(){ if (loaded.cfg && loaded.prods && loaded.cots){ clearTimeout(t); $('sync').textContent = 'Sincronizado · ' + D.prods.size + ' productos · ' + D.cots.size + ' cotizaciones'; } }
+})();
+
+/* ================= precios ================= */
+function costoBase(neto, ivaPct){ return neto * (C().precios.ivaCosto === 'si' ? 1 + (isFinite(ivaPct) ? ivaPct : 21) / 100 : 1); }
+function aplicarPct(cb, p){ return C().precios.metodo === 'margen' ? (p < 100 ? cb / (1 - p / 100) : NaN) : cb * (1 + p / 100); }
+function redondear(p){
+  const r = nz(C().precios.redondeo); if (!r || !isFinite(p)) return r2(p);
+  return C().precios.redModo === 'cercano' ? Math.round(p / r) * r : Math.ceil(p / r - 1e-9) * r;
+}
+function rent(precio, cb){ if (!(cb > 0) || !isFinite(precio)) return NaN; return C().precios.metodo === 'margen' ? (precio ? (precio - cb) / precio * 100 : NaN) : (precio - cb) / cb * 100; }
+const rentLbl = () => C().precios.metodo === 'margen' ? 'margen' : 'recargo';
+function precioLista(neto, iva, mod, reglas){
+  const cb = costoBase(neto, iva), rg = reglas && reglas[mod];
+  if (rg && rg.tipo === 'precio' && isFinite(num(rg.valor))) return {p:num(rg.valor), cb, regla:'precio fijo'};
+  const p = rg && rg.tipo === 'pct' && isFinite(num(rg.valor)) ? num(rg.valor) : nz(C().precios[mod]);
+  return {p:redondear(aplicarPct(cb, p)), cb, regla:(rg && rg.tipo === 'pct' ? 'especial ' : 'general ') + String(p).replace('.', ',') + ' %'};
+}
+function rentClass(r){ if (!isFinite(r)) return ''; if (r < 0) return 'e'; if (r < nz(C().precios.minimo)) return 'w'; return ''; }
+
+/* ================= cotización en edición ================= */
+function nuevaCot(){
+  return {id:null, numero:null, fecha:hoyISO(), estado:'Borrador', modalidad:'particular',
+    cliente:{nombre:'', empresa:'', cuit:'', tel:'', email:'', loc:''},
+    items:[], extras:[], dtoGlobal:'', validez:C().validez, pago:'', pagoManual:false,
+    entrega:{tipo:'', transporte:'', dir:'', embalaje:''}, entregaTxt:'', entregaManual:false, obs:'',
+    proformas:[], pdfId:'', creado:null};
+}
+let cur = nuevaCot();
+const editable = () => cur.estado === 'Borrador';
+
+function lineCalc(it, mod){
+  const prod = D.prods.get(it.key);
+  const reglas = it.reglasSnap || (prod && prod.reglas);
+  const pl = editable() ? precioLista(it.costoNeto, it.iva, mod, reglas) : {p:it.precioLista, cb:it.costoUnit, regla:it.regla};
+  const unit = isFinite(num(it.precioManual)) ? num(it.precioManual) : pl.p;
+  const bruto = unit * nz(it.cant);
+  const sub = bruto * (1 - nz(it.dto) / 100);
+  const costo = pl.cb * nz(it.cant);
+  return {pl, unit, bruto, sub, costo, rent:rent(nz(it.cant) ? sub / nz(it.cant) : unit, pl.cb)};
+}
+function totales(c = cur){
+  const L = c.items.map(it => lineCalc(it, c.modalidad));
+  const ex = c.extras.map(x => ({venta:nz(x.precio) * (nz(x.cant) || 1), costo:nz(x.costo) * (nz(x.cant) || 1)}));
+  const subtotal = L.reduce((a, b) => a + b.sub, 0) + ex.reduce((a, b) => a + b.venta, 0);
+  const dtoG = nz(c.dtoGlobal), descG = subtotal * dtoG / 100;
+  const total = r2(subtotal - descG);
+  const costo = L.reduce((a, b) => a + b.costo, 0) + ex.reduce((a, b) => a + b.costo, 0);
+  const conCosto = (L.reduce((a, b) => a + (b.pl.cb > 0 ? b.sub : 0), 0) + ex.reduce((a, b) => a + b.venta, 0)) * (1 - dtoG / 100);
+  const gan = conCosto - costo;
+  return {L, ex, subtotal, descG, dtoG, total, costo, gan, rent:rent(conCosto, costo), sinCosto:L.some(l => !(l.pl.cb > 0))};
+}
+function entregaAuto(){
+  const e = cur.entrega, t = e.transporte || 'a indicar';
+  const emb = {granel:'a granel', carton:'en caja de cartón', madera:'en cajón de madera'}[e.embalaje];
+  const embTxt = emb ? ' Embalaje ' + emb + (e.embalaje !== 'granel' ? ' (con costo adicional, detallado en el presupuesto).' : '.') : '';
+  if (e.tipo === 'retiro') return 'Retiro por fábrica en Córdoba o Buenos Aires. Dirección y horario se informan por WhatsApp.' + embTxt;
+  if (e.tipo === 'deposito') return `Entregamos sin costo en el depósito de ${t}${e.dir ? ' (' + e.dir + ')' : ''}. El flete del transporte queda a cargo del cliente.` + embTxt;
+  if (e.tipo === 'retira') return `Retira por fábrica el transporte ${t}. El flete queda a cargo del cliente.` + embTxt;
+  if (e.tipo === 'domicilio') return 'Entrega a domicilio' + (e.dir ? ' en ' + e.dir : '') + ', sujeta a evaluación y a confirmar por WhatsApp. Se cobra un porcentaje en concepto de flete, detallado en el presupuesto.';
+  return '';
+}
+function avisosCot(T){
+  const A = [], c = cur;
+  if (!c.cliente.nombre && !c.cliente.empresa) A.push(['w', 'Falta el nombre del cliente.']);
+  if (!c.items.length) A.push(['w', 'La cotización no tiene cristales.']);
+  if (!(nz(C().precios[c.modalidad]) > 0)) A.push(['w', `El porcentaje general de la lista ${c.modalidad} está en 0: configuralo en Ajustes.`]);
+  T.L.forEach((l, i) => {
+    const it = c.items[i];
+    if (!(nz(it.cant) > 0)) A.push(['e', `${it.codigo}: cantidad inválida.`]);
+    if (!(it.costoNeto > 0)){ if (it.manual && isFinite(num(it.precioManual))) A.push(['w', `${it.codigo || it.desc}: sin costo cargado, no se calcula su ganancia.`]); else A.push(['e', `${it.codigo || it.desc}: no tiene costo ni precio.`]); }
+    if (isFinite(l.rent) && l.rent < 0) A.push(['e', `${it.codigo}: se vende por debajo del costo (pérdida de ${money(l.costo - l.sub)}).`]);
+    else if (isFinite(l.rent) && l.rent < nz(C().precios.minimo)) A.push(['w', `${it.codigo}: ${rentLbl()} de ${pct(l.rent)}, por debajo del mínimo (${pct(nz(C().precios.minimo))}).`]);
+    if (editable() && it.costoNeto > 0 && diasDesde(it.costoFecha) > nz(C().costoDias)) A.push(['w', `${it.codigo}: el costo es del ${fISO(it.costoFecha)} (más de ${C().costoDias} días). Puede estar desactualizado.`]);
+  });
+  if (c.modalidad === 'mayorista' && c.items.length){
+    const min = nz(C().mayorista.minimo);
+    if (C().mayorista.tipo === 'codigo'){ const low = c.items.filter(it => nz(it.cant) < min).map(it => it.codigo); if (low.length) A.push(['w', `Mayorista: ${low.join(', ')} no llega${low.length > 1 ? 'n' : ''} al mínimo de ${min} unidades por código.`]); }
+    else { const q = c.items.reduce((a, b) => a + nz(b.cant), 0); if (q < min) A.push(['w', `Mayorista: ${q} unidades en total; el mínimo es ${min}.`]); }
+  }
+  c.extras.forEach(x => { if (x.desc && !(nz(x.precio) > 0)) A.push(['w', `"${x.desc}" no tiene precio: no sale en el presupuesto.`]); });
+  if (isFinite(T.rent) && T.costo > 0){ if (T.gan < 0) A.push(['e', `La cotización da pérdida: ${money(T.gan)}.`]); else if (T.rent < nz(C().precios.minimo)) A.push(['w', `Rentabilidad total de ${pct(T.rent)}, por debajo del mínimo configurado.`]); }
+  if (!c.entregaTxt.trim()) A.push(['w', 'Faltan las condiciones de entrega.']);
+  return A;
+}
+const msgs = A => A.map(([t, m]) => `<div class="msg ${t}">${esc(m)}</div>`).join('');
+
+/* ---------- render de la cotización ---------- */
+function setMode(m){ cur.modalidad = m; if (!cur.pagoManual) cur.pago = C().pago[m] || ''; renderCot(); }
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { if (editable()) setMode(b.dataset.m); });
+
+function renderCot(){
+  const c = cur, ed = editable();
+  $('cTitle').textContent = c.numero ? 'Cotización N° ' + pad(c.numero) : 'Nueva cotización';
+  $('cEstado').innerHTML = c.id ? `<span class="tag ${c.estado === 'Borrador' ? 'g' : ''}">${esc(c.estado)}</span>` : '';
+  $('cLock').innerHTML = ed ? '' : '<div class="msg w">Esta cotización ya fue emitida: sus importes quedan fijos. Para cambiarla, duplicala desde el Historial o pasala a Borrador.</div>';
+  document.querySelectorAll('.seg button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.m === c.modalidad); b.disabled = !ed; });
+  if (!c.pagoManual) c.pago = C().pago[c.modalidad] || '';
+  if (!c.entregaManual) c.entregaTxt = entregaAuto();
+  const F = {c_nombre:c.cliente.nombre, c_empresa:c.cliente.empresa, c_cuit:c.cliente.cuit, c_tel:c.cliente.tel, c_email:c.cliente.email, c_loc:c.cliente.loc,
+    p_fecha:c.fecha, p_val:c.validez, p_pago:c.pago, p_entSel:c.entrega.tipo, p_transp:c.entrega.transporte, p_dir:c.entrega.dir, p_emb:c.entrega.embalaje, p_ent:c.entregaTxt, p_obs:c.obs, dtoG:c.dtoGlobal};
+  for (const k in F){ const el = $(k); if (document.activeElement !== el) el.value = F[k] ?? ''; el.disabled = !ed; }
+  ['pdfIn','sq','addEx','waGo','bGuardar','manual'].forEach(k => $(k).disabled = !ed);
+  $('drop').style.opacity = ed ? 1 : .5;
+  $('regla').textContent = `Lista ${c.modalidad} · ${rentLbl()} general ${String(nz(C().precios[c.modalidad])).replace('.', ',')} %` + (C().precios.ivaCosto === 'si' ? ' · costo con IVA' : ' · costo sin IVA');
+  renderItems();
+}
+function renderItems(){
+  const T = totales(), ed = editable(), dis = ed ? '' : ' disabled';
+  $('itTb').innerHTML = (cur.items.length || cur.extras.length) ? cur.items.map((it, i) => { const l = T.L[i], rc = rentClass(l.rent);
+    return `<tr class="${rc === 'e' ? 'bad' : rc === 'w' ? 'low' : ''}">
+      <td><strong>${esc(it.codigo)}</strong><br><span class="note">${esc([it.color, it.marca].filter(Boolean).join(' · '))}</span></td>
+      <td><input class="d" data-i="${i}" data-k="desc" value="${esc(it.desc)}"${dis} aria-label="Descripción"></td>
+      <td class="n"><input class="q" type="number" min="1" inputmode="numeric" data-i="${i}" data-k="cant" value="${esc(it.cant)}"${dis} aria-label="Cantidad"></td>
+      <td class="n int">${money(l.pl.cb)}</td>
+      <td class="n" title="${esc(l.pl.regla)}">${money(l.pl.p)}</td>
+      <td class="n"><input class="p" type="number" step="0.01" inputmode="decimal" data-i="${i}" data-k="precioManual" value="${esc(it.precioManual ?? '')}" placeholder="—"${dis} aria-label="Precio a mano"></td>
+      <td class="n"><input class="pc" type="number" step="0.5" min="0" inputmode="decimal" data-i="${i}" data-k="dto" value="${esc(it.dto ?? '')}" placeholder="0"${dis} aria-label="Descuento %"></td>
+      <td class="n" data-sub="${i}"><strong>${money(l.sub)}</strong></td>
+      <td class="n" data-rent="${i}"><span class="tag ${rc}">${pct(l.rent)}</span></td>
+      <td>${ed ? `<button class="sm" data-del="${i}" aria-label="Quitar">×</button>` : ''}</td></tr>`; }).join('') +
+    cur.extras.map((x, j) => `<tr>
+      <td class="note">Concepto</td>
+      <td><input class="d" data-j="${j}" data-k="desc" value="${esc(x.desc)}" placeholder="Embalaje, flete…"${dis} aria-label="Concepto"></td>
+      <td class="n"><input class="q" type="number" min="1" data-j="${j}" data-k="cant" value="${esc(x.cant)}"${dis} aria-label="Cantidad"></td>
+      <td class="n"><input class="p" type="number" step="0.01" data-j="${j}" data-k="costo" value="${esc(x.costo ?? '')}" placeholder="Costo"${dis} aria-label="Costo del concepto"></td><td></td>
+      <td class="n"><input class="p" type="number" step="0.01" data-j="${j}" data-k="precio" value="${esc(x.precio ?? '')}" placeholder="Precio"${dis} aria-label="Precio del concepto"></td><td></td>
+      <td class="n" data-subx="${j}">${money(nz(x.precio) * (nz(x.cant) || 1))}</td><td></td>
+      <td>${ed ? `<button class="sm" data-delx="${j}" aria-label="Quitar">×</button>` : ''}</td></tr>`).join('')
+    : '<tr><td colspan="10" class="note">Importá una proforma o buscá productos de la base para empezar.</td></tr>';
+  renderTot(T);
+}
+function renderTot(T){
+  T = T || totales();
+  $('tCosto').textContent = money(T.costo);
+  $('tGan').textContent = money(T.gan);
+  $('tRent').textContent = pct(T.rent) + ' ' + rentLbl() + (T.sinCosto ? ' *' : '');
+  $('tTotal').textContent = money(T.total);
+  $('cMsgs').innerHTML = msgs(avisosCot(T));
+  $('bPdf').disabled = !cur.items.length;
+  $('bWa').disabled = !cur.items.length;
+}
+$('itTb').addEventListener('input', e => {
+  const t = e.target, k = t.dataset.k; if (!k || !editable()) return;
+  if (t.dataset.i != null){ const it = cur.items[+t.dataset.i]; it[k] = k === 'desc' ? t.value : t.value === '' ? '' : t.value; }
+  else { cur.extras[+t.dataset.j][k] = t.value; }
+  const T = totales();
+  T.L.forEach((l, i) => { const s = document.querySelector(`[data-sub="${i}"]`); if (s) s.innerHTML = '<strong>' + money(l.sub) + '</strong>'; const r = document.querySelector(`[data-rent="${i}"]`); if (r){ const rc = rentClass(l.rent); r.innerHTML = `<span class="tag ${rc}">${pct(l.rent)}</span>`; r.parentElement.className = rc === 'e' ? 'bad' : rc === 'w' ? 'low' : ''; } });
+  cur.extras.forEach((x, j) => { const s = document.querySelector(`[data-subx="${j}"]`); if (s) s.textContent = money(nz(x.precio) * (nz(x.cant) || 1)); });
+  renderTot(T);
+});
+$('itTb').addEventListener('click', e => {
+  const d = e.target.dataset; if (!editable()) return;
+  if (d.del != null){ cur.items.splice(+d.del, 1); renderItems(); }
+  if (d.delx != null){ cur.extras.splice(+d.delx, 1); renderItems(); }
+});
+$('addEx').onclick = () => { cur.extras.push({desc:'', cant:1, precio:'', costo:''}); renderItems(); };
+const bindC = (id, fn) => $(id).addEventListener('input', e => { if (!editable()) return; fn(e.target.value); });
+bindC('c_nombre', v => { cur.cliente.nombre = v; renderTot(); const cl = [...D.clis.values()].find(c => c.nombre === v); if (cl){ Object.assign(cur.cliente, {empresa:cl.empresa || '', cuit:cl.cuit || '', tel:cl.tel || '', email:cl.email || '', loc:cl.loc || ''}); renderCot(); } });
+[['c_empresa','empresa'],['c_cuit','cuit'],['c_tel','tel'],['c_email','email'],['c_loc','loc']].forEach(([id, k]) => bindC(id, v => cur.cliente[k] = v));
+bindC('p_fecha', v => cur.fecha = v || hoyISO());
+bindC('p_val', v => cur.validez = v);
+bindC('p_pago', v => { cur.pago = v; cur.pagoManual = true; });
+bindC('p_ent', v => { cur.entregaTxt = v; cur.entregaManual = true; renderTot(); });
+bindC('p_obs', v => cur.obs = v);
+bindC('dtoG', v => { cur.dtoGlobal = v; renderTot(); });
+[['p_entSel','tipo'],['p_transp','transporte'],['p_dir','dir'],['p_emb','embalaje']].forEach(([id, k]) => bindC(id, v => {
+  cur.entrega[k] = v;
+  if (k === 'embalaje' || k === 'tipo') syncEmbalaje();
+  if (!cur.entregaManual){ cur.entregaTxt = entregaAuto(); $('p_ent').value = cur.entregaTxt; }
+  if (k === 'embalaje' || k === 'tipo') renderItems(); else renderTot();
+}));
+function syncEmbalaje(){
+  const v = cur.entrega.embalaje, want = v === 'carton' ? 'Embalaje: caja de cartón' : v === 'madera' ? 'Embalaje: cajón de madera a medida' : null;
+  const x = cur.extras.find(e => e.emb);
+  if (want && !x) cur.extras.unshift({emb:true, desc:want, cant:1, precio:'', costo:''});
+  else if (want && x) x.desc = want;
+  else if (!want && x) cur.extras = cur.extras.filter(e => e !== x);
+  const fl = cur.extras.find(e => e.flete);
+  if (cur.entrega.tipo === 'domicilio' && !fl) cur.extras.push({flete:true, desc:'Flete', cant:1, precio:'', costo:''});
+  if (cur.entrega.tipo !== 'domicilio' && fl && !(nz(fl.precio) > 0)) cur.extras = cur.extras.filter(e => e !== fl);
+}
+$('cNueva').onclick = async () => { if (cur.items.length && cur.estado === 'Borrador' && !await confirmar('¿Empezar otra cotización? Lo que no guardaste se pierde.')) return; cur = nuevaCot(); cur.pago = C().pago.particular; imp = null; $('impCard').classList.add('hide'); $('cEst').textContent = ''; renderCot(); };
+
+/* ---------- agregar desde la base ---------- */
+function itemDesdeProd(key, p, cant){
+  return {key, codigo:p.codigo, color:p.color || '', desc:p.descripcion, marca:p.marca || '', modelo:p.modelo || '', cant:cant || 1,
+    costoNeto:p.costo, iva:p.iva ?? 21, costoFecha:p.costoFecha, precioManual:'', dto:'', origen:'base'};
+}
+function buscarProds(q){
+  q = q.trim().toLowerCase(); if (!q) return [];
+  const w = q.split(/\s+/);
+  return [...D.prods.entries()].filter(([, p]) => { const h = [p.codigo, p.color, p.descripcion, p.marca, p.modelo].join(' ').toLowerCase(); return w.every(x => h.includes(x)); })
+    .sort((a, b) => (a[1].codigo === q ? -1 : 0) - (b[1].codigo === q ? -1 : 0)).slice(0, 30);
+}
+$('sq').addEventListener('input', e => {
+  const r = buscarProds(e.target.value), L = $('slist');
+  if (!e.target.value.trim()){ L.classList.add('hide'); return; }
+  L.classList.remove('hide');
+  L.innerHTML = r.length ? r.map(([k, p]) => { const old = diasDesde(p.costoFecha) > nz(C().costoDias);
+    return `<button data-k="${esc(k)}"><strong>${esc(p.codigo)}</strong> ${esc(p.color || '')} · ${esc(p.descripcion)} <span class="note">· costo ${money(p.costo)} del ${fISO(p.costoFecha)}</span>${old ? ' <span class="tag w">costo viejo</span>' : ''}</button>`; }).join('')
+    : `<div class="note" style="padding:10px">No hay productos que coincidan${D.prods.size ? '' : ' (la base está vacía: importá una proforma)'}.</div>`;
+});
+$('slist').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  const p = D.prods.get(b.dataset.k); if (!p) return;
+  const ex = cur.items.find(it => it.key === b.dataset.k);
+  if (ex) ex.cant = nz(ex.cant) + 1; else cur.items.push(itemDesdeProd(b.dataset.k, p, 1));
+  $('sq').value = ''; $('slist').classList.add('hide'); renderItems();
+});
+document.addEventListener('click', e => { if (!e.target.closest('#sres')) $('slist').classList.add('hide'); });
+
+/* ---------- WhatsApp ---------- */
+$('waGo').onclick = () => {
+  const L = $('waMsg').value.replace(/\r/g, '').split('\n').map(l => l.replace(/\*/g, '').trim());
+  const val = lab => { const r = L.find(l => l.toLowerCase().startsWith(lab.toLowerCase() + ':')); return r ? r.slice(lab.length + 1).trim() : ''; };
+  const after = h => { const i = L.findIndex(l => l.toUpperCase() === h); return i >= 0 ? (L.slice(i + 1).find(l => l) || '') : ''; };
+  let got = 0; const set = (o, k, v) => { if (v){ o[k] = v; got++; } };
+  const tipo = after('TIPO DE CLIENTE').toLowerCase();
+  if (tipo){ cur.modalidad = tipo.startsWith('mayor') ? 'mayorista' : 'particular'; got++; }
+  set(cur.cliente, 'nombre', val('Nombre y apellido')); set(cur.cliente, 'empresa', val('Empresa')); set(cur.cliente, 'cuit', val('CUIT/CUIL'));
+  set(cur.cliente, 'loc', [val('Localidad'), val('Provincia')].filter(Boolean).join(', '));
+  const ent = after('FORMA DE ENTREGA').toLowerCase(), mod = val('Modalidad').toLowerCase();
+  if (ent.startsWith('retiro')) cur.entrega.tipo = 'retiro';
+  else if (ent.startsWith('env')) cur.entrega.tipo = /dep[oó]sito/.test(mod) ? 'deposito' : 'retira';
+  else if (ent.startsWith('entrega a domicilio')) cur.entrega.tipo = 'domicilio';
+  set(cur.entrega, 'transporte', val('Transporte'));
+  set(cur.entrega, 'dir', val('Dirección del depósito') || [val('Dirección'), val('Localidad'), val('Provincia')].filter(Boolean).join(', '));
+  const emb = val('Embalaje').toLowerCase();
+  if (emb.startsWith('a granel')) cur.entrega.embalaje = 'granel'; else if (emb.startsWith('caja')) cur.entrega.embalaje = 'carton'; else if (/^caj[oó]n/.test(emb)) cur.entrega.embalaje = 'madera';
+  syncEmbalaje();
+  const qty = {}; let cod = null;
+  for (const l of L){ const c = l.match(/^(?:\d+\.\s*)?Código:\s*(\S+)/i); if (c){ cod = c[1]; continue; } const q = l.match(/^Cantidad:\s*(\d+)/i); if (q && cod){ qty[cod] = parseInt(q[1], 10); cod = null; } }
+  cur.waQty = qty;
+  let nq = 0, sinBase = [];
+  for (const [cd, q] of Object.entries(qty)){
+    const it = cur.items.find(i => i.codigo === cd);
+    if (it){ it.cant = q; nq++; continue; }
+    const m = [...D.prods.entries()].filter(([, p]) => p.codigo === cd);
+    if (m.length === 1){ cur.items.push(itemDesdeProd(m[0][0], m[0][1], q)); nq++; } else sinBase.push(cd);
+  }
+  $('waRes').textContent = got || nq ? `Listo: datos completados${nq ? ' y ' + nq + ' código(s) con su cantidad' : ''}.${sinBase.length ? ' Sin costo en la base: ' + sinBase.join(', ') + ' (importá la proforma: las cantidades se aplican solas).' : ''}` : 'No reconocí el formato del mensaje.';
+  renderCot();
+};
+
+/* ================= importación ================= */
+let imp = null;
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+async function leerPdf(file){
+  $('impCard').classList.remove('hide');
+  $('impHead').textContent = 'Leyendo ' + file.name + '…'; $('impMsgs').innerHTML = ''; $('impTb').innerHTML = ''; $('impPie').textContent = '';
+  try {
+    if (!window.pdfjsLib) throw new Error('no se cargó el lector de PDF (revisá la conexión y recargá)');
+    const buf = await file.arrayBuffer();
+    const doc = await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+    const items = [];
+    for (let p = 1; p <= doc.numPages; p++){ const tc = await (await doc.getPage(p)).getTextContent(); tc.items.forEach(i => items.push({s:i.str, x:i.transform[4], y:i.transform[5], w:i.width, p})); }
+    const r = parseProforma(items);
+    imp = {file, nombre:file.name, numero:r.numero, fecha:r.fecha || '', pie:r.pie, avisos:validarProforma(r),
+      items:r.items.map(it => {
+        const color = COLOR[it.suf] || '';
+        const key = keyOf(it.codigo, color);
+        const prev = D.prods.get(key), cat = findCat(it.codigo, it.suf);
+        const marca = prev?.marca || (cat ? cat[1] : '');
+        const desc = prev?.descripcion || (cat ? cat[2] : limpiarDesc(it.descProv));
+        const unit = it.punit != null ? it.punit : (it.total != null && it.cant ? it.total / it.cant : null);
+        return {...it, color, key, marca, modelo:prev?.modelo || splitModelo(desc, marca), desc, unit, enCat:!!cat, prev};
+      })};
+    renderImp();
+  } catch(e){ imp = null; $('impHead').innerHTML = '<span class="msg e" style="display:block">No pude leer la proforma: ' + esc(e.message) + '.</span>'; }
+}
+function renderImp(){
+  if (!imp) return;
+  $('impHead').innerHTML = `Proforma <strong>${esc(imp.numero || 's/n')}</strong> · ${imp.items.length} línea(s) · fecha <input id="impFecha" type="date" value="${esc(imp.fecha)}" style="width:auto;display:inline-block;min-height:34px">`;
+  $('impMsgs').innerHTML = imp.avisos.length ? msgs(imp.avisos) : '<div class="msg o">Controles OK: cantidades, importes y totales coinciden con la proforma.</div>';
+  $('impTb').innerHTML = imp.items.map((it, i) => {
+    let est;
+    if (!it.prev) est = '<span class="tag">Nuevo</span>';
+    else if (it.unit != null && Math.abs(it.prev.costo - it.unit) > 0.01){ const v = (it.unit / it.prev.costo - 1) * 100; est = `<span class="tag ${v > 0 ? 'w' : ''}">Costo ${v > 0 ? '+' : ''}${pct(v)}</span>`; }
+    else est = '<span class="tag g">Sin cambios</span>';
+    return `<tr>
+      <td><strong>${esc(it.codigo)}</strong>${it.suf ? '<span class="note">/' + esc(it.suf) + '</span>' : ''}</td>
+      <td><input data-m="${i}" data-k="color" value="${esc(it.color)}" style="width:90px" aria-label="Color"></td>
+      <td><input data-m="${i}" data-k="desc" value="${esc(it.desc)}" style="min-width:220px" aria-label="Descripción"><div class="note" title="Texto de la proforma">Proforma: ${esc(it.descProv)}</div>${it.enCat || it.prev ? '' : '<div class="tag w">No está en el catálogo: revisá descripción y marca</div>'}</td>
+      <td><input data-m="${i}" data-k="marca" value="${esc(it.marca)}" style="width:110px" aria-label="Marca"></td>
+      <td><input data-m="${i}" data-k="modelo" value="${esc(it.modelo)}" style="min-width:140px" aria-label="Modelo"></td>
+      <td class="n"><input data-m="${i}" data-k="cant" type="number" value="${esc(it.cant ?? '')}" style="width:64px;text-align:right" aria-label="Cantidad"></td>
+      <td class="n">${it.precio != null ? money(it.precio) : '<span class="tag w">—</span>'}</td>
+      <td class="n">${it.dtos.length ? esc(it.dtos.join(' + ')) : (it.precio && it.unit && Math.abs(it.precio - it.unit) > 0.01 ? pct((1 - it.unit / it.precio) * 100) : '—')}</td>
+      <td class="n"><input data-m="${i}" data-k="unit" type="number" step="0.01" value="${esc(it.unit ?? '')}" style="width:120px;text-align:right" aria-label="Costo unitario"></td>
+      <td class="n">${it.total != null ? money(it.total) : '<span class="tag e">—</span>'}</td>
+      <td>${est}</td></tr>`; }).join('');
+  const p = imp.pie;
+  $('impPie').innerHTML = [p.subtotal != null && 'Subtotal ' + money(p.subtotal), p.neto != null && 'Neto ' + money(p.neto), p.iva != null && `IVA ${String(p.ivaPct).replace('.', ',')} % ${money(p.iva)}`, p.total != null && 'Total con IVA ' + money(p.total)].filter(Boolean).join(' · ') || 'No se identificaron los totales de la proforma.';
+  $('impFecha').oninput = e => imp.fecha = e.target.value;
+}
+$('impTb').addEventListener('input', e => {
+  const t = e.target, i = t.dataset.m; if (i == null) return;
+  const it = imp.items[+i], k = t.dataset.k;
+  if (k === 'cant' || k === 'unit') it[k] = num(t.value); else it[k] = t.value;
+  if (k === 'color'){ it.key = keyOf(it.codigo, it.color); it.prev = D.prods.get(it.key); }
+});
+$('impNo').onclick = () => { imp = null; $('impCard').classList.add('hide'); };
+$('impOk').onclick = async () => {
+  if (!imp) return;
+  const malos = imp.items.filter(it => !(it.unit > 0) || !(it.cant > 0));
+  if (malos.length){ $('impMsgs').insertAdjacentHTML('afterbegin', msgs([['e', 'Completá costo unitario y cantidad de: ' + malos.map(m => m.codigo).join(', ') + '.']])); return; }
+  if (!imp.fecha){ $('impMsgs').insertAdjacentHTML('afterbegin', msgs([['e', 'Completá la fecha de la proforma.']])); return; }
+  $('impOk').disabled = true;
+  const pr = {id:uid(), numero:imp.numero || '', fecha:imp.fecha, nombre:imp.nombre, assetId:'', importada:new Date().toISOString(), pie:imp.pie,
+    lineas:imp.items.map(it => ({codigo:it.codigo, suf:it.suf, color:it.color, descProv:it.descProv, cant:it.cant, precio:it.precio, dtos:it.dtos, punit:it.unit, total:it.total}))};
+  let nuevos = 0, act = 0, err = 0;
+  try {
+    if (ASSETS){ try { const u = await ASSETS.upload(imp.file, {type:'application/pdf'}); pr.assetId = u.id; } catch(e){ /* sigue sin archivo */ } }
+    if (DB) await guardar('proformas/' + pr.id, pr);
+    for (const it of imp.items){
+      const prev = D.prods.get(it.key);
+      const iva = isFinite(imp.pie.ivaPct) ? imp.pie.ivaPct : 21;
+      const p = prev ? clone(prev) : {codigo:it.codigo, color:it.color, reglas:{}, historial:[], creado:new Date().toISOString()};
+      Object.assign(p, {descripcion:it.desc, marca:it.marca, modelo:it.modelo, color:it.color});
+      const cambia = !prev || Math.abs(prev.costo - it.unit) > 0.005 || prev.costoFecha !== imp.fecha;
+      const masNueva = !prev || !prev.costoFecha || imp.fecha >= prev.costoFecha;
+      if (cambia && masNueva){
+        p.costo = r2(it.unit); p.iva = iva; p.costoFecha = imp.fecha; p.proveedor = 'principal'; p.proforma = imp.numero || '';
+        p.historial = (p.historial || []).concat([{fecha:imp.fecha, costo:p.costo, proforma:imp.numero || '', pp:precioLista(p.costo, iva, 'particular', p.reglas).p, pm:precioLista(p.costo, iva, 'mayorista', p.reglas).p, reg:new Date().toISOString()}]).slice(-60);
+        prev ? act++ : nuevos++;
+      }
+      p.actualizado = new Date().toISOString();
+      if (DB){ try { await guardar('productos/' + it.key, p); } catch(e){ err++; } }
+      D.prods.set(it.key, p);
+    }
+    if ($('impAdd').checked && editable()){
+      for (const it of imp.items){
+        const p = D.prods.get(it.key), cant = (cur.waQty && cur.waQty[it.codigo]) || it.cant;
+        const ex = cur.items.find(x => x.key === it.key);
+        if (ex){ Object.assign(ex, {costoNeto:p.costo, iva:p.iva, costoFecha:p.costoFecha}); }
+        else cur.items.push({...itemDesdeProd(it.key, p, cant), origen:'proforma'});
+      }
+      if (!cur.proformas.some(x => x.id === pr.id)) cur.proformas.push({id:pr.id, numero:pr.numero, fecha:pr.fecha, assetId:pr.assetId});
+    }
+    imp = null; $('impCard').classList.add('hide');
+    $('cEst').textContent = `Base actualizada: ${nuevos} producto(s) nuevo(s), ${act} costo(s) actualizado(s)${err ? ', ' + err + ' con error al guardar' : ''}${DB ? '' : ' (sin base: no se guardó)'}.`;
+    renderCot(); renderProductos();
+  } catch(e){ $('impMsgs').insertAdjacentHTML('afterbegin', msgs([['e', 'No se pudo guardar: ' + errTxt(e)]])); }
+  $('impOk').disabled = false;
+};
+$('pdfIn').addEventListener('change', e => { const f = e.target.files[0]; if (f) leerPdf(f); e.target.value = ''; });
+const dz = $('drop');
+['dragenter','dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('on'); }));
+['dragleave','drop'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove('on'); }));
+dz.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f && editable()) leerPdf(f); });
+
+/* ================= guardar / emitir ================= */
+function snapshot(){
+  const T = totales(), c = clone(cur);
+  c.items = cur.items.map((it, i) => { const l = T.L[i]; const prod = D.prods.get(it.key);
+    return {...clone(it), reglasSnap:it.reglasSnap || (prod && prod.reglas) || null, costoUnit:r2(l.pl.cb), precioLista:l.pl.p, regla:l.pl.regla, precioUnit:r2(l.unit), subtotal:r2(l.sub)}; });
+  c.totales = {subtotal:r2(T.subtotal), descuento:r2(T.descG), total:T.total, costo:r2(T.costo), ganancia:r2(T.gan), rent:isFinite(T.rent) ? r2(T.rent) : null, metodo:C().precios.metodo, ivaCosto:C().precios.ivaCosto};
+  c.condiciones = String(C().condiciones);
+  c.empresa = clone(C().empresa);
+  c.leyenda = C().leyenda;
+  c.actualizado = new Date().toISOString();
+  return c;
+}
+async function asignarNumero(){
+  if (cur.numero) return;
+  const ult = Math.max(D.ultimo, ...[...D.cots.values()].map(c => c.numero || 0));
+  cur.numero = ult + 1;
+  if (DB) await guardar('config/numeracion', {ultimo:cur.numero});
+  D.ultimo = cur.numero;
+}
+async function guardarCliente(){
+  const c = cur.cliente; if (!c.nombre && !c.empresa) return;
+  const id = keyOf((c.cuit || '').replace(/\D/g, '') || (c.empresa || c.nombre).toLowerCase().replace(/\s+/g, '-'));
+  if (!id || !DB) return;
+  const prev = D.clis.get(id);
+  const data = {nombre:c.nombre, empresa:c.empresa, cuit:c.cuit, tel:c.tel, email:c.email, loc:c.loc, modalidad:cur.modalidad, actualizado:new Date().toISOString()};
+  if (prev && ['nombre','empresa','cuit','tel','email','loc','modalidad'].every(k => (prev[k] || '') === (data[k] || ''))) return;
+  try { await guardar('clientes/' + id, data); } catch(e){}
+}
+async function guardarCot(estado){
+  await asignarNumero();
+  if (!cur.id){ cur.id = 'c' + pad(cur.numero) + '-' + uid(); cur.creado = new Date().toISOString(); }
+  if (estado) cur.estado = estado;
+  const s = snapshot();
+  if (DB) await guardar('cotizaciones/' + cur.id, s);
+  D.cots.set(cur.id, s);
+  await guardarCliente();
+  return s;
+}
+$('bGuardar').onclick = async () => {
+  if (!editable()) return;
+  try { await guardarCot(); $('cEst').textContent = 'Borrador N° ' + pad(cur.numero) + ' guardado' + (DB ? '.' : ' (sin base: no quedó registrado).'); renderCot(); }
+  catch(e){ $('cEst').textContent = 'No se pudo guardar: ' + errTxt(e); }
+};
+$('bPdf').onclick = async () => {
+  const T = totales(), A = avisosCot(T).filter(a => a[0] === 'e');
+  if (A.length && !await confirmar('Hay advertencias importantes:\n\n' + A.map(a => '• ' + a[1]).join('\n') + '\n\n¿Generar el PDF igual?')) return;
+  $('bPdf').disabled = true; $('cEst').textContent = 'Generando el PDF…';
+  try {
+    const was = cur.estado;
+    if (editable()) await guardarCot();
+    const s = D.cots.get(cur.id) || snapshot();
+    const pdf = await buildPdf(s), blob = pdf.output('blob'), fn = fileName(s);
+    if (ASSETS){ try { const u = await ASSETS.upload(blob, {type:'application/pdf'}); cur.pdfId = u.id; } catch(e){} }
+    if (was === 'Borrador') cur.estado = 'Enviado';
+    const s2 = {...s, pdfId:cur.pdfId || s.pdfId || '', estado:cur.estado, emitida:new Date().toISOString()};
+    if (DB) await guardar('cotizaciones/' + cur.id, s2);
+    D.cots.set(cur.id, s2);
+    renderCot();
+    if (DL){
+      try { await DL.save({filename:fn, data:blob}); $('cEst').textContent = 'Listo: ' + fn + ' descargado y registrado como Enviado.'; }
+      catch(e){ $('cEst').textContent = (e && e.code === 'declined' ? 'Descarga cancelada.' : 'No se pudo descargar (' + errTxt(e) + ').') + (cur.pdfId ? ' El PDF quedó guardado en el Historial.' : ''); }
+    } else $('cEst').textContent = 'PDF generado y registrado.' + (cur.pdfId ? ' Abrilo desde el Historial.' : ' Para descargarlo, abrí la página en claude.ai.');
+  } catch(e){ $('cEst').textContent = 'No se pudo generar: ' + errTxt(e); }
+  $('bPdf').disabled = false;
+};
+$('bWa').onclick = async () => {
+  const s = cur.id && !editable() ? D.cots.get(cur.id) : snapshot();
+  const n = cur.numero ? pad(cur.numero) : '(sin número)';
+  const L = [`*Presupuesto ${s.empresa.nombre} N° ${n}*`, `Fecha: ${fISO(s.fecha)} · Válido hasta: ${fISO(addDias(s.fecha, nz(s.validez)))}`, '', 'Cliente: ' + (s.cliente.empresa || s.cliente.nombre || '—'), ''];
+  s.items.forEach(it => L.push(`• ${it.codigo} ${it.desc}${it.color ? ' (' + it.color + ')' : ''}: ${it.cant} × ${money(it.precioUnit)}${nz(it.dto) ? ' -' + pct(nz(it.dto)) : ''} = ${money(it.subtotal)}`));
+  s.extras.filter(x => x.desc && nz(x.precio) > 0).forEach(x => L.push(`• ${x.desc}: ${money(nz(x.precio) * (nz(x.cant) || 1))}`));
+  if (s.totales.descuento) L.push('', 'Descuento comercial: -' + money(s.totales.descuento));
+  L.push('', '*Total: ' + money(s.totales.total) + '*', 'Pago: ' + s.pago, 'Entrega: ' + s.entregaTxt, '', 'Te adjunto el presupuesto en PDF. Quedamos a disposición.');
+  try { await navigator.clipboard.writeText(L.join('\n')); $('cEst').textContent = 'Texto copiado: pegalo en el chat del cliente junto con el PDF.'; }
+  catch(e){ $('cEst').textContent = 'No se pudo copiar en este navegador.'; }
+};
+$('bVer').onclick = () => {
+  const s = cur.id && !editable() ? D.cots.get(cur.id) : snapshot(), d = docData(s);
+  $('dlgIn').innerHTML = `<div class="row between" style="margin-bottom:10px"><h2>Vista previa</h2><button class="sm" data-close>Cerrar</button></div><div class="scroll"><div class="paper">
+  <div class="top"><img src="${esc(logoSrc())}" alt=""><div><b class="t">PRESUPUESTO</b>N° ${esc(d.num)}<br>Fecha: ${esc(d.fecha)}<br>Válido hasta: ${esc(d.vence)}</div></div>
+  <p style="color:#5b6757;font-size:11.5px">${esc(d.emp)}</p>
+  <div class="cli">${d.datos.map(r => `<div><strong>${esc(r[0])}:</strong> ${esc(r[1])}</div>`).join('')}</div>
+  <table><thead><tr>${d.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${d.rows.map(r => `<tr>${r.map((v, i) => `<td class="${i >= d.head.length - 3 ? 'n' : ''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <div class="tt">${d.tot.map(t => `<div>${esc(t[0])}: ${t[2] ? '<strong>' : ''}${esc(t[1])}${t[2] ? '</strong>' : ''}</div>`).join('')}</div>
+  ${d.bloques.map(b => `<p><strong>${esc(b[0])}</strong><br>${b[1].map(esc).join('<br>')}</p>`).join('')}
+  <p style="color:#5b6757;font-size:11px;border-top:1px solid #dde3d6;padding-top:6px">${esc(d.leyenda)}</p></div></div>`;
+  $('dlg').showModal();
+};
+$('dlg').addEventListener('click', e => { if (e.target.dataset.close != null || e.target === $('dlg')) $('dlg').close(); });
+
+/* ================= PDF ================= */
+let logoCache = {id:null, src:LOGO_DEF, w:600, h:124};
+const logoSrc = () => logoCache.src;
+async function cargarLogo(id){
+  if (!id){ logoCache = {id:null, src:LOGO_DEF, w:600, h:124}; $('logoPrev').src = LOGO_DEF; return; }
+  if (logoCache.id === id) return;
+  try {
+    const b = await (await fetch('/_blob/' + id)).blob();
+    const bmp = await createImageBitmap(b);
+    const k = Math.min(1, 900 / bmp.width), cv = document.createElement('canvas');
+    cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(bmp, 0, 0, cv.width, cv.height);
+    logoCache = {id, src:cv.toDataURL('image/png'), w:cv.width, h:cv.height};
+  } catch(e){ logoCache = {id:null, src:LOGO_DEF, w:600, h:124}; }
+  $('logoPrev').src = logoCache.src;
+}
+function docData(s){
+  const may = s.modalidad === 'mayorista', e = s.empresa || C().empresa;
+  const hasDto = s.items.some(it => nz(it.dto) > 0);
+  const head = ['Código', 'Descripción', 'Color', 'Cant.', 'Precio unit.'].concat(hasDto ? ['Desc.'] : [], ['Subtotal']);
+  const rows = s.items.map(it => [it.codigo, [it.desc, it.marca && !String(it.desc).toUpperCase().includes(String(it.marca).toUpperCase()) ? it.marca : ''].filter(Boolean).join(' · '), it.color || '', String(it.cant), money(it.precioUnit)].concat(hasDto ? [nz(it.dto) ? pct(nz(it.dto)) : ''] : [], [money(it.subtotal)]))
+    .concat(s.extras.filter(x => x.desc && nz(x.precio) > 0).map(x => ['', x.desc, '', String(nz(x.cant) || 1), money(nz(x.precio))].concat(hasDto ? [''] : [], [money(nz(x.precio) * (nz(x.cant) || 1))])));
+  const tot = [];
+  if (s.totales.descuento > 0){ tot.push(['Subtotal', money(s.totales.subtotal)]); tot.push([`Descuento comercial (${pct(nz(s.dtoGlobal))})`, '-' + money(s.totales.descuento)]); }
+  tot.push(['TOTAL', money(s.totales.total), true]);
+  const cli = s.cliente;
+  const datos = [['Cliente', cli.nombre || '—'], cli.empresa ? ['Empresa', cli.empresa] : null, cli.cuit ? ['CUIT/CUIL', cli.cuit] : null, ['Tipo de cliente', may ? 'Mayorista' : 'Particular'], cli.tel ? ['Teléfono', cli.tel] : null, cli.email ? ['Email', cli.email] : null, cli.loc ? ['Localidad', cli.loc] : null].filter(Boolean);
+  const bloques = [['Condiciones de pago', [s.pago || '—']], ['Entrega o envío', [s.entregaTxt || 'A coordinar.']]];
+  if (s.obs && s.obs.trim()) bloques.push(['Observaciones', [s.obs.trim()]]);
+  const cond = String(s.condiciones || '').split('\n').map(x => x.trim()).filter(Boolean);
+  bloques.push(['Validez y condiciones', [`Presupuesto válido por ${nz(s.validez)} días, hasta el ${fISO(addDias(s.fecha, nz(s.validez)))}.`].concat(cond)]);
+  return {num:pad(s.numero), fecha:fISO(s.fecha), vence:fISO(addDias(s.fecha, nz(s.validez))), head, rows, tot, datos, bloques, hasDto,
+    emp:[e.rubro, e.direccion, e.telefono && 'Tel./WhatsApp ' + e.telefono, e.email, e.web, e.cuit && 'CUIT ' + e.cuit, e.condIva].filter(Boolean).join(' · '),
+    nombre:e.nombre || 'AGROCRISTAL', leyenda:s.leyenda || C().leyenda};
+}
+async function buildPdf(s){
+  const d = docData(s), {jsPDF} = window.jspdf;
+  if (!jsPDF) throw new Error('no se cargó el generador de PDF');
+  const pdf = new jsPDF({unit:'mm', format:'a4'}), W = 210, M = 14;
+  await cargarLogo(C().empresa.logoId);
+  const lw = 70, lh = Math.min(22, lw * logoCache.h / logoCache.w);
+  pdf.addImage(logoCache.src, 'PNG', M, 12, lh === 22 ? 22 * logoCache.w / logoCache.h : lw, lh);
+  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(20); pdf.setTextColor(18, 23, 17);
+  pdf.text('PRESUPUESTO', W - M, 18, {align:'right'});
+  pdf.setFont('helvetica', 'normal'); pdf.setFontSize(10);
+  pdf.text(['N° ' + d.num, 'Fecha: ' + d.fecha, 'Válido hasta: ' + d.vence], W - M, 24, {align:'right'});
+  let y = Math.max(38, 14 + lh + 4);
+  pdf.setDrawColor(134, 213, 8); pdf.setLineWidth(1.2); pdf.line(M, y, W - M, y);
+  pdf.setFontSize(8.5); pdf.setTextColor(91, 103, 87);
+  const el = pdf.splitTextToSize(d.emp, W - 2 * M); pdf.text(el, M, y + 5); y += 5 + el.length * 3.8 + 2;
+  const half = Math.ceil(d.datos.length / 2), boxH = 6 + half * 5;
+  pdf.setFillColor(241, 244, 236); pdf.roundedRect(M, y, W - 2 * M, boxH, 2, 2, 'F');
+  pdf.setFontSize(10); pdf.setTextColor(18, 23, 17);
+  d.datos.forEach((r, i) => { const x = i < half ? M + 4 : W / 2 + 2, yy = y + 6 + (i % half) * 5; pdf.setFont('helvetica', 'bold'); pdf.text(r[0] + ':', x, yy); const w = pdf.getTextWidth(r[0] + ': '); pdf.setFont('helvetica', 'normal'); pdf.text(pdf.splitTextToSize(String(r[1]), 88 - w)[0], x + w, yy); });
+  y += boxH + 5;
+  const nc = d.head.length, cs = {0:{cellWidth:16, fontStyle:'bold'}, 2:{cellWidth:16}, 3:{cellWidth:12, halign:'right'}, 4:{cellWidth:26, halign:'right'}, [nc - 1]:{cellWidth:28, halign:'right'}};
+  if (d.hasDto) cs[5] = {cellWidth:15, halign:'right'};
+  pdf.autoTable({startY:y, margin:{left:M, right:M}, head:[d.head], body:d.rows,
+    styles:{font:'helvetica', fontSize:8.8, cellPadding:2, textColor:[18, 23, 17], lineColor:[221, 227, 214], lineWidth:0.1},
+    headStyles:{fillColor:[21, 27, 19], textColor:255, fontStyle:'bold'}, alternateRowStyles:{fillColor:[247, 249, 244]}, columnStyles:cs,
+    didParseCell:h => { if (h.section === 'head' && h.column.index >= 3) h.cell.styles.halign = 'right'; }});
+  y = pdf.lastAutoTable.finalY + 4;
+  if (y > 245){ pdf.addPage(); y = 20; }
+  pdf.setFontSize(10);
+  d.tot.forEach(t => {
+    if (t[2]){ pdf.setFillColor(21, 27, 19); pdf.roundedRect(W - M - 84, y, 84, 12, 2, 2, 'F'); pdf.setTextColor(165, 238, 44); pdf.setFont('helvetica', 'bold'); pdf.text('TOTAL', W - M - 80, y + 7.8); pdf.setTextColor(255); pdf.setFontSize(15); pdf.text(t[1], W - M - 4, y + 8.2, {align:'right'}); pdf.setFontSize(10); y += 16; }
+    else { pdf.setTextColor(18, 23, 17); pdf.setFont('helvetica', 'normal'); pdf.text(t[0] + ':', W - M - 84, y + 4); pdf.text(t[1], W - M - 4, y + 4, {align:'right'}); y += 6; }
+  });
+  y += 2; pdf.setTextColor(18, 23, 17); pdf.setFontSize(9.5);
+  d.bloques.forEach(([title, arr]) => {
+    if (y > 268){ pdf.addPage(); y = 20; }
+    pdf.setFont('helvetica', 'bold'); pdf.text(title, M, y); y += 4.8; pdf.setFont('helvetica', 'normal');
+    arr.forEach(t => { const w = pdf.splitTextToSize(t, W - 2 * M - 5); if (y + w.length * 4.3 > 282){ pdf.addPage(); y = 20; } if (arr.length > 1) pdf.text('•', M, y); pdf.text(w, arr.length > 1 ? M + 4 : M, y); y += w.length * 4.3 + 0.8; });
+    y += 3;
+  });
+  const n = pdf.getNumberOfPages();
+  for (let i = 1; i <= n; i++){ pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(91, 103, 87); pdf.setFont('helvetica', 'normal'); pdf.text(d.nombre + ' · ' + d.leyenda, M, 290); pdf.text('Página ' + i + ' de ' + n, W - M, 290, {align:'right'}); }
+  return pdf;
+}
+const fileName = s => ('Presupuesto ' + (s.empresa?.nombre || 'AGROCRISTAL') + ' ' + pad(s.numero) + ' ' + (s.cliente.empresa || s.cliente.nombre || 'cliente')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ._-]/g, '').replace(/\s+/g, ' ').trim() + '.pdf';
+
+/* ================= historial ================= */
+function estadoVisible(c){ if ((c.estado === 'Borrador' || c.estado === 'Enviado') && c.fecha && hoyISO() > addDias(c.fecha, nz(c.validez))) return 'Vencido'; return c.estado; }
+function renderHist(){
+  const q = $('hq').value.trim().toLowerCase(), fe = $('hEst').value, fm = $('hMod').value;
+  const L = [...D.cots.values()].filter(c => {
+    if (fe && estadoVisible(c) !== fe) return false; if (fm && c.modalidad !== fm) return false;
+    if (!q) return true; return [pad(c.numero), c.cliente.nombre, c.cliente.empresa, c.cliente.cuit, ...c.items.map(i => i.codigo)].join(' ').toLowerCase().includes(q);
+  }).sort((a, b) => (b.numero || 0) - (a.numero || 0));
+  const sum = L.reduce((a, c) => ({v:a.v + (c.totales?.total || 0), g:a.g + (c.totales?.ganancia || 0)}), {v:0, g:0});
+  $('hRes').textContent = `${L.length} cotización(es) · venta ${money(sum.v)} · ganancia ${money(sum.g)}`;
+  $('hTb').innerHTML = L.length ? L.map(c => { const ev = estadoVisible(c), t = c.totales || {};
+    return `<tr>
+      <td><strong>${pad(c.numero)}</strong></td><td>${fISO(c.fecha)}</td>
+      <td>${esc(c.cliente.empresa || c.cliente.nombre || '—')}${c.cliente.empresa && c.cliente.nombre ? '<br><span class="note">' + esc(c.cliente.nombre) + '</span>' : ''}</td>
+      <td>${c.modalidad === 'mayorista' ? 'Mayorista' : 'Particular'}</td>
+      <td class="n" title="${esc(c.items.map(i => i.codigo + ' × ' + i.cant).join(', '))}">${c.items.reduce((a, b) => a + nz(b.cant), 0)} u. · ${c.items.length} cód.</td>
+      <td class="n int">${money(t.costo)}</td><td class="n"><strong>${money(t.total)}</strong></td><td class="n">${money(t.ganancia)}<br><span class="tag ${rentClass(t.rent)}">${pct(t.rent)}</span></td>
+      <td><select data-est="${esc(c.id)}" aria-label="Estado" style="min-width:120px">${ESTADOS.map(e => `<option${e === c.estado ? ' selected' : ''}>${e}</option>`).join('')}</select>${ev !== c.estado ? '<br><span class="tag w">vencida</span>' : ''}</td>
+      <td>${c.pdfId ? `<a href="/_blob/${esc(c.pdfId)}" target="_blank" rel="noopener">Presupuesto</a> <button class="sm" data-share="${esc(c.id)}">Compartir</button>` : '<span class="note">—</span>'}${(c.proformas || []).filter(p => p.assetId).map(p => `<br><a href="/_blob/${esc(p.assetId)}" target="_blank" rel="noopener" class="note">Proforma ${esc(p.numero || '')}</a>`).join('')}</td>
+      <td><div class="row"><button class="sm" data-abrir="${esc(c.id)}">Abrir</button><button class="sm" data-dup="${esc(c.id)}">Duplicar</button>${c.estado === 'Borrador' ? `<button class="sm dan" data-borrar="${esc(c.id)}">Eliminar</button>` : ''}</div></td></tr>`; }).join('')
+    : '<tr><td colspan="11" class="note">Todavía no hay cotizaciones registradas.</td></tr>';
+}
+['hq','hEst','hMod'].forEach(id => $(id).addEventListener('input', renderHist));
+$('hTb').addEventListener('change', async e => {
+  const id = e.target.dataset.est; if (!id) return;
+  const c = D.cots.get(id); if (!c) return;
+  const s = {...clone(c), estado:e.target.value, actualizado:new Date().toISOString()};
+  try { if (DB) await guardar('cotizaciones/' + id, s); D.cots.set(id, s); if (cur.id === id){ cur.estado = s.estado; renderCot(); } renderHist(); }
+  catch(err){ alertar('No se pudo cambiar el estado: ' + errTxt(err)); }
+});
+$('hTb').addEventListener('click', async e => {
+  const d = e.target.dataset;
+  if (d.share){
+    const c = D.cots.get(d.share); if (!c || !c.pdfId) return;
+    try { const b = await (await fetch('/_blob/' + c.pdfId)).blob(); await bajar(fileName(c), b); }
+    catch(err){ alertar('No se pudo abrir el PDF guardado: ' + errTxt(err)); }
+    return;
+  }
+  if (d.abrir){ cur = clone(D.cots.get(d.abrir)); location.hash = '#cotizar'; renderCot(); }
+  if (d.dup){
+    const o = clone(D.cots.get(d.dup));
+    const act = await confirmar('¿Actualizar los costos con los de la base de productos?\n\nAceptar: usa los costos actuales. Cancelar: mantiene los costos de la cotización original.');
+    cur = {...nuevaCot(), modalidad:o.modalidad, cliente:o.cliente, extras:o.extras, dtoGlobal:o.dtoGlobal, entrega:o.entrega, entregaTxt:o.entregaTxt, entregaManual:o.entregaManual, obs:o.obs, pago:o.pago, pagoManual:o.pagoManual,
+      items:o.items.map(it => { const p = D.prods.get(it.key); const n = {key:it.key, codigo:it.codigo, color:it.color, desc:it.desc, marca:it.marca, modelo:it.modelo, cant:it.cant, precioManual:it.precioManual, dto:it.dto, origen:'duplicado', costoNeto:it.costoNeto, iva:it.iva, costoFecha:it.costoFecha};
+        if (act && p) Object.assign(n, {costoNeto:p.costo, iva:p.iva, costoFecha:p.costoFecha}); else if (!act) n.reglasSnap = it.reglasSnap; return n; })};
+    location.hash = '#cotizar'; renderCot(); $('cEst').textContent = 'Copia de la N° ' + pad(o.numero) + ' lista para editar. Se numera al guardarla.';
+  }
+  if (d.borrar){
+    if (!await confirmar('¿Eliminar el borrador? No se puede deshacer.')) return;
+    try { if (DB) await DB.doc('cotizaciones/' + d.borrar).delete(); D.cots.delete(d.borrar); if (cur.id === d.borrar) cur = nuevaCot(); renderHist(); renderCot(); }
+    catch(err){ alertar('No se pudo eliminar: ' + errTxt(err)); }
+  }
+});
+
+/* ================= productos ================= */
+let pSel = null;
+function renderProductos(){
+  const q = $('pq').value.trim().toLowerCase(), f = $('pFil').value, dias = nz(C().costoDias);
+  let L = [...D.prods.entries()].map(([k, p]) => { const P = precioLista(p.costo, p.iva, 'particular', p.reglas), M = precioLista(p.costo, p.iva, 'mayorista', p.reglas); return {k, p, P, M, rP:rent(P.p, P.cb), rM:rent(M.p, M.cb), old:diasDesde(p.costoFecha) > dias}; });
+  if (q){ const w = q.split(/\s+/); L = L.filter(x => { const h = [x.p.codigo, x.p.color, x.p.descripcion, x.p.marca, x.p.modelo].join(' ').toLowerCase(); return w.every(t => h.includes(t)); }); }
+  if (f === 'viejo') L = L.filter(x => x.old);
+  if (f === 'regla') L = L.filter(x => x.p.reglas && (x.p.reglas.particular?.tipo || x.p.reglas.mayorista?.tipo));
+  if (f === 'bajo') L = L.filter(x => rentClass(x.rP) || rentClass(x.rM));
+  L.sort((a, b) => String(a.p.marca).localeCompare(String(b.p.marca)) || String(a.p.codigo).localeCompare(String(b.p.codigo), 'es', {numeric:true}));
+  $('pRes').textContent = `${L.length} de ${D.prods.size} productos.`;
+  const rg = (p, m) => p.reglas && p.reglas[m] && p.reglas[m].tipo ? ' <span class="tag g">' + (p.reglas[m].tipo === 'precio' ? 'fijo' : 'esp.') + '</span>' : '';
+  $('pTb').innerHTML = L.length ? L.map(x => `<tr data-p="${esc(x.k)}" class="${pSel === x.k ? 'sel' : ''}" style="cursor:pointer">
+    <td><strong>${esc(x.p.codigo)}</strong><br><span class="note">${esc(x.p.color || '')}</span></td>
+    <td>${esc(x.p.descripcion)}</td><td>${esc(x.p.marca || '—')}<br><span class="note">${esc(x.p.modelo || '')}</span></td>
+    <td class="n int">${money(x.p.costo)}</td><td>${fISO(x.p.costoFecha)}${x.old ? ' <span class="tag w">viejo</span>' : ''}</td>
+    <td class="n"><strong>${money(x.P.p)}</strong>${rg(x.p, 'particular')}</td><td class="n"><span class="tag ${rentClass(x.rP)}">${pct(x.rP)}</span></td>
+    <td class="n"><strong>${money(x.M.p)}</strong>${rg(x.p, 'mayorista')}</td><td class="n"><span class="tag ${rentClass(x.rM)}">${pct(x.rM)}</span></td></tr>` +
+    (pSel === x.k ? `<tr><td colspan="9">${editorProd(x)}</td></tr>` : '')).join('')
+    : `<tr><td colspan="9" class="note">${D.prods.size ? 'Sin resultados.' : 'La base está vacía. Se llena sola al importar proformas.'}</td></tr>`;
+}
+function editorProd(x){
+  const p = x.p, rgSel = m => { const r = (p.reglas || {})[m] || {}; return `<label>Regla ${m}<select data-pe="reglas.${m}.tipo"><option value="">General (${String(nz(C().precios[m])).replace('.', ',')} %)</option><option value="pct"${r.tipo === 'pct' ? ' selected' : ''}>% especial</option><option value="precio"${r.tipo === 'precio' ? ' selected' : ''}>Precio fijo</option></select></label><label>Valor (${r.tipo === 'precio' ? '$' : '%'})<input data-pe="reglas.${m}.valor" type="number" step="0.01" value="${esc(r.valor ?? '')}"${r.tipo ? '' : ' disabled'}></label>`; };
+  const H = (p.historial || []).slice().reverse();
+  return `<div class="ed">
+    <div class="grid">
+      <label>Descripción<input data-pe="descripcion" value="${esc(p.descripcion)}"></label>
+      <label>Marca<input data-pe="marca" value="${esc(p.marca || '')}"></label>
+      <label>Modelo<input data-pe="modelo" value="${esc(p.modelo || '')}"></label>
+      <label>Costo unitario neto ($)<input data-pe="costo" type="number" step="0.01" value="${esc(p.costo)}"></label>
+      <label>Fecha del costo<input data-pe="costoFecha" type="date" value="${esc(p.costoFecha || '')}"></label>
+      ${rgSel('particular')}${rgSel('mayorista')}
+    </div>
+    <div class="row" style="margin-top:10px"><button class="sm pri" data-pguardar="${esc(x.k)}">Guardar cambios</button><button class="sm" data-padd="${esc(x.k)}">Agregar a la cotización</button><button class="sm dan" data-pborrar="${esc(x.k)}">Eliminar producto</button></div>
+    <h3>Historial de costos y precios</h3>
+    <div class="scroll"><table><thead><tr><th>Fecha</th><th class="n">Costo</th><th class="n">Variación</th><th class="n">Particular</th><th class="n">Mayorista</th><th>Origen</th></tr></thead><tbody>
+    ${H.map((h, i) => { const prev = H[i + 1]; const v = prev ? (h.costo / prev.costo - 1) * 100 : NaN; return `<tr><td>${fISO(h.fecha)}</td><td class="n">${money(h.costo)}</td><td class="n">${isFinite(v) ? (v > 0 ? '+' : '') + pct(v) : '—'}</td><td class="n">${money(h.pp)}</td><td class="n">${money(h.pm)}</td><td class="note">${esc(h.proforma ? 'Proforma ' + h.proforma : (h.origen || 'manual'))}</td></tr>`; }).join('') || '<tr><td colspan="6" class="note">Sin registros.</td></tr>'}
+    </tbody></table></div></div>`;
+}
+['pq','pFil'].forEach(id => $(id).addEventListener('input', renderProductos));
+$('pTb').addEventListener('click', async e => {
+  const t = e.target, d = t.dataset;
+  if (d.pguardar){
+    const k = d.pguardar, p = clone(D.prods.get(k)), ed = t.closest('.ed');
+    const antes = p.costo;
+    ed.querySelectorAll('[data-pe]').forEach(i => { const v = i.type === 'number' ? num(i.value) : i.value; setP(p, i.dataset.pe, i.type === 'number' && !isFinite(v) ? '' : v); });
+    ['particular','mayorista'].forEach(m => { if (!p.reglas?.[m]?.tipo) delete (p.reglas || {})[m]; });
+    if (!(p.costo > 0)){ alertar('El costo tiene que ser mayor que cero.'); return; }
+    if (Math.abs(p.costo - antes) > 0.005){ if (!p.costoFecha || p.costoFecha < hoyISO()) p.costoFecha = hoyISO(); p.historial = (p.historial || []).concat([{fecha:p.costoFecha, costo:p.costo, origen:'carga manual', reg:new Date().toISOString()}]).slice(-60); }
+    const last = (p.historial || []).at(-1); if (last){ last.pp = precioLista(p.costo, p.iva, 'particular', p.reglas).p; last.pm = precioLista(p.costo, p.iva, 'mayorista', p.reglas).p; }
+    p.actualizado = new Date().toISOString();
+    try { if (DB) await guardar('productos/' + k, p); D.prods.set(k, p); renderProductos(); } catch(err){ alertar('No se pudo guardar: ' + errTxt(err)); }
+    return;
+  }
+  if (d.padd){ const p = D.prods.get(d.padd); if (!editable()){ alertar('La cotización abierta ya fue emitida. Empezá otra desde Cotizar.'); return; } const ex = cur.items.find(i => i.key === d.padd); if (ex) ex.cant = nz(ex.cant) + 1; else cur.items.push(itemDesdeProd(d.padd, p, 1)); location.hash = '#cotizar'; renderCot(); return; }
+  if (d.pborrar){ if (!await confirmar('¿Eliminar este producto de la base? Las cotizaciones ya emitidas no cambian.')) return; try { if (DB) await DB.doc('productos/' + d.pborrar).delete(); D.prods.delete(d.pborrar); pSel = null; renderProductos(); } catch(err){ alertar('No se pudo eliminar: ' + errTxt(err)); } return; }
+  if (t.closest('.ed')) return;
+  const tr = t.closest('tr[data-p]'); if (tr){ pSel = pSel === tr.dataset.p ? null : tr.dataset.p; renderProductos(); }
+});
+$('pTb').addEventListener('change', e => { const s = e.target; if (s.dataset.pe && s.dataset.pe.endsWith('.tipo')){ const v = s.closest('label').nextElementSibling.querySelector('input'); v.disabled = !s.value; } });
+$('pNuevo').onclick = async () => {
+  const r = await formDlg('Producto a mano', [['codigo','Código'],['color','Color'],['descripcion','Descripción'],['marca','Marca'],['modelo','Modelo'],['costo','Costo unitario neto ($)','number'],['costoFecha','Fecha del costo','date']], {costoFecha:hoyISO()});
+  if (!r) return;
+  if (!r.codigo || !(num(r.costo) > 0) || !r.descripcion){ alertar('Código, descripción y costo son obligatorios.'); return; }
+  const k = keyOf(r.codigo, r.color);
+  if (D.prods.has(k)){ alertar('Ese código y color ya están en la base. Editalo desde la lista.'); return; }
+  const p = {codigo:r.codigo.trim(), color:r.color.trim(), descripcion:r.descripcion.trim(), marca:r.marca.trim(), modelo:r.modelo.trim(), costo:r2(num(r.costo)), iva:21, costoFecha:r.costoFecha || hoyISO(), reglas:{}, creado:new Date().toISOString(), actualizado:new Date().toISOString()};
+  p.historial = [{fecha:p.costoFecha, costo:p.costo, origen:'carga manual', pp:precioLista(p.costo, 21, 'particular', {}).p, pm:precioLista(p.costo, 21, 'mayorista', {}).p}];
+  try { if (DB) await guardar('productos/' + k, p); D.prods.set(k, p); pSel = k; renderProductos(); } catch(err){ alertar('No se pudo guardar: ' + errTxt(err)); }
+};
+$('pXls').onclick = async () => {
+  if (!window.XLSX){ alertar('No se cargó el generador de Excel.'); return; }
+  const rows = m => [...D.prods.values()].sort((a, b) => String(a.codigo).localeCompare(String(b.codigo), 'es', {numeric:true})).map(p => { const P = precioLista(p.costo, p.iva, m, p.reglas); return {'Código':p.codigo, 'Color':p.color || '', 'Descripción':p.descripcion, 'Marca':p.marca || '', 'Modelo':p.modelo || '', 'Costo neto':p.costo, 'Costo base':r2(P.cb), 'Precio de venta':P.p, 'Regla':P.regla, ['Rentabilidad % (' + rentLbl() + ')']:r2(rent(P.p, P.cb)), 'Fecha del costo':fISO(p.costoFecha)}; });
+  const hist = []; [...D.prods.values()].forEach(p => (p.historial || []).forEach(h => hist.push({'Código':p.codigo, 'Color':p.color || '', 'Fecha':fISO(h.fecha), 'Costo':h.costo, 'Precio particular':h.pp ?? '', 'Precio mayorista':h.pm ?? '', 'Origen':h.proforma ? 'Proforma ' + h.proforma : (h.origen || '')})));
+  const wb = XLSX.utils.book_new();
+  [['Particular', rows('particular')], ['Mayorista', rows('mayorista')], ['Historial', hist]].forEach(([n, r]) => { const ws = XLSX.utils.json_to_sheet(r.length ? r : [{'Sin datos':''}]); ws['!cols'] = Object.keys(r[0] || {a:1}).map(k => ({wch:Math.max(10, Math.min(48, k.length + 4, ...r.map(x => String(x[k]).length + 2)))})); XLSX.utils.book_append_sheet(wb, ws, n); });
+  const buf = XLSX.write(wb, {bookType:'xlsx', type:'array'});
+  await bajar('Listas de precios AGROCRISTAL ' + hoyISO() + '.xlsx', new Blob([buf]));
+};
+async function bajar(fn, data){
+  if (!DL){ alertar('Para descargar archivos abrí la página en claude.ai.'); return false; }
+  try { await DL.save({filename:fn, data}); return true; } catch(e){ if (e && e.code !== 'declined') alertar('No se pudo descargar: ' + errTxt(e)); return false; }
+}
+
+/* ================= ajustes ================= */
+let ajTimer = null;
+function renderAjustes(){
+  document.querySelectorAll('[data-c]').forEach(el => { if (document.activeElement === el) return; const v = getP(C(), el.dataset.c); el.value = v ?? ''; });
+  cargarLogo(C().empresa.logoId);
+  const cb = 100000, P = precioLista(cb, 21, 'particular'), M = precioLista(cb, 21, 'mayorista');
+  $('ejemplo').textContent = `Ejemplo con un costo neto de ${money(cb)}: particular ${money(P.p)} (${pct(rent(P.p, P.cb))} de ${rentLbl()}), mayorista ${money(M.p)} (${pct(rent(M.p, M.cb))}).` + (C().precios.ivaCosto === 'si' ? ' El costo base incluye el IVA de la proforma.' : '');
+}
+document.querySelectorAll('[data-c]').forEach(el => el.addEventListener('input', () => {
+  const v = el.type === 'number' ? num(el.value) : el.value;
+  setP(D.cfg, el.dataset.c, el.type === 'number' ? (isFinite(v) ? v : '') : v);
+  renderAjustes(); renderCot(); renderProductos();
+  clearTimeout(ajTimer); $('ajEst').textContent = 'Guardando…';
+  ajTimer = setTimeout(async () => { try { if (DB) await guardar('config/general', clone(D.cfg)); $('ajEst').textContent = DB ? 'Ajustes guardados.' : 'Sin base: no se guardó.'; } catch(e){ $('ajEst').textContent = 'No se pudo guardar: ' + errTxt(e); } }, 700);
+}));
+$('numUlt').addEventListener('change', async e => { const n = Math.max(0, parseInt(e.target.value, 10) || 0); try { if (DB) await guardar('config/numeracion', {ultimo:n}); D.ultimo = n; $('ajEst').textContent = 'La próxima cotización será la N° ' + pad(Math.max(n, ...[...D.cots.values()].map(c => c.numero || 0)) + 1) + '.'; } catch(err){ $('ajEst').textContent = 'No se pudo guardar: ' + errTxt(err); } });
+$('logoBtn').onclick = () => $('logoIn').click();
+$('logoIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (!ASSETS){ alertar('Subir archivos solo funciona con la página abierta en claude.ai.'); return; }
+  try { const u = await ASSETS.upload(f, {type:f.type || 'image/png'}); D.cfg.empresa.logoId = u.id; logoCache.id = null; await guardar('config/general', clone(D.cfg)); renderAjustes(); $('ajEst').textContent = 'Logo actualizado.'; }
+  catch(err){ alertar('No se pudo subir el logo: ' + (err.message || err.code)); }
+});
+$('logoDef').onclick = async () => { D.cfg.empresa.logoId = ''; try { if (DB) await guardar('config/general', clone(D.cfg)); } catch(e){} renderAjustes(); };
+$('bkDl').onclick = async () => {
+  const data = {tipo:'agrocristal-cotizaciones', version:1, fecha:new Date().toISOString(), config:D.cfg, numeracion:{ultimo:D.ultimo},
+    productos:Object.fromEntries(D.prods), cotizaciones:Object.fromEntries(D.cots), clientes:Object.fromEntries(D.clis)};
+  if (DB){ try { const s = await DB.collection('proformas').get(); data.proformas = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); } catch(e){} }
+  if (await bajar('Copia AGROCRISTAL cotizaciones ' + hoyISO() + '.json', JSON.stringify(data, null, 1))) $('bkEst').textContent = 'Copia descargada.';
+};
+$('bkUpBtn').onclick = () => $('bkIn').click();
+$('bkIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let d; try { d = JSON.parse(await f.text()); } catch(err){ alertar('El archivo no es una copia válida.'); return; }
+  if (d.tipo !== 'agrocristal-cotizaciones'){ alertar('El archivo no es una copia de este sistema.'); return; }
+  const n = k => Object.keys(d[k] || {}).length;
+  if (!await confirmar(`Restaurar la copia del ${fISO(String(d.fecha).slice(0, 10))}: ${n('productos')} productos, ${n('cotizaciones')} cotizaciones, ${n('clientes')} clientes y los ajustes.\n\nLos registros con el mismo código o número se reemplazan; los demás se conservan.`)) return;
+  if (!DB){ alertar('Sin base de datos no se puede restaurar.'); return; }
+  let ok = 0, err = 0;
+  const put = async (p, v) => { try { await guardar(p, v); ok++; } catch(x){ err++; } };
+  if (d.config) await put('config/general', d.config);
+  if (d.numeracion) await put('config/numeracion', d.numeracion);
+  for (const c of ['productos','cotizaciones','clientes','proformas']) for (const [k, v] of Object.entries(d[c] || {})) await put(c + '/' + k, v);
+  $('bkEst').textContent = `Restauración terminada: ${ok} registros${err ? ', ' + err + ' con error' : ''}.`;
+});
+
+/* ================= diálogos ================= */
+function confirmar(txt){
+  return new Promise(res => {
+    $('dlgIn').innerHTML = `<p style="white-space:pre-line;margin-top:0">${esc(txt)}</p><div class="row"><button class="pri" data-r="1">Aceptar</button><button data-r="0">Cancelar</button></div>`;
+    const h = e => { const r = e.target.dataset.r; if (r == null) return; $('dlg').removeEventListener('click', h); $('dlg').close(); res(r === '1'); };
+    $('dlg').addEventListener('click', h); $('dlg').onclose = () => { $('dlg').removeEventListener('click', h); res(false); }; $('dlg').showModal();
+  });
+}
+function alertar(txt){ $('dlgIn').innerHTML = `<p style="white-space:pre-line;margin-top:0">${esc(txt)}</p><button class="pri" data-close>Entendido</button>`; $('dlg').onclose = null; $('dlg').showModal(); }
+function formDlg(title, fields, init = {}){
+  return new Promise(res => {
+    $('dlgIn').innerHTML = `<h2 style="margin-bottom:12px">${esc(title)}</h2><form id="fd" class="grid">${fields.map(([k, l, t]) => t === 'checkbox' ? `<label class="chk" style="grid-column:1/-1"><input name="${k}" type="checkbox"${init[k] ? ' checked' : ''}>${esc(l)}</label>` : `<label>${esc(l)}<input name="${k}" type="${t || 'text'}" ${t === 'number' ? 'step="0.01" inputmode="decimal"' : ''} value="${esc(init[k] ?? '')}"></label>`).join('')}</form><div class="row" style="margin-top:12px"><button class="pri" data-ok>Guardar</button><button data-close>Cancelar</button></div>`;
+    let done = false;
+    const h = e => { if (e.target.dataset.ok != null){ done = true; const o = Object.fromEntries(new FormData($('fd'))); $('dlg').removeEventListener('click', h); $('dlg').close(); res(o); } };
+    $('dlg').addEventListener('click', h); $('dlg').onclose = () => { $('dlg').removeEventListener('click', h); if (!done) res(null); }; $('dlg').showModal();
+  });
+}
+
+/* ================= cristal a mano ================= */
+$('manual').onclick = async () => {
+  if (!editable()) return;
+  const r = await formDlg('Cristal a mano', [['codigo','Código (opcional)'],['descripcion','Descripción'],['color','Color'],['marca','Marca'],['modelo','Modelo'],['cant','Cantidad','number'],['costo','Costo unitario neto ($, opcional)','number'],['precio','Precio de venta unitario ($, opcional si cargás costo)','number'],['guardar','Guardar también en la base de productos (necesita código y costo)','checkbox']], {cant:1});
+  if (!r) return;
+  const costo = num(r.costo), precio = num(r.precio), cant = num(r.cant);
+  if (!r.descripcion.trim()){ alertar('La descripción es obligatoria.'); return; }
+  if (!(cant > 0)){ alertar('La cantidad tiene que ser mayor que cero.'); return; }
+  if (!(costo > 0) && !(precio > 0)){ alertar('Cargá el costo, el precio de venta o los dos.'); return; }
+  const cod = r.codigo.trim(), color = r.color.trim();
+  let key = cod ? keyOf(cod, color) : 'manual-' + uid();
+  if (r.guardar && cod && costo > 0){
+    if (D.prods.has(key) && !await confirmar('Ese código y color ya están en la base. ¿Actualizar su costo con este valor?')) return;
+    const prev = D.prods.get(key);
+    const p = prev ? clone(prev) : {codigo:cod, color, reglas:{}, historial:[], creado:new Date().toISOString()};
+    Object.assign(p, {descripcion:r.descripcion.trim(), marca:r.marca.trim() || p.marca || '', modelo:r.modelo.trim() || p.modelo || '', costo:r2(costo), iva:p.iva ?? 21, costoFecha:hoyISO(), actualizado:new Date().toISOString()});
+    p.historial = (p.historial || []).concat([{fecha:hoyISO(), costo:p.costo, origen:'carga manual', pp:precioLista(p.costo, p.iva, 'particular', p.reglas).p, pm:precioLista(p.costo, p.iva, 'mayorista', p.reglas).p}]).slice(-60);
+    try { if (DB) await guardar('productos/' + key, p); D.prods.set(key, p); renderProductos(); } catch(e){ alertar('No se pudo guardar en la base: ' + errTxt(e)); }
+  } else if (r.guardar){ alertar('Para guardarlo en la base hacen falta código y costo. Se agregó solo a esta cotización.'); }
+  cur.items.push({key, codigo:cod, color, desc:r.descripcion.trim(), marca:r.marca.trim(), modelo:r.modelo.trim(), cant,
+    costoNeto:costo > 0 ? r2(costo) : 0, iva:21, costoFecha:hoyISO(), precioManual:precio > 0 ? precio : '', dto:'', origen:'manual', manual:true});
+  renderItems();
+};
+
+/* ================= app de escritorio ================= */
+const ICON = 'data:image/png;base64,__ICON__';
+(async () => {
+  let dk = null; try { dk = window.claude ? await window.claude.use('desktop') : null; } catch(e){ dk = null; }
+  if (!dk) return;
+  if (dk.app && dk.app.dock){ dk.app.dock.setIcon(ICON).catch(() => {}); return; }
+  const b = $('instalar');
+  const offer = st => {
+    if (st === 'opened' || st === 'cancelled') return;
+    const open = st === 'installed' && dk.install.open;
+    if (open || st === 'available'){ b.classList.remove('hide'); b.textContent = open ? 'Abrir app' : 'Instalar app'; b.onclick = () => dk.install[open ? 'open' : 'request']().then(offer, () => {}); }
+    else b.classList.add('hide');
+  };
+  try { offer(await dk.install.state()); } catch(e){}
+})();
+
+/* ================= navegación ================= */
+const VIEWS = ['cotizar','historial','productos','ajustes'];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cotizar';
+  VIEWS.forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
+  document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+function renderAll(){ renderAjustes(); renderCot(); renderHist(); renderProductos(); }
+cur.pago = DEF.pago.particular;
+route(); renderAll();
+}
+</script>
+</body>
+</html>

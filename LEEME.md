@@ -17,6 +17,7 @@ docs/                       ← ESTA es la carpeta que se publica
 herramientas/
   verificar_publicacion.py   control previo a publicar
 redes/                       piezas de Instagram y Facebook (no se publica en el sitio; ver redes/LEEME.md)
+cotizador/                   sistema interno de cotizaciones (no se publica en el sitio; ver cotizador/LEEME.md)
 ```
 
 ## 1. Cómo verlo y probarlo
