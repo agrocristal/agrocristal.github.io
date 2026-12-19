@@ -16,6 +16,7 @@ docs/                       ← ESTA es la carpeta que se publica
   assets/fuentes/            tipografía Barlow (licencia libre OFL incluida)
 herramientas/
   verificar_publicacion.py   control previo a publicar
+redes/                       piezas de Instagram y Facebook (no se publica en el sitio; ver redes/LEEME.md)
 ```
 
 ## 1. Cómo verlo y probarlo

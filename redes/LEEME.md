@@ -1,0 +1,35 @@
+# AGROCRISTAL — Redes sociales
+
+Piezas para Instagram (@agro.cristal1) y Facebook. Esta carpeta **no se publica en el sitio**, porque GitHub Pages sirve solo `docs/`. Igual el repositorio es público: acá no va nada con precios, proveedor, teléfono ni dirección web.
+
+## Reglas de todas las piezas
+- Siempre "cristales", nunca "vidrio".
+- Sin precios, sin nombrar al proveedor y sin prometer stock.
+- Sin teléfono ni web, porque van a cambiar. El contacto es "Cotizá por WhatsApp".
+- Al nombrar marcas, aclarar en el texto de la publicación: "Cristales compatibles: no somos concesionarios oficiales de las marcas."
+- Colores: carbón `#0c100b`, lima `#86d508`, blanco. Tipografía Barlow / Barlow Semi Condensed, la misma del sitio.
+
+## Contenido
+- `tanda2/publicaciones/`: publicaciones 05 a 12 (1080×1350).
+  - 05 Marcas · 06 Búsqueda por foto · 07 Particulares y mayoristas · 08 Formas de pago · 09 Embalaje · 10 Tipos de cristales · 11 Por qué elegirnos · 12 Parabrisas para camiones.
+- `tanda2/destacados/`: tapas de destacados (1080×1920): Catálogo · Cómo cotizar · Envíos · Preguntas · Entregas.
+- `tanda2/textos-para-publicar.txt`: textos y hashtags de las publicaciones 01 a 12, más el orden sugerido.
+- `productos/`: publicaciones por producto, una por código.
+  - `liebherr-kr-60715.jpg`: parabrisas del conductor Liebherr KR, código 60715.
+- `fondos/`: fotos reales para usar de fondo, de Pexels (licencia gratuita para uso comercial).
+  - `obra-pexels-38520038.png`: obra en construcción, para grúas y maquinaria vial.
+- `herramientas/`: los scripts en Python (cairo + Pillow + OpenCV + rembg) que generaron las piezas. Las rutas están escritas para el entorno donde se armaron.
+
+La primera tanda (publicaciones 01 a 04, foto de perfil y portada de Facebook, en `agrocristal-redes-v2.zip`) se entregó antes y no está en esta carpeta.
+
+## Formato de publicación por producto
+1. Nico manda la foto de la máquina y el código.
+2. Se verifica el código en `docs/data/catalogo.js` para sacar el tipo de cristal y el modelo.
+3. La máquina se recorta y se monta sobre un fondo real del lugar donde trabaja: el campo para las agrícolas, una obra para las grúas y las viales. Se ajustan la luz y la sombra, sin inventar nada de la máquina.
+4. Se borran nombres, teléfonos, webs y patentes de otras empresas que aparezcan en la foto.
+5. Diseño de la pieza:
+   - Sello AGROCRISTAL arriba.
+   - Etiqueta lima con el tipo de cristal y el código, unida con una línea al cristal, que va marcado con punteado.
+   - Categoría, título "PARABRISAS PARA" y "MARCA MODELO" en cursiva.
+   - Pastillas: Código · Fabricación nacional · Envíos a todo el país.
+   - "Consultá disponibilidad y precio" y el botón "Cotizá por WhatsApp".
