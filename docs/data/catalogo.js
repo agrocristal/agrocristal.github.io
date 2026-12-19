@@ -6,6 +6,13 @@ window.AGROCRISTAL_CATALOGO = {
  "version": "4b419a1f",
  "marcas": [
  {
+  "id": "agco",
+  "nombre": "AGCO",
+  "logo": "assets/marcas/agco.webp",
+  "fondoLogo": "claro",
+  "orden": 26
+ },
+ {
   "id": "agrinar",
   "nombre": "AGRINAR",
   "logo": "assets/marcas/agrinar.webp",
@@ -7106,6 +7113,376 @@ window.AGROCRISTAL_CATALOGO = {
    "archivo": "cr-116176a7a3f6.webp",
    "ancho": 640,
    "alto": 475
+  }
+ },
+ {
+  "id": "agco-60020-verde",
+  "marca": "agco",
+  "codigo": "60020",
+  "tipo": "Ventanas",
+  "descripcion": "Custodia derecha con banda cerámica - AGCO TRACTOR LINEA 600",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "693 × 856 mm",
+  "imagen": {
+   "archivo": "cr-cbb71a9c4e77.webp",
+   "ancho": 640,
+   "alto": 503
+  }
+ },
+ {
+  "id": "agco-60021-verde",
+  "marca": "agco",
+  "codigo": "60021",
+  "tipo": "Ventanas",
+  "descripcion": "Custodia izquierda con banda cerámica - AGCO TRACTOR LINEA 600",
+  "color": "Verde",
+  "agujeros": "3",
+  "medidas": "693 × 856 mm",
+  "imagen": {
+   "archivo": "cr-b79ed767870b.webp",
+   "ancho": 627,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60022-verde",
+  "marca": "agco",
+  "codigo": "60022",
+  "tipo": "Puertas",
+  "descripcion": "Puerta derecha - CABINA AGCO",
+  "color": "Verde",
+  "medidas": "1072 × 1501 mm",
+  "imagen": {
+   "archivo": "cr-815d6df2522b.webp",
+   "ancho": 333,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60023-verde",
+  "marca": "agco",
+  "codigo": "60023",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda con banda cerámica - AGCO TRACTOR LINEA 600",
+  "color": "Verde",
+  "agujeros": "2",
+  "medidas": "1068 × 1495 mm",
+  "imagen": {
+   "archivo": "cr-55ed1157a060.webp",
+   "ancho": 610,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60025-verde",
+  "marca": "agco",
+  "codigo": "60025",
+  "tipo": "Mirasurcos",
+  "descripcion": "Mirasurco izquierdo con banda cerámica - AGCO",
+  "color": "Verde",
+  "medidas": "420 × 600 mm",
+  "imagen": {
+   "archivo": "cr-72ea0602af5e.webp",
+   "ancho": 629,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60084-verde",
+  "marca": "agco",
+  "codigo": "60084",
+  "tipo": "Puertas",
+  "descripcion": "Puerta con banda cerámica - AGCO",
+  "color": "Verde",
+  "agujeros": "7",
+  "medidas": "836 × 1473 mm",
+  "imagen": {
+   "archivo": "cr-f5637f8e1f4c.webp",
+   "ancho": 533,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60120-verde",
+  "marca": "agco",
+  "codigo": "60120",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral fija - AGCO",
+  "color": "Verde",
+  "agujeros": "2",
+  "medidas": "750 × 435 mm",
+  "imagen": {
+   "archivo": "cr-8e1649aca16f.webp",
+   "ancho": 637,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60314-verde",
+  "marca": "agco",
+  "codigo": "60314",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta superior trasera - CABINA AGCO",
+  "color": "Verde",
+  "agujeros": "8",
+  "medidas": "860 × 864 mm",
+  "imagen": {
+   "archivo": "cr-f2b8958dbb06.webp",
+   "ancho": 519,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60315-verde",
+  "marca": "agco",
+  "codigo": "60315",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta fija - AGCO TRACTOR LINEA 600",
+  "color": "Verde",
+  "medidas": "577 × 211 mm",
+  "imagen": {
+   "archivo": "cr-9c14bfa11a60.webp",
+   "ancho": 640,
+   "alto": 463
+  }
+ },
+ {
+  "id": "agco-60318-verde",
+  "marca": "agco",
+  "codigo": "60318",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - CABINA AGCO",
+  "color": "Verde",
+  "medidas": "1282 × 902 mm",
+  "imagen": {
+   "archivo": "cr-3eec0f08ae77.webp",
+   "ancho": 604,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60321-verde",
+  "marca": "agco",
+  "codigo": "60321",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta con banda cerámica - AGCO TRACTOR LINEA 600",
+  "color": "Verde",
+  "agujeros": "6",
+  "medidas": "860 × 864 mm",
+  "imagen": {
+   "archivo": "cr-79fc55e6d13c.webp",
+   "ancho": 640,
+   "alto": 486
+  }
+ },
+ {
+  "id": "agco-60431-verde",
+  "marca": "agco",
+  "codigo": "60431",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - AGCO",
+  "color": "Verde",
+  "agujeros": "6",
+  "medidas": "923 × 776 mm",
+  "imagen": {
+   "archivo": "cr-daff9b490f4c.webp",
+   "ancho": 640,
+   "alto": 502
+  }
+ },
+ {
+  "id": "agco-60506-gris",
+  "marca": "agco",
+  "codigo": "60506",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas templado - AGCO ALLIS 6-125",
+  "color": "Gris",
+  "agujeros": "5",
+  "medidas": "1184 × 735 mm",
+  "imagen": {
+   "archivo": "cr-b01bf475aebc.webp",
+   "ancho": 532,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60507-gris",
+  "marca": "agco",
+  "codigo": "60507",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral superior - AGCO ALLIS 6-125",
+  "color": "Gris",
+  "agujeros": "6",
+  "medidas": "843 × 719 mm",
+  "imagen": {
+   "archivo": "cr-6a4a5feceb54.webp",
+   "ancho": 473,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60511-gris",
+  "marca": "agco",
+  "codigo": "60511",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral inferior - AGCO ALLIS 6-125",
+  "color": "Gris",
+  "agujeros": "5",
+  "medidas": "871 × 670 mm",
+  "imagen": {
+   "archivo": "cr-a080f2bb51e4.webp",
+   "ancho": 580,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60512-gris",
+  "marca": "agco",
+  "codigo": "60512",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral inferior - AGCO ALLIS 6-125",
+  "color": "Gris",
+  "agujeros": "3",
+  "medidas": "875 × 673 mm",
+  "imagen": {
+   "archivo": "cr-054c2d6bb296.webp",
+   "ancho": 480,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60563-gris",
+  "marca": "agco",
+  "codigo": "60563",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - AGCO",
+  "color": "Gris",
+  "agujeros": "6",
+  "medidas": "823 × 750 mm",
+  "imagen": {
+   "archivo": "cr-eda130a6442c.webp",
+   "ancho": 638,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-60582-gris",
+  "marca": "agco",
+  "codigo": "60582",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral inferior - AGCO",
+  "color": "Gris",
+  "agujeros": "5",
+  "medidas": "825 × 683 mm",
+  "imagen": {
+   "archivo": "cr-f74921c9fd9c.webp",
+   "ancho": 640,
+   "alto": 513
+  }
+ },
+ {
+  "id": "agco-60586-verde",
+  "marca": "agco",
+  "codigo": "60586",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral - DEUTZ AGCO 6.125",
+  "color": "Verde",
+  "agujeros": "6",
+  "medidas": "796 × 824 mm",
+  "imagen": {
+   "archivo": "cr-cc1b018a7c83.webp",
+   "ancho": 583,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-62329-gris",
+  "marca": "agco",
+  "codigo": "62329",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta - AGCO ALLIS 6-125",
+  "color": "Gris",
+  "agujeros": "4",
+  "medidas": "1164 × 589 mm",
+  "imagen": {
+   "archivo": "cr-048bfdf54c89.webp",
+   "ancho": 640,
+   "alto": 498
+  }
+ },
+ {
+  "id": "agco-62330-gris",
+  "marca": "agco",
+  "codigo": "62330",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta - AGCO ALLIS 6-135",
+  "color": "Gris",
+  "agujeros": "4",
+  "medidas": "1425 × 752 mm",
+  "imagen": {
+   "archivo": "cr-90fa92d74c8d.webp",
+   "ancho": 640,
+   "alto": 480
+  }
+ },
+ {
+  "id": "agco-62403-gris",
+  "marca": "agco",
+  "codigo": "62403",
+  "tipo": "Ventanas",
+  "descripcion": "Lateral - AGCO ALLIS 6-125",
+  "color": "Gris",
+  "medidas": "675 × 149 mm",
+  "imagen": {
+   "archivo": "cr-8650718651df.webp",
+   "ancho": 640,
+   "alto": 433
+  }
+ },
+ {
+  "id": "agco-62472-verde",
+  "marca": "agco",
+  "codigo": "62472",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta con banda cerámica - AGCO",
+  "color": "Verde",
+  "agujeros": "6",
+  "medidas": "773 × 857 mm",
+  "imagen": {
+   "archivo": "cr-178f87409ae9.webp",
+   "ancho": 601,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-62513-verde",
+  "marca": "agco",
+  "codigo": "62513",
+  "tipo": "Puertas",
+  "descripcion": "Puerta con banda cerámica - AGCO",
+  "color": "Verde",
+  "agujeros": "7",
+  "medidas": "836 × 1473 mm",
+  "imagen": {
+   "archivo": "cr-a7764b9bed82.webp",
+   "ancho": 533,
+   "alto": 520
+  }
+ },
+ {
+  "id": "agco-62583-gris",
+  "marca": "agco",
+  "codigo": "62583",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral móvil - AGCO ALLIS 6-125",
+  "color": "Gris",
+  "agujeros": "3",
+  "medidas": "538 × 696 mm",
+  "imagen": {
+   "archivo": "cr-bc9167db4475.webp",
+   "ancho": 570,
+   "alto": 520
   }
  }
 ]
