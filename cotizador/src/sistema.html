@@ -144,7 +144,7 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
 <div class="card">
   <div class="row between"><h2>Cristales y precios</h2><span class="note" id="regla"></span></div>
   <div class="scroll" style="margin-top:8px"><table id="it">
-    <thead><tr><th>Código</th><th>Descripción</th><th class="n">Cant.</th><th class="n">Costo</th><th class="n">Precio lista</th><th class="n">Precio a mano</th><th class="n">Desc. %</th><th class="n">Subtotal</th><th class="n">Rentab.</th><th></th></tr></thead>
+    <thead><tr><th>Código</th><th>Descripción</th><th class="n">Cant.</th><th class="n">Costo</th><th class="n">Margen %</th><th class="n">Precio</th><th class="n">Precio a mano</th><th class="n">Desc. %</th><th class="n">Subtotal</th><th class="n">Rentab.</th><th></th></tr></thead>
     <tbody id="itTb"></tbody>
   </table></div>
   <div class="row" style="margin-top:10px"><button id="addEx" class="sm">+ Concepto (embalaje, flete, otro)</button></div>
@@ -529,12 +529,19 @@ const editable = () => cur.estado === 'Borrador';
 function lineCalc(it, mod){
   const prod = D.prods.get(it.key);
   const reglas = it.reglasSnap || (prod && prod.reglas);
-  const pl = editable() ? precioLista(it.costoNeto, it.iva, mod, reglas) : {p:it.precioLista, cb:it.costoUnit, regla:it.regla};
+  let pl = editable() ? precioLista(it.costoNeto, it.iva, mod, reglas) : {p:it.precioLista, cb:it.costoUnit, regla:it.regla};
+  if (editable() && isFinite(num(it.pctManual)) && pl.cb > 0) pl = {p:redondear(aplicarPct(pl.cb, num(it.pctManual))), cb:pl.cb, regla:'margen de esta cotización ' + String(num(it.pctManual)).replace('.', ',') + ' %'};
   const unit = isFinite(num(it.precioManual)) ? num(it.precioManual) : pl.p;
   const bruto = unit * nz(it.cant);
   const sub = bruto * (1 - nz(it.dto) / 100);
   const costo = pl.cb * nz(it.cant);
   return {pl, unit, bruto, sub, costo, rent:rent(nz(it.cant) ? sub / nz(it.cant) : unit, pl.cb)};
+}
+function pctAplicado(it, mod){
+  const prod = D.prods.get(it.key), rg = (it.reglasSnap || (prod && prod.reglas) || {})[mod];
+  if (rg && rg.tipo === 'precio') return {txt:'fijo', regla:true};
+  if (rg && rg.tipo === 'pct' && isFinite(num(rg.valor))) return {txt:String(num(rg.valor)).replace('.', ','), regla:true};
+  return {txt:String(nz(C().precios[mod])).replace('.', ','), regla:false};
 }
 function totales(c = cur){
   const L = c.items.map(it => lineCalc(it, c.modalidad));
@@ -610,7 +617,10 @@ function renderItems(){
       <td><input class="d" data-i="${i}" data-k="desc" value="${esc(it.desc)}"${dis} aria-label="Descripción"></td>
       <td class="n"><input class="q" type="number" min="1" inputmode="numeric" data-i="${i}" data-k="cant" value="${esc(it.cant)}"${dis} aria-label="Cantidad"></td>
       <td class="n int">${money(l.pl.cb)}</td>
-      <td class="n" title="${esc(l.pl.regla)}">${money(l.pl.p)}</td>
+      <td class="n">${(() => { const pa = pctAplicado(it, cur.modalidad), enBase = D.prods.has(it.key);
+        return `<input class="pc" type="number" step="0.5" inputmode="decimal" data-i="${i}" data-k="pctManual" value="${esc(it.pctManual ?? '')}" placeholder="${esc(pa.txt)}"${dis || (it.costoNeto > 0 ? '' : ' disabled')} aria-label="Margen % de este código" title="Vacío: usa ${pa.regla ? 'la regla del producto' : 'el % general'} (${esc(pa.txt)})">`
+          + (ed && enBase && it.costoNeto > 0 ? `<br><button class="sm" data-fijar="${i}" title="Guardar este % como regla del producto para la lista ${cur.modalidad}" style="min-height:28px;padding:2px 8px;margin-top:3px">${pa.regla ? 'Regla ✓' : 'Fijar'}</button>` : ''); })()}</td>
+      <td class="n" data-pl="${i}" title="${esc(l.pl.regla)}">${money(l.pl.p)}</td>
       <td class="n"><input class="p" type="number" step="0.01" inputmode="decimal" data-i="${i}" data-k="precioManual" value="${esc(it.precioManual ?? '')}" placeholder="—"${dis} aria-label="Precio a mano"></td>
       <td class="n"><input class="pc" type="number" step="0.5" min="0" inputmode="decimal" data-i="${i}" data-k="dto" value="${esc(it.dto ?? '')}" placeholder="0"${dis} aria-label="Descuento %"></td>
       <td class="n" data-sub="${i}"><strong>${money(l.sub)}</strong></td>
@@ -620,11 +630,11 @@ function renderItems(){
       <td class="note">Concepto</td>
       <td><input class="d" data-j="${j}" data-k="desc" value="${esc(x.desc)}" placeholder="Embalaje, flete…"${dis} aria-label="Concepto"></td>
       <td class="n"><input class="q" type="number" min="1" data-j="${j}" data-k="cant" value="${esc(x.cant)}"${dis} aria-label="Cantidad"></td>
-      <td class="n"><input class="p" type="number" step="0.01" data-j="${j}" data-k="costo" value="${esc(x.costo ?? '')}" placeholder="Costo"${dis} aria-label="Costo del concepto"></td><td></td>
+      <td class="n"><input class="p" type="number" step="0.01" data-j="${j}" data-k="costo" value="${esc(x.costo ?? '')}" placeholder="Costo"${dis} aria-label="Costo del concepto"></td><td></td><td></td>
       <td class="n"><input class="p" type="number" step="0.01" data-j="${j}" data-k="precio" value="${esc(x.precio ?? '')}" placeholder="Precio"${dis} aria-label="Precio del concepto"></td><td></td>
       <td class="n" data-subx="${j}">${money(nz(x.precio) * (nz(x.cant) || 1))}</td><td></td>
       <td>${ed ? `<button class="sm" data-delx="${j}" aria-label="Quitar">×</button>` : ''}</td></tr>`).join('')
-    : '<tr><td colspan="10" class="note">Importá una proforma o buscá productos de la base para empezar.</td></tr>';
+    : '<tr><td colspan="11" class="note">Importá una proforma o buscá productos de la base para empezar.</td></tr>';
   renderTot(T);
 }
 function renderTot(T){
@@ -642,15 +652,31 @@ $('itTb').addEventListener('input', e => {
   if (t.dataset.i != null){ const it = cur.items[+t.dataset.i]; it[k] = k === 'desc' ? t.value : t.value === '' ? '' : t.value; }
   else { cur.extras[+t.dataset.j][k] = t.value; }
   const T = totales();
-  T.L.forEach((l, i) => { const s = document.querySelector(`[data-sub="${i}"]`); if (s) s.innerHTML = '<strong>' + money(l.sub) + '</strong>'; const r = document.querySelector(`[data-rent="${i}"]`); if (r){ const rc = rentClass(l.rent); r.innerHTML = `<span class="tag ${rc}">${pct(l.rent)}</span>`; r.parentElement.className = rc === 'e' ? 'bad' : rc === 'w' ? 'low' : ''; } });
+  T.L.forEach((l, i) => { const pe = document.querySelector(`[data-pl="${i}"]`); if (pe){ pe.textContent = money(l.pl.p); pe.title = l.pl.regla; }
+    const s = document.querySelector(`[data-sub="${i}"]`); if (s) s.innerHTML = '<strong>' + money(l.sub) + '</strong>'; const r = document.querySelector(`[data-rent="${i}"]`); if (r){ const rc = rentClass(l.rent); r.innerHTML = `<span class="tag ${rc}">${pct(l.rent)}</span>`; r.parentElement.className = rc === 'e' ? 'bad' : rc === 'w' ? 'low' : ''; } });
   cur.extras.forEach((x, j) => { const s = document.querySelector(`[data-subx="${j}"]`); if (s) s.textContent = money(nz(x.precio) * (nz(x.cant) || 1)); });
   renderTot(T);
 });
 $('itTb').addEventListener('click', e => {
   const d = e.target.dataset; if (!editable()) return;
   if (d.del != null){ cur.items.splice(+d.del, 1); renderItems(); }
+  if (d.fijar != null) fijarRegla(+d.fijar);
   if (d.delx != null){ cur.extras.splice(+d.delx, 1); renderItems(); }
 });
+async function fijarRegla(i){
+  const it = cur.items[i], m = cur.modalidad, prod = D.prods.get(it.key); if (!prod) return;
+  const v = num(it.pctManual), actual = (prod.reglas || {})[m];
+  let msg, nueva;
+  if (isFinite(v)){ nueva = {tipo:'pct', valor:v}; msg = `¿Guardar ${String(v).replace('.', ',')} % como margen fijo de ${it.codigo} para la lista ${m}? Se va a usar en las próximas cotizaciones.`; }
+  else if (actual && actual.tipo){ nueva = null; msg = `${it.codigo} tiene una regla propia para la lista ${m} (${actual.tipo === 'precio' ? 'precio fijo ' + money(num(actual.valor)) : String(actual.valor).replace('.', ',') + ' %'}). ¿Quitarla y volver al % general?`; }
+  else { alertar('Escribí primero el margen % de este código y después tocá Fijar.'); return; }
+  if (!await confirmar(msg)) return;
+  const p = clone(prod); p.reglas = p.reglas || {};
+  if (nueva) p.reglas[m] = nueva; else delete p.reglas[m];
+  p.actualizado = new Date().toISOString();
+  try { if (DB) await guardar('productos/' + it.key, p); D.prods.set(it.key, p); if (nueva) it.pctManual = ''; delete it.reglasSnap; renderItems(); renderProductos(); $('cEst').textContent = nueva ? `Margen de ${it.codigo} guardado para la lista ${m}.` : `Regla de ${it.codigo} quitada.`; }
+  catch(e){ alertar('No se pudo guardar: ' + errTxt(e)); }
+}
 $('addEx').onclick = () => { cur.extras.push({desc:'', cant:1, precio:'', costo:''}); renderItems(); };
 const bindC = (id, fn) => $(id).addEventListener('input', e => { if (!editable()) return; fn(e.target.value); });
 bindC('c_nombre', v => { cur.cliente.nombre = v; renderTot(); const cl = [...D.clis.values()].find(c => c.nombre === v); if (cl){ Object.assign(cur.cliente, {empresa:cl.empresa || '', cuit:cl.cuit || '', tel:cl.tel || '', email:cl.email || '', loc:cl.loc || ''}); renderCot(); } });
@@ -1061,7 +1087,7 @@ $('hTb').addEventListener('click', async e => {
     const o = clone(D.cots.get(d.dup));
     const act = await confirmar('¿Actualizar los costos con los de la base de productos?\n\nAceptar: usa los costos actuales. Cancelar: mantiene los costos de la cotización original.');
     cur = {...nuevaCot(), modalidad:o.modalidad, cliente:o.cliente, extras:o.extras, dtoGlobal:o.dtoGlobal, entrega:o.entrega, entregaTxt:o.entregaTxt, entregaManual:o.entregaManual, obs:o.obs, pago:o.pago, pagoManual:o.pagoManual,
-      items:o.items.map(it => { const p = D.prods.get(it.key); const n = {key:it.key, codigo:it.codigo, color:it.color, desc:it.desc, marca:it.marca, modelo:it.modelo, cant:it.cant, precioManual:it.precioManual, dto:it.dto, origen:'duplicado', costoNeto:it.costoNeto, iva:it.iva, costoFecha:it.costoFecha};
+      items:o.items.map(it => { const p = D.prods.get(it.key); const n = {key:it.key, codigo:it.codigo, color:it.color, desc:it.desc, marca:it.marca, modelo:it.modelo, cant:it.cant, precioManual:it.precioManual, pctManual:it.pctManual, dto:it.dto, origen:'duplicado', costoNeto:it.costoNeto, iva:it.iva, costoFecha:it.costoFecha};
         if (act && p) Object.assign(n, {costoNeto:p.costo, iva:p.iva, costoFecha:p.costoFecha}); else if (!act) n.reglasSnap = it.reglasSnap; return n; })};
     location.hash = '#cotizar'; renderCot(); $('cEst').textContent = 'Copia de la N° ' + pad(o.numero) + ' lista para editar. Se numera al guardarla.';
   }
