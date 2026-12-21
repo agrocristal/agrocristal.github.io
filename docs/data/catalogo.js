@@ -3491,7 +3491,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta izquierda VALTRA 07 BL77 - BL88",
   "color": "Gris",
-  "agujeros": "9"
+  "agujeros": "9",
+  "imagen": {
+   "archivo": "cr-140884083e39.webp",
+   "ancho": 588,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60479-gris",
@@ -3500,7 +3505,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "LATERAL VALTRA 07 - superior Puerta",
   "color": "Gris",
-  "agujeros": "1"
+  "agujeros": "1",
+  "imagen": {
+   "archivo": "cr-51aef25f100f.webp",
+   "ancho": 436,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60480-gris",
@@ -3509,7 +3519,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "LATERAL VALTRA 07 - inferior Puerta",
   "color": "Gris",
-  "agujeros": "1"
+  "agujeros": "1",
+  "imagen": {
+   "archivo": "cr-d827f3885d0a.webp",
+   "ancho": 436,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60482-gris",
@@ -3518,7 +3533,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "LATERAL VALTRA 06 - inferior Puerta",
   "color": "Gris",
-  "agujeros": "5"
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-b3b4f8b7956d.webp",
+   "ancho": 497,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60486-gris",
@@ -3527,7 +3547,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "LATERAL VALTRA 07 - inferior Puerta",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-cb800e7dce69.webp",
+   "ancho": 500,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60489-gris",
@@ -3536,7 +3561,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "LATERAL VALTRA 14 - superior Puerta",
   "color": "Gris",
-  "agujeros": "4"
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-b0d02f6e1050.webp",
+   "ancho": 485,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-62727-gris",
@@ -3545,7 +3575,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Fijo inferior Puerta VALTRA 850/950",
   "color": "Gris",
-  "agujeros": "5"
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-65b4b7ecec66.webp",
+   "ancho": 640,
+   "alto": 480
+  }
  },
  {
   "id": "valtra-60520-gris",
@@ -3553,7 +3588,12 @@ window.AGROCRISTAL_CATALOGO = {
   "codigo": "60520",
   "tipo": "Ventiletes",
   "descripcion": "Ventilete delantera derecha VALTRA 05 A-990",
-  "color": "Gris"
+  "color": "Gris",
+  "imagen": {
+   "archivo": "cr-855f0e304037.webp",
+   "ancho": 572,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60519-gris",
@@ -3561,7 +3601,12 @@ window.AGROCRISTAL_CATALOGO = {
   "codigo": "60519",
   "tipo": "Ventiletes",
   "descripcion": "Ventilete delantera izquierda VALTRA 05 A-990",
-  "color": "Gris"
+  "color": "Gris",
+  "imagen": {
+   "archivo": "cr-9b77b42ef64d.webp",
+   "ancho": 546,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60573-gris",
@@ -3574,6 +3619,11 @@ window.AGROCRISTAL_CATALOGO = {
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T023624"
+  },
+  "imagen": {
+   "archivo": "cr-591b5abc6b09.webp",
+   "ancho": 640,
+   "alto": 516
   }
  },
  {
@@ -3583,7 +3633,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado VALTRA A-750F",
   "color": "Gris",
-  "agujeros": "4"
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-29438326d02b.webp",
+   "ancho": 640,
+   "alto": 432
+  }
  },
  {
   "id": "valtra-60488-gris",
@@ -3592,7 +3647,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado VALTRA 07",
   "color": "Gris",
-  "agujeros": "4"
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-2c36f444dd71.webp",
+   "ancho": 613,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60136-incoloro",
@@ -3600,7 +3660,12 @@ window.AGROCRISTAL_CATALOGO = {
   "codigo": "60136",
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado VALTRA BIT 180",
-  "color": "Incoloro"
+  "color": "Incoloro",
+  "imagen": {
+   "archivo": "cr-a1ad68c98c76.webp",
+   "ancho": 640,
+   "alto": 500
+  }
  },
  {
   "id": "valtra-62631-gris",
@@ -3613,6 +3678,11 @@ window.AGROCRISTAL_CATALOGO = {
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T0304405"
+  },
+  "imagen": {
+   "archivo": "cr-c098c30df9c8.webp",
+   "ancho": 640,
+   "alto": 463
   }
  },
  {
@@ -3622,7 +3692,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta VALTRA A-750F",
   "color": "Gris",
-  "agujeros": "4"
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-b2248b8c2f03.webp",
+   "ancho": 640,
+   "alto": 478
+  }
  },
  {
   "id": "valtra-70318-gris",
@@ -3631,7 +3706,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta VALTRA 05",
   "color": "Gris",
-  "agujeros": "4"
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-a25eb38213fd.webp",
+   "ancho": 640,
+   "alto": 437
+  }
  },
  {
   "id": "valtra-60593-gris",
@@ -3644,6 +3724,11 @@ window.AGROCRISTAL_CATALOGO = {
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "GVENT00120"
+  },
+  "imagen": {
+   "archivo": "cr-2f6eee6716b1.webp",
+   "ancho": 640,
+   "alto": 458
   }
  },
  {
@@ -3653,7 +3738,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta VALTRA 07",
   "color": "Gris",
-  "agujeros": "4"
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-3ba8ce8d0bfe.webp",
+   "ancho": 616,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60509-gris",
@@ -3662,7 +3752,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta VALTRA 05",
   "color": "Gris",
-  "agujeros": "4"
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-8a4a1ea682ae.webp",
+   "ancho": 593,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60584-gris",
@@ -3671,7 +3766,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior VALTRA APACHE 75",
   "color": "Gris",
-  "agujeros": "5"
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-dcee5a4a730f.webp",
+   "ancho": 483,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60539-gris",
@@ -3680,7 +3780,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana derecha VALTRA 14 LINEA FUT A990",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-dc618ffc6be9.webp",
+   "ancho": 584,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60540-gris",
@@ -3689,7 +3794,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana izquierda VALTRA 14 LINEA FUT A990",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-9b37f59a77f5.webp",
+   "ancho": 579,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60555-gris",
@@ -3698,7 +3808,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda VALTRA 07",
   "color": "Gris",
-  "agujeros": "6"
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-8e09bb05b8e9.webp",
+   "ancho": 640,
+   "alto": 499
+  }
  },
  {
   "id": "valtra-60560-gris",
@@ -3711,6 +3826,11 @@ window.AGROCRISTAL_CATALOGO = {
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T001690"
+  },
+  "imagen": {
+   "archivo": "cr-a69b8888a077.webp",
+   "ancho": 639,
+   "alto": 520
   }
  },
  {
@@ -3724,6 +3844,11 @@ window.AGROCRISTAL_CATALOGO = {
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T001692"
+  },
+  "imagen": {
+   "archivo": "cr-4aa3bb6c4ab8.webp",
+   "ancho": 640,
+   "alto": 490
   }
  },
  {
@@ -3733,7 +3858,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL VALTRA 05 inferior Puerta",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-b8844a78db28.webp",
+   "ancho": 640,
+   "alto": 453
+  }
  },
  {
   "id": "valtra-62312-gris",
@@ -3742,7 +3872,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL VALTRA 05 superior Puerta",
   "color": "Gris",
-  "agujeros": "6"
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-84de4f56db19.webp",
+   "ancho": 630,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60576-gris",
@@ -3751,7 +3886,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL VALTRA A-750F",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-a12f74b2ebc0.webp",
+   "ancho": 586,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60581-gris",
@@ -3760,7 +3900,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior VALTRA A-750F",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-82573e93d3dc.webp",
+   "ancho": 640,
+   "alto": 458
+  }
  },
  {
   "id": "valtra-62332-gris",
@@ -3769,7 +3914,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL superior VALTRA A990 / A950",
   "color": "Gris",
-  "agujeros": "4"
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-8ede99d28c0a.webp",
+   "ancho": 640,
+   "alto": 415
+  }
  },
  {
   "id": "valtra-62333-gris",
@@ -3778,7 +3928,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL superior VALTRA A990 / A950 izquierda",
   "color": "Gris",
-  "agujeros": "6"
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-26d1e4df0f98.webp",
+   "ancho": 640,
+   "alto": 415
+  }
  },
  {
   "id": "valtra-62337-gris",
@@ -3787,7 +3942,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior VALTRA A990 / A950",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-bfe034d4d29e.webp",
+   "ancho": 602,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60484-gris",
@@ -3796,7 +3956,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL VALTRA 14",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-22c1d22e2d5e.webp",
+   "ancho": 466,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-60532-gris",
@@ -3805,7 +3970,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana trasera FIJA VALTRA 05 A990 FUTURA",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-eae6fd86853a.webp",
+   "ancho": 466,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-62524-gris",
@@ -3814,7 +3984,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral MOVIL VALTRA 05 /06",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-f1c3fa0154b5.webp",
+   "ancho": 597,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-62527-gris",
@@ -3823,7 +3998,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL VALTRA 04",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-b205cec78fca.webp",
+   "ancho": 604,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-62527-verde",
@@ -3832,7 +4012,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL VALTRA 04",
   "color": "Verde",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-b205cec78fca.webp",
+   "ancho": 604,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-62482-gris",
@@ -3840,7 +4025,12 @@ window.AGROCRISTAL_CATALOGO = {
   "codigo": "62482",
   "tipo": "Ventanas",
   "descripcion": "LATERAL superior VALTRA 04 VALTRA",
-  "color": "Gris"
+  "color": "Gris",
+  "imagen": {
+   "archivo": "cr-c9e40036ef98.webp",
+   "ancho": 469,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-62482-verde",
@@ -3848,7 +4038,12 @@ window.AGROCRISTAL_CATALOGO = {
   "codigo": "62482",
   "tipo": "Ventanas",
   "descripcion": "LATERAL superior VALTRA 04 VALTRA",
-  "color": "Verde"
+  "color": "Verde",
+  "imagen": {
+   "archivo": "cr-c9e40036ef98.webp",
+   "ancho": 469,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-62483-gris",
@@ -3857,7 +4052,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana FIJA VALTRA 06",
   "color": "Gris",
-  "agujeros": "4"
+  "agujeros": "4",
+  "imagen": {
+   "archivo": "cr-1694ed43f87b.webp",
+   "ancho": 640,
+   "alto": 498
+  }
  },
  {
   "id": "valtra-62484-gris",
@@ -3865,7 +4065,12 @@ window.AGROCRISTAL_CATALOGO = {
   "codigo": "62484",
   "tipo": "Ventanas",
   "descripcion": "Ventana FIJA VALTRA 07",
-  "color": "Gris"
+  "color": "Gris",
+  "imagen": {
+   "archivo": "cr-e2291650dec6.webp",
+   "ancho": 640,
+   "alto": 421
+  }
  },
  {
   "id": "valtra-62544-gris",
@@ -3874,7 +4079,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior VALTRA 04",
   "color": "Gris",
-  "agujeros": "5"
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-7864c92a8fb6.webp",
+   "ancho": 640,
+   "alto": 483
+  }
  },
  {
   "id": "valtra-62544-verde",
@@ -3883,7 +4093,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior VALTRA 04",
   "color": "Verde",
-  "agujeros": "5"
+  "agujeros": "5",
+  "imagen": {
+   "archivo": "cr-7864c92a8fb6.webp",
+   "ancho": 640,
+   "alto": 483
+  }
  },
  {
   "id": "valtra-62545-gris",
@@ -3892,7 +4107,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior VALTRA A990 / A950 LUJO",
   "color": "Gris",
-  "agujeros": "6"
+  "agujeros": "6",
+  "imagen": {
+   "archivo": "cr-fa4d760e3661.webp",
+   "ancho": 640,
+   "alto": 487
+  }
  },
  {
   "id": "valtra-62479-gris",
@@ -3901,7 +4121,12 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL VALTRA A990 / A950 LINEA LUJO",
   "color": "Gris",
-  "agujeros": "3"
+  "agujeros": "3",
+  "imagen": {
+   "archivo": "cr-3b1294ca82a1.webp",
+   "ancho": 547,
+   "alto": 520
+  }
  },
  {
   "id": "valtra-62681-gris",
@@ -3914,6 +4139,11 @@ window.AGROCRISTAL_CATALOGO = {
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T001693"
+  },
+  "imagen": {
+   "archivo": "cr-d8cd0f59c71d.webp",
+   "ancho": 640,
+   "alto": 475
   }
  },
  {
@@ -3927,6 +4157,11 @@ window.AGROCRISTAL_CATALOGO = {
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T0020846"
+  },
+  "imagen": {
+   "archivo": "cr-b68e14e532d9.webp",
+   "ancho": 640,
+   "alto": 449
   }
  },
  {

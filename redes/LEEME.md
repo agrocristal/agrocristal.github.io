@@ -1,6 +1,6 @@
 # AGROCRISTAL — Redes sociales
 
-Piezas para Instagram (@agro.cristal1) y Facebook. Esta carpeta **no se publica en el sitio**, porque GitHub Pages sirve solo `docs/`. Igual el repositorio es público: acá no va nada con precios, proveedor, teléfono ni dirección web.
+Piezas para Instagram (@agrocristal.cba) y Facebook. Esta carpeta **no se publica en el sitio**, porque GitHub Pages sirve solo `docs/`. Igual el repositorio es público: acá no va nada con precios, proveedor, teléfono ni dirección web.
 
 ## Reglas de todas las piezas
 - Siempre "cristales", nunca "vidrio".
