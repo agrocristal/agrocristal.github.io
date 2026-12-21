@@ -283,8 +283,8 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
 
 <div class="card">
   <h2>Copias de seguridad</h2>
-  <p class="note">Bajá una copia completa (productos, cotizaciones, clientes y ajustes) en un archivo .json. Para restaurar, elegí ese archivo: se reescriben los datos que contiene.</p>
-  <div class="row"><button id="bkDl" class="pri">Descargar copia de seguridad</button><label><button id="bkUpBtn" type="button">Restaurar desde archivo</button><input id="bkIn" type="file" accept=".json,application/json" class="hide"></label></div>
+  <p class="note">La copia completa es un archivo .zip con todos los datos (productos, costos, reglas de margen, cotizaciones, clientes, proformas y ajustes) y todos los PDF guardados (presupuestos emitidos, proformas y logo). Sirve también para pasar el sistema a otra cuenta: en el sistema nuevo, "Restaurar desde archivo" sube los PDF y reconecta cada uno con su cotización.</p>
+  <div class="row"><button id="bkDl" class="pri">Descargar copia completa (.zip)</button><label><button id="bkUpBtn" type="button">Restaurar desde archivo</button><input id="bkIn" type="file" accept=".zip,.json,application/zip,application/json" class="hide"></label></div>
   <p class="note" id="bkEst"></p>
 </div>
 </section>
@@ -309,6 +309,7 @@ dialog .in{padding:18px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
 /* ================= utilidades ================= */
@@ -1206,26 +1207,74 @@ $('logoIn').addEventListener('change', async e => {
   catch(err){ alertar('No se pudo subir el logo: ' + (err.message || err.code)); }
 });
 $('logoDef').onclick = async () => { D.cfg.empresa.logoId = ''; try { if (DB) await guardar('config/general', clone(D.cfg)); } catch(e){} renderAjustes(); };
-$('bkDl').onclick = async () => {
-  const data = {tipo:'agrocristal-cotizaciones', version:1, fecha:new Date().toISOString(), config:D.cfg, numeracion:{ultimo:D.ultimo},
-    productos:Object.fromEntries(D.prods), cotizaciones:Object.fromEntries(D.cots), clientes:Object.fromEntries(D.clis)};
+async function datosCopia(){
+  const data = {tipo:'agrocristal-cotizaciones', version:2, fecha:new Date().toISOString(), config:D.cfg, numeracion:{ultimo:D.ultimo},
+    productos:Object.fromEntries(D.prods), cotizaciones:Object.fromEntries(D.cots), clientes:Object.fromEntries(D.clis), proformas:{}, archivos:{}};
   if (DB){ try { const s = await DB.collection('proformas').get(); data.proformas = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); } catch(e){} }
-  if (await bajar('Copia AGROCRISTAL cotizaciones ' + hoyISO() + '.json', JSON.stringify(data, null, 1))) $('bkEst').textContent = 'Copia descargada.';
+  const limpio = t => String(t).replace(/\//g, '-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ._-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  for (const c of D.cots.values()) if (c.pdfId) data.archivos[c.pdfId] = 'presupuestos/' + limpio(fileName(c));
+  for (const p of Object.values(data.proformas)) if (p.assetId) data.archivos[p.assetId] = 'proformas/' + limpio('Proforma ' + (p.numero || p.id) + ' ' + (p.fecha || '')) + '.pdf';
+  if (D.cfg.empresa && D.cfg.empresa.logoId) data.archivos[D.cfg.empresa.logoId] = 'logo/logo';
+  return data;
+}
+$('bkDl').onclick = async () => {
+  $('bkDl').disabled = true; $('bkEst').textContent = 'Preparando la copia…';
+  try {
+    const data = await datosCopia();
+    if (!window.JSZip){ if (await bajar('Copia AGROCRISTAL cotizaciones ' + hoyISO() + '.json', JSON.stringify(data, null, 1))) $('bkEst').textContent = 'Copia descargada sin PDF (no se cargó el compresor).'; return; }
+    const zip = new JSZip(); let n = 0, faltan = 0; const usados = {};
+    for (const [id, nombre] of Object.entries(data.archivos)){
+      try {
+        const r = await fetch('/_blob/' + id); if (!r.ok) throw 0;
+        const b = await r.blob();
+        let nm = nombre === 'logo/logo' ? 'logo/logo.' + ((b.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg')) : nombre;
+        if (usados[nm]) nm = nm.replace(/(\.\w+)?$/, ' (' + id.slice(0, 6) + ')$1'); usados[nm] = 1;
+        data.archivos[id] = nm; zip.file(nm, b); n++;
+        $('bkEst').textContent = `Preparando la copia… ${n} archivo(s)`;
+      } catch(e){ faltan++; delete data.archivos[id]; }
+    }
+    zip.file('datos.json', JSON.stringify(data, null, 1));
+    const blob = await zip.generateAsync({type:'blob'});
+    if (await bajar('Copia AGROCRISTAL cotizaciones ' + hoyISO() + '.zip', blob)) $('bkEst').textContent = `Copia descargada: datos y ${n} PDF/imagen(es)${faltan ? ' (' + faltan + ' archivo(s) no se pudieron leer)' : ''}.`;
+  } catch(e){ $('bkEst').textContent = 'No se pudo armar la copia: ' + errTxt(e); }
+  finally { $('bkDl').disabled = false; }
 };
 $('bkUpBtn').onclick = () => $('bkIn').click();
 $('bkIn').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  let d; try { d = JSON.parse(await f.text()); } catch(err){ alertar('El archivo no es una copia válida.'); return; }
+  let d, zip = null;
+  try {
+    if (/\.zip$/i.test(f.name) || f.type.includes('zip')){ if (!window.JSZip) throw 0; zip = await JSZip.loadAsync(f); d = JSON.parse(await zip.file('datos.json').async('string')); }
+    else d = JSON.parse(await f.text());
+  } catch(err){ alertar('El archivo no es una copia válida.'); return; }
   if (d.tipo !== 'agrocristal-cotizaciones'){ alertar('El archivo no es una copia de este sistema.'); return; }
-  const n = k => Object.keys(d[k] || {}).length;
-  if (!await confirmar(`Restaurar la copia del ${fISO(String(d.fecha).slice(0, 10))}: ${n('productos')} productos, ${n('cotizaciones')} cotizaciones, ${n('clientes')} clientes y los ajustes.\n\nLos registros con el mismo código o número se reemplazan; los demás se conservan.`)) return;
+  const n = k => Object.keys(d[k] || {}).length, na = zip ? Object.keys(d.archivos || {}).length : 0;
+  if (!await confirmar(`Restaurar la copia del ${fISO(String(d.fecha).slice(0, 10))}: ${n('productos')} productos, ${n('cotizaciones')} cotizaciones, ${n('clientes')} clientes, los ajustes${na ? ' y ' + na + ' archivo(s) PDF/imagen' : ''}.\n\nLos registros con el mismo código o número se reemplazan; los demás se conservan.`)) return;
   if (!DB){ alertar('Sin base de datos no se puede restaurar.'); return; }
-  let ok = 0, err = 0;
+  let ok = 0, err = 0, subidos = 0, sinSubir = 0;
+  const mapa = {};
+  if (zip && na){
+    if (!ASSETS) alertar('Esta vista no permite subir archivos: se restauran los datos sin los PDF.');
+    else for (const [viejo, nombre] of Object.entries(d.archivos)){
+      try {
+        const zf = zip.file(nombre); if (!zf) throw 0;
+        const ext = nombre.split('.').pop().toLowerCase();
+        const type = ext === 'pdf' ? 'application/pdf' : ext === 'jpg' ? 'image/jpeg' : 'image/' + ext;
+        const u = await ASSETS.upload(new Blob([await zf.async('arraybuffer')], {type}), {type});
+        mapa[viejo] = u.id; subidos++; $('bkEst').textContent = `Subiendo archivos… ${subidos} de ${na}`;
+      } catch(x){ sinSubir++; }
+    }
+  }
+  const re = id => id && mapa[id] ? mapa[id] : id;
+  if (d.config && d.config.empresa) d.config.empresa.logoId = re(d.config.empresa.logoId);
+  for (const c of Object.values(d.cotizaciones || {})){ c.pdfId = re(c.pdfId); (c.proformas || []).forEach(p => p.assetId = re(p.assetId)); }
+  for (const p of Object.values(d.proformas || {})) p.assetId = re(p.assetId);
   const put = async (p, v) => { try { await guardar(p, v); ok++; } catch(x){ err++; } };
   if (d.config) await put('config/general', d.config);
   if (d.numeracion) await put('config/numeracion', d.numeracion);
-  for (const c of ['productos','cotizaciones','clientes','proformas']) for (const [k, v] of Object.entries(d[c] || {})) await put(c + '/' + k, v);
-  $('bkEst').textContent = `Restauración terminada: ${ok} registros${err ? ', ' + err + ' con error' : ''}.`;
+  for (const c of ['productos','cotizaciones','clientes','proformas']) for (const [k, v] of Object.entries(d[c] || {})){ await put(c + '/' + k, v); $('bkEst').textContent = `Restaurando… ${ok} registros`; }
+  logoCache.id = null; renderAjustes();
+  $('bkEst').textContent = `Restauración terminada: ${ok} registros${subidos ? ' y ' + subidos + ' archivo(s)' : ''}${err ? ', ' + err + ' registro(s) con error' : ''}${sinSubir ? ', ' + sinSubir + ' archivo(s) sin subir' : ''}.`;
 });
 
 /* ================= diálogos ================= */

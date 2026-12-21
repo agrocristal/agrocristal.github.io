@@ -28,5 +28,10 @@ python3 herramientas/construir.py   # genera dist/index.html (no se versiona)
 ```
 Después se sube `dist/index.html` a la app (lo hace Claude). Capacidades declaradas: `db` (lectura y escritura solo para dueño y editores), `assets`, `downloads` y `desktop`.
 
+## Pasar el sistema a otra cuenta de Claude
+1. En el sistema actual: *Ajustes → Descargar copia completa (.zip)*. Incluye todos los datos y los PDF guardados.
+2. En la cuenta nueva: pedirle a Claude que cree el sistema con `cotizador/` de este repositorio (ejecutar `herramientas/construir.py` y subir `dist/index.html` como artifact con las capacidades `db` —reglas: lectura y escritura `admin`—, `assets`, `downloads` y `desktop`).
+3. En el sistema nuevo: *Ajustes → Restaurar desde archivo* con el .zip. Sube los PDF y los vuelve a conectar con cada cotización.
+
 ## Librerías (cdnjs)
-pdf.js 3.11.174, jsPDF 2.5.1, jspdf-autotable 3.8.2, SheetJS 0.18.5.
+pdf.js 3.11.174, jsPDF 2.5.1, jspdf-autotable 3.8.2, SheetJS 0.18.5, JSZip 3.10.1.
