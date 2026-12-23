@@ -559,7 +559,7 @@ const merge = (a, b) => { const o = clone(a); for (const k in b || {}) o[k] = (b
 
 /* ================= datos ================= */
 let DB = null, ASSETS = null, DL = null;
-const D = {cfg:clone(DEF), cfgLoaded:false, ultimo:0, prods:new Map(), cots:new Map(), clis:new Map()};
+const D = {cfg:clone(DEF), cfgLoaded:false, ultimo:0, prods:new Map(), cots:new Map(), clis:new Map(), lista:null};
 const C = () => D.cfg;
 let loaded = {cfg:false, prods:false, cots:false};
 function banner(html){ $('banner').innerHTML = html; }
@@ -588,6 +588,7 @@ function errTxt(e){ const c = e && e.code; return c === 'quota_exceeded' ? 'la b
   DB.collection('productos').onSnapshot(s => { D.prods = new Map(s.docs.map(d => [d.id, d.data()])); if (!s.metadata.fromCache) loaded.prods = true; clearTimeout(tP); tP = setTimeout(() => { renderProductos(); renderCot(); syncLabel(); }, 300); }, fail);
   let tC = null;
   DB.collection('cotizaciones').onSnapshot(s => { D.cots = new Map(s.docs.map(d => [d.id, d.data()])); if (!s.metadata.fromCache) loaded.cots = true; clearTimeout(tC); tC = setTimeout(() => { renderHist(); syncLabel(); }, 300); }, fail);
+  DB.doc('listas/ultima').onSnapshot(s => { D.lista = s.exists ? s.data() : null; }, fail);
   DB.collection('clientes').onSnapshot(s => { D.clis = new Map(s.docs.map(d => [d.id, d.data()])); $('cliList').innerHTML = [...D.clis.values()].map(c => `<option value="${esc(c.nombre)}">${esc([c.empresa, c.cuit].filter(Boolean).join(' · '))}</option>`).join(''); }, fail);
   function syncLabel(){ if (loaded.cfg && loaded.prods && loaded.cots){ clearTimeout(t); $('sync').textContent = 'Sincronizado · ' + D.prods.size + ' productos · ' + D.cots.size + ' cotizaciones'; } }
 })();
@@ -1404,7 +1405,7 @@ function formDlg(title, fields, init = {}, intro = ''){
 const CAL = {'2':'Incoloro','3':'Verde','4':'Gris claro','5':'Gris','7':'Bronce','8':'Verde plus','9':'Degradé'};
 let LP = null;
 const normH = h => String(h || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
-function marcaDeDesc(d){ const m = String(d).split(/\s{2,}/); return m.length > 1 ? (m[1].trim().split(/\s+/)[0] || '').replace(/[^\wÁÉÍÓÚÑ.-]/gi, '') : ''; }
+function marcaDeDesc(d){ const m = String(d).split(/\s{2,}/); return m.length > 1 ? ocultarTxt((m[1].trim().split(/\s+/)[0] || '').replace(/[^\wÁÉÍÓÚÑ.-]/gi, '')) : ''; }
 function limpiarLista(d, color){
   let t = limpiarDesc(String(d).replace(/\s{2,}/g, ' '));
   t = t.replace(/\b(Art\.?|ART|COD\.?)\s*[\w.-]+/gi, '').replace(/\bC\/(\d+)\s*AG\.?/gi, 'con $1 agujeros').replace(/\s+-\s+-\s+/g, ' - ');
@@ -1517,6 +1518,11 @@ $('lpOk').onclick = async () => {
   $('lpOk').disabled = true;
   let n = 0, nuevos = 0, act = 0, viejos = 0, err = 0;
   try {
+    try {
+      const clientes = {}; LP.items.forEach(it => it.ops.forEach(o => clientes[o.cli] = o.nom));
+      const doc = {fecha, ref, archivo:LP.nombre, clientes, items:LP.items.map(it => [it.cod, it.cal, it.descProv, Object.fromEntries(it.ops.map(o => [o.cli, o.imp]))])};
+      if (DB) await guardar('listas/ultima', doc); D.lista = doc;
+    } catch(x){ /* la lista completa no entra: se cargan igual los productos */ }
     if (C().precios.ivaCosto !== 'si' || C().listaCliente !== ref){ D.cfg.precios.ivaCosto = 'si'; D.cfg.listaCliente = ref; if (DB) await guardar('config/general', clone(D.cfg)); renderAjustes(); }
     for (const it of cargar){
       const prev = D.prods.get(it.key);
@@ -1609,7 +1615,34 @@ async function agregarCodigos(texto, cantDef){
       if (diasDesde(p.costoFecha) > nz(C().costoDias)) res.push(['w', `${cod}: el costo es del ${fISO(p.costoFecha)}; puede estar desactualizado.`]);
       continue;
     }
-    // no está en la base: pedir costo o precio
+    // no está en la base: buscar en la última lista de precios del proveedor
+    if (D.lista && Array.isArray(D.lista.items)){
+      let L = D.lista.items.filter(r => String(r[0]) === cod && (!colSuf || (CAL[r[1]] || '').toLowerCase() === colSuf.toLowerCase()));
+      if (L.length > 1){ const i = await elegirDlg('Código ' + cod, 'En la lista de precios está en más de un color. ¿Cuál?', L.map(r => `${CAL[r[1]] || 'Calidad ' + r[1]} · ${limpiarLista(r[2], CAL[r[1]])}`)); if (i < 0){ res.push(['w', `${cod}: no se agregó.`]); continue; } L = [L[i]]; }
+      if (L.length === 1){
+        const r = L[0], ref = String(D.lista.ref || C().listaCliente || '3395'), precios = r[3] || {};
+        let cli = ref, imp = precios[ref];
+        if (!(imp > 0)){
+          const ops = Object.entries(precios).sort((a, b) => b[1] - a[1]);
+          const i = await elegirDlg('Código ' + cod + ' · ¿qué precio tomo?', `El cliente ${ref} no tiene precio para este código en la lista del ${fISO(D.lista.fecha)}. Elegí cuál usar (el precio de lista le suma el 21 % de IVA):`,
+            ops.map(([c, v]) => `${c} ${(D.lista.clientes || {})[c] || ''}: ${money(v)} → con IVA ${money(r2(v * 1.21))}`).concat(['Cargarlo a mano']));
+          if (i < 0){ res.push(['w', `${cod}: no se agregó.`]); continue; }
+          if (i < ops.length){ cli = ops[i][0]; imp = ops[i][1]; } else imp = NaN;
+        }
+        if (imp > 0){
+          const color = CAL[r[1]] || colSuf || '', key = keyOf(cod, color), cat = findCat(cod, r[1]);
+          const desc = cat ? cat[2] : limpiarLista(r[2], color), marca = cat ? cat[1] : marcaDeDesc(r[2]);
+          const p = {codigo:cod, color, descripcion:desc, marca, modelo:splitModelo(desc, marca), costo:imp, iva:21, costoFecha:D.lista.fecha || hoyISO(), proforma:'Lista ' + fISO(D.lista.fecha), reglas:{}, creado:new Date().toISOString(), actualizado:new Date().toISOString()};
+          if (cli !== ref) p.listaCliente = cli;
+          p.historial = [{fecha:p.costoFecha, costo:imp, origen:'Lista de precios' + (cli !== ref ? ' (cliente ' + cli + ')' : ''), pp:precioLista(imp, 21, 'particular', {}).p, pm:precioLista(imp, 21, 'mayorista', {}).p}];
+          try { if (DB) await guardar('productos/' + key, p); D.prods.set(key, p); } catch(x){ res.push(['w', `${cod}: no se pudo guardar en tus productos (${errTxt(x)}), pero se agregó a la cotización.`]); }
+          cur.items.push(itemDesdeProd(key, p, cant));
+          res.push(['o', `${cod} ${color}: agregado (${cant}) con el precio de la lista del ${fISO(D.lista.fecha)}${cli !== ref ? ', cliente ' + cli : ''}: ${money(imp)} + IVA = ${money(r2(imp * 1.21))}.`]);
+          continue;
+        }
+      }
+    }
+    // no está en la base ni en la lista: pedir costo o precio
     const cats = CAT.filter(r => r[0] === cod && (!colSuf || r[3] === colSuf));
     let cat = cats[0] || null;
     if (cats.length > 1){ const i = await elegirDlg('Código ' + cod, 'Está en el catálogo web en más de un color. ¿Cuál?', cats.map(r => `${r[3] || 'Sin color'} · ${r[2]}`)); if (i < 0){ res.push(['w', `${cod}: no se agregó.`]); continue; } cat = cats[i]; }
