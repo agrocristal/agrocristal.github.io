@@ -1307,7 +1307,7 @@ $('logoIn').addEventListener('change', async e => {
 $('logoDef').onclick = async () => { D.cfg.empresa.logoId = ''; try { if (DB) await guardar('config/general', clone(D.cfg)); } catch(e){} renderAjustes(); };
 async function datosCopia(){
   const data = {tipo:'agrocristal-cotizaciones', version:2, fecha:new Date().toISOString(), config:D.cfg, numeracion:{ultimo:D.ultimo},
-    productos:Object.fromEntries(D.prods), cotizaciones:Object.fromEntries(D.cots), clientes:Object.fromEntries(D.clis), proformas:{}, archivos:{}};
+    productos:Object.fromEntries(D.prods), cotizaciones:Object.fromEntries(D.cots), clientes:Object.fromEntries(D.clis), proformas:{}, archivos:{}, lista:D.lista || null};
   if (DB){ try { const s = await DB.collection('proformas').get(); data.proformas = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); } catch(e){} }
   const limpio = t => String(t).replace(/\//g, '-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ._-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
   for (const c of D.cots.values()) if (c.pdfId) data.archivos[c.pdfId] = 'presupuestos/' + limpio(fileName(c));
@@ -1370,6 +1370,7 @@ $('bkIn').addEventListener('change', async e => {
   const put = async (p, v) => { try { await guardar(p, v); ok++; } catch(x){ err++; } };
   if (d.config) await put('config/general', d.config);
   if (d.numeracion) await put('config/numeracion', d.numeracion);
+  if (d.lista) await put('listas/ultima', d.lista);
   for (const c of ['productos','cotizaciones','clientes','proformas']) for (const [k, v] of Object.entries(d[c] || {})){ await put(c + '/' + k, v); $('bkEst').textContent = `Restaurando… ${ok} registros`; }
   logoCache.id = null; renderAjustes();
   $('bkEst').textContent = `Restauración terminada: ${ok} registros${subidos ? ' y ' + subidos + ' archivo(s)' : ''}${err ? ', ' + err + ' registro(s) con error' : ''}${sinSubir ? ', ' + sinSubir + ' archivo(s) sin subir' : ''}.`;
