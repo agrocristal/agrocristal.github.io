@@ -15,6 +15,7 @@ Piezas para Instagram (@agrocristal.cba) y Facebook. Esta carpeta **no se public
 - `destacados/`: tapas de destacados (1080×1920), en el orden en que van en el perfil: Catálogo · Cómo cotizar · Envíos · Entregas · Preguntas · Reseñas.
   - Reseñas se publica solo con capturas reales de clientes.
 - `tanda2/textos-para-publicar.txt`: textos y hashtags de las publicaciones 01 a 12, más el orden sugerido.
+- `guia-perfil-y-whatsapp.md`: textos del perfil y los pasos para Android (cuenta profesional, WhatsApp Business y botón de WhatsApp en Instagram y Facebook).
 - `productos/`: publicaciones por producto, una por código.
   - `liebherr-kr-60715.jpg`: parabrisas del conductor Liebherr KR, código 60715.
 - `fondos/`: fotos reales para usar de fondo, de Pexels (licencia gratuita para uso comercial).
