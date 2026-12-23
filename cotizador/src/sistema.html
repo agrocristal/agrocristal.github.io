@@ -371,6 +371,15 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
 dialog{border:0;border-radius:14px;padding:0;max-width:min(880px,96vw);width:100%;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog .in{padding:18px}
+.ficha{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px;display:grid;gap:2px}
+.ficha span{color:var(--mut);font-size:14px}
+button.link{border:0;background:none;padding:4px 0;min-height:32px;color:var(--ok);text-decoration:underline;font-weight:600;justify-self:start;text-align:left}
+.cdMain{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.cdMain>label{flex:1;min-width:200px}
+.peso{display:flex;align-items:center;gap:6px;margin-top:3px}
+.peso span{font-size:22px;font-weight:700;color:var(--ink)}
+.peso input{font-size:22px;min-height:52px;font-weight:600;color:var(--ink)}
+.cdCalc{min-height:22px;font-size:14.5px;margin:8px 0 2px;color:var(--ink)}
 .paper{background:#fff;color:#121711;padding:22px;font-size:13px}
 .paper img{width:220px;max-width:60%}
 .paper .top{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid #86d508;padding-bottom:10px;flex-wrap:wrap}
@@ -1605,7 +1614,7 @@ async function agregarCodigos(texto, cantDef){
     let cat = cats[0] || null;
     if (cats.length > 1){ const i = await elegirDlg('Código ' + cod, 'Está en el catálogo web en más de un color. ¿Cuál?', cats.map(r => `${r[3] || 'Sin color'} · ${r[2]}`)); if (i < 0){ res.push(['w', `${cod}: no se agregó.`]); continue; } cat = cats[i]; }
     const ok = await abrirManual({codigo:cod, cant, color:cat ? cat[3] : colSuf, descripcion:cat ? cat[2] : '', marca:cat ? cat[1] : '', modelo:cat ? splitModelo(cat[2], cat[1]) : '', guardar:true},
-      `${cod} no está en tu base de productos${cat ? ' (los datos salen del catálogo web)' : ' ni en el catálogo web'}. Cargá el importe del proveedor, el precio de venta, o los dos.`);
+      cat ? 'Todavía no está en tus productos. Los datos salen del catálogo web: solo falta cuánto te cuesta.' : 'Este código no está en tus productos ni en el catálogo web. Completá la descripción y cuánto te cuesta.');
     res.push(ok ? ['o', `${cod}: agregado a mano.`] : ['w', `${cod}: no se agregó.`]);
   }
   renderItems(); marcarPasos();
@@ -1626,17 +1635,69 @@ $('qCod').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDe
 $('qCant').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); qAgregar(); } });
 
 /* ================= cristal a mano ================= */
-$('manual').onclick = () => { if (editable()){ marcar(); abrirManual({cant:1}); } };
+$('manual').onclick = () => { if (editable()){ marcar(); abrirManual({cant:1, guardar:true}, 'Para un cristal que no está en tus productos. El código es opcional.'); } };
+function numAR(v){
+  let t = String(v ?? '').replace(/[$\s]/g, '');
+  if (!t) return NaN;
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  const n = parseFloat(t); return isFinite(n) ? n : NaN;
+}
+function cristalDlg(init, intro){
+  const conocido = !!(init.codigo && init.descripcion);
+  const mod = cur.modalidad, pctMod = nz(C().precios[mod]);
+  const campo = (k, l, extra = '') => `<label>${esc(l)}<input name="${k}" value="${esc(init[k] ?? '')}" autocomplete="off"${extra}></label>`;
+  const html = `<h2 style="margin-bottom:6px">${init.codigo ? 'Cristal ' + esc(init.codigo) : 'Agregar un cristal'}</h2>
+  <p class="note" style="margin-top:0">${esc(intro || 'Completá los datos y cuánto te cuesta.')}</p>
+  ${conocido ? `<div class="ficha"><strong>${esc(init.descripcion)}</strong><span>${esc([init.color, init.marca].filter(Boolean).join(' · '))}</span><button type="button" class="link" id="cdEditar">Cambiar datos</button></div>` : ''}
+  <form id="fd" autocomplete="off">
+    <div class="grid${conocido ? ' hide' : ''}" id="cdDatos" style="margin-bottom:12px">
+      ${campo('codigo', 'Código')}${campo('descripcion', 'Descripción')}${campo('color', 'Color')}${campo('marca', 'Marca')}
+    </div>
+    <div class="cdMain">
+      <label id="cdLabCosto">¿Cuánto te cuesta? <span class="note">(precio del proveedor, sin IVA)</span>
+        <div class="peso"><span>$</span><input name="costo" id="cdCosto" inputmode="decimal" placeholder="Ej.: 385.478,39" value="${esc(init.costo ?? '')}"></div></label>
+      <label id="cdLabPrecio" class="hide">Precio de venta por unidad <span class="note">(lo que paga el cliente)</span>
+        <div class="peso"><span>$</span><input name="precio" id="cdPrecio" inputmode="decimal" placeholder="Ej.: 790.000" value="${esc(init.precio ?? '')}"></div></label>
+      <label style="max-width:120px">Cantidad<input name="cant" id="cdCant" inputmode="numeric" value="${esc(init.cant ?? 1)}"></label>
+    </div>
+    <p id="cdCalc" class="cdCalc"></p>
+    <button type="button" class="link" id="cdModo">No sé el costo: poner directamente el precio de venta</button>
+    <label class="chk" style="margin-top:6px"><input type="checkbox" name="guardar" id="cdGuardar"${init.guardar !== false ? ' checked' : ''}>Guardarlo en mis productos para la próxima</label>
+    <p id="cdErr" class="msg e hide"></p>
+    <button type="submit" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></button>
+  </form>
+  <div class="row" style="margin-top:12px"><button class="pri" data-ok>Agregar a la cotización</button><button data-close>Cancelar</button></div>`;
+  let modoPrecio = false;
+  const pr = sesionDlg(html, e => {
+    if (e.target.id === 'cdEditar'){ $('cdDatos').classList.remove('hide'); e.target.closest('.ficha').classList.add('hide'); return; }
+    if (e.target.id === 'cdModo'){ modoPrecio = !modoPrecio; $('cdLabCosto').classList.toggle('hide', modoPrecio); $('cdLabPrecio').classList.toggle('hide', !modoPrecio);
+      e.target.textContent = modoPrecio ? 'Tengo el costo: cargar lo que me cuesta' : 'No sé el costo: poner directamente el precio de venta'; (modoPrecio ? $('cdPrecio') : $('cdCosto')).focus(); calc(); return; }
+    if (!e.target.closest('[data-ok]')) return;
+    const f = Object.fromEntries(new FormData($('fd')));
+    const costo = modoPrecio ? NaN : numAR(f.costo), precio = modoPrecio ? numAR(f.precio) : NaN, cant = parseInt(f.cant, 10);
+    const err = !String(f.descripcion || '').trim() ? 'Falta la descripción.' : !(cant > 0) ? 'La cantidad tiene que ser 1 o más.' : modoPrecio ? (!(precio > 0) ? 'Escribí el precio de venta.' : '') : (!(costo > 0) ? 'Escribí cuánto te cuesta.' : '');
+    if (err){ $('cdErr').textContent = err; $('cdErr').classList.remove('hide'); if (/descripci/.test(err)){ $('cdDatos').classList.remove('hide'); const fi = $('fd').querySelector('.ficha'); if (fi) fi.classList.add('hide'); } return; }
+    return {v:{codigo:String(f.codigo || '').trim(), descripcion:String(f.descripcion || '').trim(), color:String(f.color || '').trim(), marca:String(f.marca || '').trim(), modelo:init.modelo || '', cant,
+      costo:isFinite(costo) ? costo : '', precio:isFinite(precio) ? precio : '', guardar:!!f.guardar}};
+  }, null);
+  const calc = () => {
+    const c = numAR($('cdCosto').value), p = numAR($('cdPrecio').value), q = parseInt($('cdCant').value, 10) || 1;
+    let t = '';
+    if (!modoPrecio && c > 0){ const pl = precioLista(c, 21, mod, null); t = `Con IVA: <strong>${money(pl.cb)}</strong> · Se vende a <strong>${money(pl.p)}</strong> (${mod}, ${String(pctMod).replace('.', ',')} %)${q > 1 ? ' · ' + q + ' u. = ' + money(pl.p * q) : ''}. Después lo podés cambiar en la tabla.`; }
+    else if (modoPrecio && p > 0) t = `Se vende a <strong>${money(p)}</strong> por unidad${q > 1 ? ' · ' + q + ' u. = ' + money(p * q) : ''}. Sin costo no se calcula la ganancia y no se guarda en tus productos.`;
+    $('cdCalc').innerHTML = t;
+    $('cdGuardar').closest('label').classList.toggle('hide', modoPrecio);
+  };
+  ['cdCosto','cdPrecio','cdCant'].forEach(id => $(id).addEventListener('input', calc)); calc();
+  $('fd').addEventListener('submit', ev => { ev.preventDefault(); $('dlgIn').querySelector('[data-ok]').click(); });
+  setTimeout(() => (conocido ? $('cdCosto') : $('fd').querySelector('[name=' + (init.codigo ? 'descripcion' : 'codigo') + ']')).focus(), 30);
+  return pr;
+}
 async function abrirManual(init, intro){
   if (!editable()) return false;
-  let r = init;
-  for (;;){
-  r = await formDlg('Cristal a mano', [['codigo','Código (opcional)'],['descripcion','Descripción'],['color','Color'],['marca','Marca'],['modelo','Modelo'],['cant','Cantidad','number'],['costo','Importe del proveedor sin IVA ($, opcional): se le suma el 21 %','number'],['precio','Precio de venta unitario ($, opcional si cargás el importe)','number'],['guardar','Guardar también en la base de productos (necesita código e importe)','checkbox']], r, intro);
+  const r = await cristalDlg(init, intro);
   if (!r) return false;
-  const err = !r.descripcion.trim() ? 'La descripción es obligatoria.' : !(num(r.cant) > 0) ? 'La cantidad tiene que ser mayor que cero.' : !(num(r.costo) > 0) && !(num(r.precio) > 0) ? 'Cargá el importe del proveedor, el precio de venta o los dos.' : '';
-  if (!err) break;
-  intro = err; r.guardar = !!r.guardar;
-  }
   const costo = num(r.costo), precio = num(r.precio), cant = num(r.cant);
   const cod = r.codigo.trim(), color = r.color.trim();
   let key = cod ? keyOf(cod, color) : 'manual-' + uid();
