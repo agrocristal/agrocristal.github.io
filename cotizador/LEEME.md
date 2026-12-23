@@ -6,6 +6,7 @@ La app funciona dentro de Claude (se entra con la cuenta de AGROCRISTAL). Los da
 
 ## Qué hace
 1. Importa la proforma PDF del proveedor y controla cantidades, importes, IVA y totales.
+1. Importa la lista de precios del proveedor en Excel (Productos → Importar lista de precios): toma el precio del cliente de referencia configurado y, para los códigos que no lo tienen, pide elegir qué precio tomar. El precio de lista es el importe neto + 21 % de IVA. Solo lee la hoja con las columnas Cod.Prod. e Importe; no guarda el Excel.
 2. Mantiene la base de productos con lista particular y mayorista, reglas por producto e historial de costos.
 3. Arma cotizaciones desde una proforma, desde la base o con cristales cargados a mano, con descuentos, condiciones y avisos de rentabilidad.
 4. Genera el PDF con logo y número correlativo, lo guarda y permite compartirlo.
