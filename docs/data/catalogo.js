@@ -6,32 +6,39 @@ window.AGROCRISTAL_CATALOGO = {
  "version": "4b419a1f",
  "marcas": [
  {
+  "id": "pulqui",
+  "nombre": "PULQUI",
+  "logo": "assets/marcas/pulqui.webp",
+  "fondoLogo": "claro",
+  "orden": 16
+ },
+ {
   "id": "agco",
   "nombre": "AGCO",
   "logo": "assets/marcas/agco.webp",
   "fondoLogo": "claro",
-  "orden": 26
+  "orden": 7
  },
  {
   "id": "agrinar",
   "nombre": "AGRINAR",
   "logo": "assets/marcas/agrinar.webp",
   "fondoLogo": "claro",
-  "orden": 14
+  "orden": 15
  },
  {
   "id": "bobcat",
   "nombre": "BOBCAT",
   "logo": "assets/marcas/bobcat.webp",
   "fondoLogo": "claro",
-  "orden": 20
+  "orden": 22
  },
  {
   "id": "caiman",
   "nombre": "CAIMAN",
   "logo": "assets/marcas/caiman.webp",
   "fondoLogo": "claro",
-  "orden": 13
+  "orden": 14
  },
  {
   "id": "case-ih",
@@ -45,49 +52,49 @@ window.AGROCRISTAL_CATALOGO = {
   "nombre": "CATERPILLAR",
   "logo": "assets/marcas/caterpillar.webp",
   "fondoLogo": "claro",
-  "orden": 7
+  "orden": 8
  },
  {
   "id": "cukurova",
   "nombre": "CUKUROVA",
   "logo": "assets/marcas/cukurova.webp",
   "fondoLogo": "claro",
-  "orden": 25
+  "orden": 27
  },
  {
   "id": "hamm",
   "nombre": "HAMM",
   "logo": "assets/marcas/hamm.webp",
   "fondoLogo": "claro",
-  "orden": 23
+  "orden": 25
  },
  {
   "id": "hidromek",
   "nombre": "HIDROMEK",
   "logo": "assets/marcas/hidromek.webp",
   "fondoLogo": "claro",
-  "orden": 24
+  "orden": 26
  },
  {
   "id": "hitachi",
   "nombre": "HITACHI",
   "logo": "assets/marcas/hitachi.webp",
   "fondoLogo": "claro",
-  "orden": 16
+  "orden": 18
  },
  {
   "id": "hyundai",
   "nombre": "HYUNDAI",
   "logo": "assets/marcas/hyundai.webp",
   "fondoLogo": "claro",
-  "orden": 12
+  "orden": 13
  },
  {
   "id": "jcb",
   "nombre": "JCB",
   "logo": "assets/marcas/jcb.webp",
   "fondoLogo": "claro",
-  "orden": 11
+  "orden": 12
  },
  {
   "id": "john-deere",
@@ -101,21 +108,21 @@ window.AGROCRISTAL_CATALOGO = {
   "nombre": "KOMATSU",
   "logo": "assets/marcas/komatsu.webp",
   "fondoLogo": "claro",
-  "orden": 10
+  "orden": 11
  },
  {
   "id": "liebherr",
   "nombre": "LIEBHERR",
   "logo": "assets/marcas/liebherr.webp",
   "fondoLogo": "claro",
-  "orden": 17
+  "orden": 19
  },
  {
   "id": "liugong",
   "nombre": "LIUGONG",
   "logo": "assets/marcas/liugong.webp",
   "fondoLogo": "claro",
-  "orden": 19
+  "orden": 21
  },
  {
   "id": "massey-ferguson",
@@ -129,7 +136,7 @@ window.AGROCRISTAL_CATALOGO = {
   "nombre": "METALFOR",
   "logo": "assets/marcas/metalfor.webp",
   "fondoLogo": "claro",
-  "orden": 8
+  "orden": 9
  },
  {
   "id": "new-holland",
@@ -150,14 +157,14 @@ window.AGROCRISTAL_CATALOGO = {
   "nombre": "PLA",
   "logo": "assets/marcas/pla.webp",
   "fondoLogo": "claro",
-  "orden": 9
+  "orden": 10
  },
  {
   "id": "terex",
   "nombre": "TEREX",
   "logo": "assets/marcas/terex.webp",
   "fondoLogo": "claro",
-  "orden": 22
+  "orden": 24
  },
  {
   "id": "valtra",
@@ -171,21 +178,21 @@ window.AGROCRISTAL_CATALOGO = {
   "nombre": "VOLVO",
   "logo": "assets/marcas/volvo.webp",
   "fondoLogo": "claro",
-  "orden": 15
+  "orden": 17
  },
  {
   "id": "xcmg",
   "nombre": "XCMG",
   "logo": "assets/marcas/xcmg.webp",
   "fondoLogo": "claro",
-  "orden": 18
+  "orden": 20
  },
  {
   "id": "zanello",
   "nombre": "ZANELLO",
   "logo": "assets/marcas/zanello.webp",
   "fondoLogo": "claro",
-  "orden": 21
+  "orden": 23
  }
 ],
  "cristales": [
@@ -7718,6 +7725,108 @@ window.AGROCRISTAL_CATALOGO = {
    "archivo": "cr-bc9167db4475.webp",
    "ancho": 570,
    "alto": 520
+  }
+ },
+ {
+  "id": "pulqui-60439-gris",
+  "marca": "pulqui",
+  "codigo": "60439",
+  "tipo": "Puertas",
+  "descripcion": "Puerta - PULQUI ALFA 3230",
+  "color": "Gris",
+  "agujeros": "12",
+  "medidas": "935 × 1426 mm",
+  "imagen": {
+   "archivo": "cr-5b5335dc5f9f.webp",
+   "ancho": 640,
+   "alto": 508
+  }
+ },
+ {
+  "id": "pulqui-60440-gris",
+  "marca": "pulqui",
+  "codigo": "60440",
+  "tipo": "Ventanas",
+  "descripcion": "Ventana lateral derecha - PULQUI ALFA 3230",
+  "color": "Gris",
+  "agujeros": "6",
+  "medidas": "942 × 1207 mm",
+  "imagen": {
+   "archivo": "cr-6943cd2a60d2.webp",
+   "ancho": 603,
+   "alto": 520
+  }
+ },
+ {
+  "id": "pulqui-60748-gris",
+  "marca": "pulqui",
+  "codigo": "60748",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado - PULQUI ALFA 3230",
+  "color": "Gris",
+  "medidas": "1316 × 1020 mm",
+  "imagen": {
+   "archivo": "cr-b58eca29d663.webp",
+   "ancho": 625,
+   "alto": 520
+  }
+ },
+ {
+  "id": "pulqui-60748-verde",
+  "marca": "pulqui",
+  "codigo": "60748",
+  "tipo": "Parabrisas",
+  "descripcion": "Parabrisas laminado - PULQUI ALFA 3230",
+  "color": "Verde",
+  "medidas": "1316 × 1020 mm",
+  "imagen": {
+   "archivo": "cr-b58eca29d663.webp",
+   "ancho": 625,
+   "alto": 520
+  }
+ },
+ {
+  "id": "pulqui-60499-gris",
+  "marca": "pulqui",
+  "codigo": "60499",
+  "tipo": "Puertas",
+  "descripcion": "Puerta - PULQUI ALFA 3230 FERTILIZADORA",
+  "color": "Gris",
+  "agujeros": "12",
+  "medidas": "981 × 1417 mm",
+  "imagen": {
+   "archivo": "cr-6809ae3bba33.webp",
+   "ancho": 640,
+   "alto": 498
+  }
+ },
+ {
+  "id": "pulqui-60541-verde",
+  "marca": "pulqui",
+  "codigo": "60541",
+  "tipo": "Puertas",
+  "descripcion": "Puerta - PULQUI",
+  "color": "Verde",
+  "agujeros": "11",
+  "medidas": "890 × 1303 mm",
+  "imagen": {
+   "archivo": "cr-2d269d03f7f8.webp",
+   "ancho": 640,
+   "alto": 517
+  }
+ },
+ {
+  "id": "pulqui-60459-gris",
+  "marca": "pulqui",
+  "codigo": "60459",
+  "tipo": "Lunetas",
+  "descripcion": "Luneta - PULQUI ALFA 3230",
+  "color": "Gris",
+  "medidas": "1057 × 417 mm",
+  "imagen": {
+   "archivo": "cr-f6e7f40d0f27.webp",
+   "ancho": 640,
+   "alto": 426
   }
  }
 ]
