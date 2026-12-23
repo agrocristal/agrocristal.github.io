@@ -49,7 +49,7 @@ debe publicar hasta corregirlo.
 
 | Qué | Campo |
 |---|---|
-| Número comercial de WhatsApp | `whatsappNumero` (solo dígitos: `5493512962499`) y `whatsappNumeroVisible` |
+| Número comercial de WhatsApp | `whatsappNumero` (solo dígitos: `5493512694567`) y `whatsappNumeroVisible` |
 | Cantidad mínima mayorista por código | `minimoMayorista` (hoy `4`) |
 | Mensaje del botón flotante | `mensajeConsultaGeneral` |
 | Texto de la burbuja | `burbujaWhatsapp` |

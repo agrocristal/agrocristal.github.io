@@ -8,11 +8,11 @@ window.AGROCRISTAL_CONFIG = {
 
   /* Número comercial de WhatsApp en formato internacional, SOLO dígitos:
      54 (Argentina) + 9 (celular) + código de área sin 0 + número sin 15.
-     Ejemplo actual: +54 9 351 296-2499  ->  "5493512962499"            */
-  whatsappNumero: "5493512962499",
+     Ejemplo actual: +54 9 3512 69-4567  ->  "5493512694567"            */
+  whatsappNumero: "5493512694567",
 
   /* Cómo se muestra el número a las personas (texto visible). */
-  whatsappNumeroVisible: "+54 9 351 296-2499",
+  whatsappNumeroVisible: "+54 9 3512 69-4567",
 
   /* Cantidad mínima de unidades POR CÓDIGO para una cotización mayorista.
      Cada código de la solicitud debe tener al menos esta cantidad. */
