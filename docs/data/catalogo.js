@@ -7828,6 +7828,21 @@ window.AGROCRISTAL_CATALOGO = {
    "ancho": 640,
    "alto": 426
   }
+ },
+ {
+  "id": "pla-60232-gris",
+  "marca": "pla",
+  "codigo": "60232",
+  "tipo": "Puertas",
+  "descripcion": "Puerta izquierda - PLA MAP 2",
+  "color": "Gris",
+  "agujeros": "11",
+  "medidas": "795 × 1288 mm",
+  "imagen": {
+   "archivo": "cr-5f6c80ba0d4a.webp",
+   "ancho": 426,
+   "alto": 435
+  }
  }
 ]
 };
