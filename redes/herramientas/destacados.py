@@ -1,9 +1,10 @@
 import os, sys, math
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
-import posts  # reuse truck/box drawings (also re-renders posts, harmless)
+import posts
+import cairocffi as cairo
 
-OUT = '/home/claude/out/destacados'
+OUT = '/home/claude/out/destacados-v2'
 os.makedirs(OUT, exist_ok=True)
 DW, DH = 1080, 1920
 CX, CY, R = DW/2, DH/2, 330
@@ -48,11 +49,27 @@ def ic_preguntas(c):
 
 
 def ic_entregas(c):
-    posts.box(c, CX, CY - 10, 330, CARBON)
+    w = 300; cx, cy = CX, CY - 10
+    c.save(); c.set_line_width(40); c.set_source_rgb(*CARBON); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(cx, cy - w*0.5); c.line_to(cx + w*0.5, cy - w*0.25); c.line_to(cx + w*0.5, cy + w*0.3)
+    c.line_to(cx, cy + w*0.55); c.line_to(cx - w*0.5, cy + w*0.3); c.line_to(cx - w*0.5, cy - w*0.25); c.close_path(); c.stroke()
+    c.move_to(cx - w*0.5, cy - w*0.25); c.line_to(cx, cy); c.line_to(cx + w*0.5, cy - w*0.25); c.stroke()
+    c.move_to(cx, cy); c.line_to(cx, cy + w*0.55); c.stroke()
+    c.restore()
+
+
+def ic_resenas(c):
+    r1, r2 = 200, 82
+    c.move_to(CX, CY - r1 - 10)
+    for k in range(1, 10):
+        ang = -math.pi/2 + k*math.pi/5
+        r = r2 if k % 2 else r1
+        c.line_to(CX + r*math.cos(ang), CY - 10 + r*math.sin(ang))
+    c.close_path(); c.set_source_rgb(*CARBON); c.fill()
 
 
 ITEMS = [("1-catalogo", ic_catalogo), ("2-como-cotizar", ic_cotizar), ("3-envios", ic_envios),
-         ("4-preguntas", ic_preguntas), ("5-entregas", ic_entregas)]
+         ("4-entregas", ic_entregas), ("5-preguntas", ic_preguntas), ("6-resenas", ic_resenas)]
 
 for name, fn in ITEMS:
     s, c = base(); fn(c); s.write_to_png(f'{OUT}/{name}.png')

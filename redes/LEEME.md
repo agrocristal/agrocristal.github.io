@@ -12,7 +12,8 @@ Piezas para Instagram (@agrocristal.cba) y Facebook. Esta carpeta **no se public
 ## Contenido
 - `tanda2/publicaciones/`: publicaciones 05 a 12 (1080×1350).
   - 05 Marcas · 06 Búsqueda por foto · 07 Particulares y mayoristas · 08 Formas de pago · 09 Embalaje · 10 Tipos de cristales · 11 Por qué elegirnos · 12 Parabrisas para camiones.
-- `tanda2/destacados/`: tapas de destacados (1080×1920): Catálogo · Cómo cotizar · Envíos · Preguntas · Entregas.
+- `destacados/`: tapas de destacados (1080×1920), en el orden en que van en el perfil: Catálogo · Cómo cotizar · Envíos · Entregas · Preguntas · Reseñas.
+  - Reseñas se publica solo con capturas reales de clientes.
 - `tanda2/textos-para-publicar.txt`: textos y hashtags de las publicaciones 01 a 12, más el orden sugerido.
 - `productos/`: publicaciones por producto, una por código.
   - `liebherr-kr-60715.jpg`: parabrisas del conductor Liebherr KR, código 60715.
