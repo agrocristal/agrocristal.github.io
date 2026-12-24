@@ -12,8 +12,16 @@ Piezas para Instagram (@agrocristal.cba) y Facebook. Esta carpeta **no se public
 ## Contenido
 - `tanda2/publicaciones/`: publicaciones 05 a 12 (1080×1350).
   - 05 Marcas · 06 Búsqueda por foto · 07 Particulares y mayoristas · 08 Formas de pago · 09 Embalaje · 10 Tipos de cristales · 11 Por qué elegirnos · 12 Parabrisas para camiones.
-- `destacados/`: tapas de destacados (1080×1920), en el orden en que van en el perfil: Catálogo · Cómo cotizar · Envíos · Entregas · Preguntas · Reseñas.
-  - Reseñas se publica solo con capturas reales de clientes.
+- `destacados/`: tapas de las historias destacadas (1080×1920), 5 globitos en este orden:
+  - 1 Marcas · 2 Cómo cotizar · 3 Envíos · 4 Preguntas · 5 Nosotros (la tapa de Nosotros está pendiente).
+  - Más adelante, Nosotros puede pasar a ser Reseñas, solo con capturas reales de clientes.
+- `historias/`: contenido de cada destacado (1080×1920). Abajo queda espacio para el sticker de enlace o de WhatsApp.
+  - Marcas: `marcas-historia.png` (los 27 logos, con la aclaración de compatibles).
+  - Cómo cotizar: `como-cotizar-historia.png` (3 pasos y el tip de la foto).
+  - Envíos, en este orden: `formas-de-envio-historia.png`, `cajon-madera-historia.png`, `caja-carton-historia.png`.
+  - Preguntas: `preguntas-historia.png` (stock, venta por unidad, pagos y "si no sé el código").
+- `fotos/`: fotos reales del embalaje, ya limpias. Se borraron la escritura de pedidos, el logo y el nombre del proveedor y los carteles internos.
+  - Las fotos donde el nombre del proveedor aparece grande, o donde hay personas, no se usan.
 - `tanda2/textos-para-publicar.txt`: textos y hashtags de las publicaciones 01 a 12, más el orden sugerido.
 - `guia-perfil-y-whatsapp.md`: textos del perfil y los pasos para Android (cuenta profesional, WhatsApp Business y botón de WhatsApp en Instagram y Facebook).
 - `productos/`: publicaciones por producto, una por código.
