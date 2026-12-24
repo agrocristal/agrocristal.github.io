@@ -301,7 +301,7 @@
     $('year').textContent = new Date().getFullYear();
     $('factCristales').textContent = PRODUCTS.length;
     $('factMarcas').textContent = DATA.marcas.length;
-    $('factMarcasTxt').textContent = DATA.marcas.length + ' marcas de maquinaria';
+    $('factMarcasTxt').textContent = DATA.marcas.length + ' marcas';
     $('factCristalesTxt').textContent = PRODUCTS.length + ' cristales';
     $('factMin').textContent = MIN;
     qsa('.js-min').forEach(function (e) { e.textContent = MIN; });

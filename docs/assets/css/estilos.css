@@ -150,7 +150,7 @@ h2{font:800 clamp(26px,3.2vw,38px)/1.05 var(--display);letter-spacing:-.01em}
 }
 .hero-deco{position:absolute;inset:0;pointer-events:none;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%232f6206' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%2386d508'/%3E%3Cstop offset='1' stop-color='%234f8f0d' stop-opacity='.2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-60 560C300 330 820 250 1500 330' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cpath d='M-60 600C340 390 860 320 1500 390' fill='none' stroke='%2386d508' stroke-opacity='.18' stroke-width='2'/%3E%3Cpath d='M820 70C1050 40 1260 120 1380 260' fill='none' stroke='url(%23g)' stroke-width='14' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%232f6206' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%2386d508'/%3E%3Cstop offset='1' stop-color='%234f8f0d' stop-opacity='.2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-60 520C380 610 1060 610 1500 520' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cpath d='M-60 560C400 640 1040 640 1500 560' fill='none' stroke='%2386d508' stroke-opacity='.18' stroke-width='2'/%3E%3Cpath d='M1190 -30C1320 -10 1420 50 1470 140' fill='none' stroke='url(%23g)' stroke-width='14' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg stroke='%23ffffff' stroke-linecap='round'%3E%3Cpath d='M420 40L250 330' stroke-opacity='.06' stroke-width='38'/%3E%3Cpath d='M500 40L330 330' stroke-opacity='.04' stroke-width='16'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat:no-repeat;background-size:100% 100%,620px 620px;background-position:center,right 4% top -40px}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:48px;align-items:center;padding:64px 24px 72px}
@@ -939,3 +939,7 @@ body.ov-lb .fab,body.ov-lb .mobile-bar{display:none}
   .mode-chip{padding:6px 9px;gap:6px}
   .top-actions{gap:6px}
 }
+
+/* inicio: dos accesos rápidos */
+.hero-quick{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
+@media (max-width:760px){.hero-quick{grid-template-columns:1fr}}
