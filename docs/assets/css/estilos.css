@@ -943,3 +943,14 @@ body.ov-lb .fab,body.ov-lb .mobile-bar{display:none}
 /* inicio: dos accesos rápidos */
 .hero-quick{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
 @media (max-width:760px){.hero-quick{grid-template-columns:1fr}}
+
+/* inicio: presentación breve de la empresa */
+.home-about{padding:8px 0 48px}
+.home-about-in{max-width:860px}
+.home-about-copy{padding:28px 30px;border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--lime);box-shadow:var(--shadow)}
+.home-about-copy h2{margin:0 0 12px;font:800 clamp(24px,3vw,32px)/1.1 var(--display);font-style:italic;text-transform:uppercase;color:var(--ink)}
+.home-about-copy p{margin:0 0 10px;font-size:16.5px;line-height:1.6;color:var(--text)}
+.home-about-link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:700;color:var(--green-dk);text-decoration:none}
+.home-about-link svg{width:16px;height:16px}
+.home-about-link:hover{text-decoration:underline}
+@media (max-width:760px){.home-about-copy{padding:22px 20px}}
