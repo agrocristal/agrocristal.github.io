@@ -755,7 +755,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "metalfor",
   "codigo": "60677",
   "tipo": "Ventanas",
-  "descripcion": "Ventana trasera FIJA izquierda METALFOR FUMIGADORA",
+  "descripcion": "Ventana trasera FIJA izquierda y derecha METALFOR FUMIGADORA",
   "color": "Verde",
   "medidas": "742 × 700 mm",
   "codigoFabricante": {
@@ -773,7 +773,7 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "metalfor",
   "codigo": "60677",
   "tipo": "Ventanas",
-  "descripcion": "Ventana trasera FIJA izquierda METALFOR FUMIGADORA",
+  "descripcion": "Ventana trasera FIJA izquierda y derecha METALFOR FUMIGADORA",
   "color": "Gris claro",
   "medidas": "742 × 700 mm",
   "codigoFabricante": {
