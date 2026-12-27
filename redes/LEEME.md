@@ -10,6 +10,12 @@ Piezas para Instagram (@agrocristal.cba) y Facebook. Esta carpeta **no se public
 - Colores: carbón `#0c100b`, lima `#86d508`, blanco. Tipografía Barlow / Barlow Semi Condensed, la misma del sitio.
 
 ## Contenido
+- `tanda1/`: primera tanda, tal como se entregó en `agrocristal-redes-v2.zip`.
+  - Publicaciones (1080×1350): `01-logo.png` · `02-como-cotizar.png` · `03-croquis-y-medidas.png` · `04-envios.png`.
+  - Foto de perfil (1080×1080): `perfil-logo-verde.png` (recomendada) y `perfil-logo-negro.png` (alternativa).
+  - Portada de Facebook (1640×624): `portada-facebook.png`.
+  - `textos-publicaciones.txt`: textos originales, solo como archivo. Para publicar, usar los de `tanda2/textos-para-publicar.txt`, que son más nuevos.
+  - **Antes de publicar la 04:** la imagen dice que el retiro por fábrica es solo en Córdoba (también es en Buenos Aires) y no aclara que la entrega a domicilio está sujeta a evaluación.
 - `tanda2/publicaciones/`: publicaciones 05 a 12 (1080×1350).
   - 05 Marcas · 06 Búsqueda por foto · 07 Particulares y mayoristas · 08 Formas de pago · 09 Embalaje · 10 Tipos de cristales · 11 Por qué elegirnos · 12 Parabrisas para camiones.
 - `destacados/`: tapas de las historias destacadas (1080×1920), 5 globitos en este orden:
@@ -29,8 +35,6 @@ Piezas para Instagram (@agrocristal.cba) y Facebook. Esta carpeta **no se public
 - `fondos/`: fotos reales para usar de fondo, de Pexels (licencia gratuita para uso comercial).
   - `obra-pexels-38520038.png`: obra en construcción, para grúas y maquinaria vial.
 - `herramientas/`: los scripts en Python (cairo + Pillow + OpenCV + rembg) que generaron las piezas. Las rutas están escritas para el entorno donde se armaron.
-
-La primera tanda (publicaciones 01 a 04, foto de perfil y portada de Facebook, en `agrocristal-redes-v2.zip`) se entregó antes y no está en esta carpeta.
 
 ## Formato de publicación por producto
 1. Nico manda la foto de la máquina y el código.
