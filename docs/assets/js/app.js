@@ -1092,12 +1092,9 @@
       saveForm();
     }
     var may = state.mode === 'mayorista';
-    // Particulares: sin opción a granel ni retiro con transporte propio.
-    [['embalaje', 'granel'], ['tmodo', 'retira']].forEach(function (k) {
-      var r = document.querySelector('input[name="' + k[0] + '"][value="' + k[1] + '"]');
-      if (!may && r && r.checked) { r.checked = false; state.form[k[0]] = ''; saveForm(); }
-    });
-    $('optGranel').hidden = !may;
+    // Particulares: sin retiro con transporte propio.
+    var ret = document.querySelector('input[name="tmodo"][value="retira"]');
+    if (!may && ret && ret.checked) { ret.checked = false; state.form.tmodo = ''; saveForm(); }
     $('optRetira').hidden = !may;
     if (!may && e === 'transporte' && !radioVal('tmodo')) {
       var dep = document.querySelector('input[name="tmodo"][value="deposito"]');
@@ -1209,7 +1206,7 @@
         if (!radioVal('entrega') || (radioVal('entrega') === 'domicilio' && state.mode !== 'mayorista')) return 'Elegí cómo querés recibir tu pedido.';
         return '';
       case 'Embalaje':
-        if (radioVal('entrega') === 'retiro' && !radioVal('embalaje')) return state.mode === 'mayorista' ? 'Elegí si lo llevás a granel, en caja de cartón o en cajón de madera.' : 'Elegí caja de cartón o cajón de madera.';
+        if (radioVal('entrega') === 'retiro' && !radioVal('embalaje')) return 'Elegí si lo llevás a granel, en caja de cartón o en cajón de madera.';
         return '';
       case 'Tmodo':
         if (radioVal('entrega') === 'transporte' && !radioVal('tmodo')) return 'Elegí cómo llega el pedido al transporte.';
