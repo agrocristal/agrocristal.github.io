@@ -13,8 +13,10 @@ docs/                       ← ESTA es la carpeta que se publica
   assets/img/                logo, ícono y la imagen para compartir
   assets/css/estilos.css     diseño
   assets/js/app.js           funcionamiento
+  marcas/                    una página por marca para Google (generadas, no editar a mano)
   assets/fuentes/            tipografía Barlow (licencia libre OFL incluida)
 herramientas/
+  generar_marcas.py          crea las páginas por marca y el sitemap desde el catálogo
   verificar_publicacion.py   control previo a publicar
 redes/                       piezas de Instagram y Facebook (no se publica en el sitio; ver redes/LEEME.md)
 cotizador/                   sistema interno de cotizaciones (no se publica en el sitio; ver cotizador/LEEME.md)
@@ -91,18 +93,20 @@ flotante, mensajes, validaciones, barra de progreso y textos).
 - Nunca agregues campos de precio: el verificador lo detecta y bloquea la publicación.
 
 **Importante después de cada cambio:** en `docs/index.html`, cambiá el número `?v=...` de los archivos `.css` y `.js` (por ejemplo `?v=20261205a`). Así los navegadores descargan la versión nueva en lugar de mostrar la guardada.
+Después corré `python3 herramientas/generar_marcas.py`, que actualiza las páginas por marca y el sitemap.
 
 ## 5. Qué hace la aplicación
 
 - Catálogo con buscador (código, marca, modelo o descripción; tolera mayúsculas,
-  acentos, espacios y guiones), filtros de marca y tipo/ubicación, y botón
+  acentos, espacios, guiones, errores de escritura, plurales y sinónimos; si el modelo
+  no figura, muestra lo más parecido y lo avisa), filtros de marca y tipo/ubicación, y botón
   para limpiar filtros.
 - Modalidad **particular** (desde 1 unidad) o **mayorista** (mínimo configurable
   por código, 4 hoy: cada código de la solicitud debe llegar a ese mínimo), cambiable en
   cualquier momento sin perder la selección.
 - "Mi cotización" en 3 pasos: cristales → datos y entrega → WhatsApp.
-- Barra de progreso mayorista, validación de CUIT/CUIL con dígito verificador,
-  empresa obligatoria solo para mayoristas.
+- Barra de progreso mayorista, validación de CUIT/CUIL con dígito verificador
+  (opcional para particulares), empresa y CUIT obligatorios solo para mayoristas.
 - Envío por `https://wa.me/NUMERO?text=...` desde un enlace directo (sin ventanas
   emergentes), con protección contra doble clic, botón **Copiar solicitud** y
   alternativa para solicitudes muy extensas.

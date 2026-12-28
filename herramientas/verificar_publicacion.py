@@ -55,6 +55,13 @@ for c in j['cristales']:
     extra = set(c) - {'id', 'marca', 'codigo', 'tipo', 'descripcion', 'color', 'agujeros', 'medidas', 'codigoFabricante', 'imagen'}
     if extra: mal('Campos no previstos en %s: %s (¿datos privados?)' % (c['id'], extra))
 
+# Las páginas por marca se generan desde el catálogo: tienen que estar al día.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import generar_marcas
+if os.path.realpath(RAIZ) == os.path.realpath(generar_marcas.DOCS):
+    for r in generar_marcas.desactualizadas():
+        mal('Desactualizado: %s (correr python3 herramientas/generar_marcas.py)' % r)
+
 print('Cristales: %d · Marcas: %d' % (n, len(marcas)))
 if problemas:
     print('\n%d PROBLEMA(S) — NO PUBLICAR:' % len(problemas))

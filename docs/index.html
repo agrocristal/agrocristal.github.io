@@ -41,7 +41,7 @@
 </script>
 <link rel="preload" href="assets/fuentes/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/barlow-semi-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261228a">
 </head>
 <body>
 
@@ -243,6 +243,8 @@
         <button type="button" class="btn btn-dark cat-idle-all" id="showAll">Ver todo el catálogo <span id="showAllN"></span></button>
       </div>
 
+      <div class="search-note" id="searchNote" aria-live="polite" hidden></div>
+
       <div class="cards" id="cards" aria-live="off"></div>
 
       <div class="empty" id="empty" hidden>
@@ -307,6 +309,7 @@
       <h3>Navegación</h3>
       <a href="#catalogo">Catálogo de cristales</a>
       <a href="#marcas">Marcas</a>
+      <a href="marcas/">Cristales por marca</a>
       <a href="#modalidades">Particulares y mayoristas</a>
       <a href="#entregas">Formas de entrega</a>
       <a href="#preguntas">Preguntas frecuentes</a>
@@ -616,7 +619,7 @@
             <p class="err" id="eEmpresa"></p>
           </div>
           <div class="f full">
-            <label for="fCuit">CUIT/CUIL <span class="req">*</span></label>
+            <label for="fCuit">CUIT/CUIL <span class="req" id="cuitReq" hidden>*</span><span class="opt" id="cuitOpt">(opcional)</span></label>
             <input id="fCuit" name="cuit" type="text" inputmode="numeric" autocomplete="off" placeholder="20-12345678-9" maxlength="13">
             <p class="err" id="eCuit"></p>
           </div>
@@ -820,8 +823,8 @@
 
 <noscript><div class="noscript">Para usar el catálogo y armar tu cotización necesitás habilitar JavaScript en tu navegador.</div></noscript>
 
-<script src="assets/js/config.js?v=20261227a"></script>
-<script src="data/catalogo.js?v=20261227a"></script>
-<script src="assets/js/app.js?v=20261227a"></script>
+<script src="assets/js/config.js?v=20261228a"></script>
+<script src="data/catalogo.js?v=20261228a"></script>
+<script src="assets/js/app.js?v=20261228a"></script>
 </body>
 </html>

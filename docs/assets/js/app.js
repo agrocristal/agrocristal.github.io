@@ -363,6 +363,12 @@
     var inp = $('brandQ'), g = $('brandGrid');
     function run() {
       var q = norm(inp.value).trim(), qc = compact(inp.value), shown = 0, last = null;
+      // Si nadie coincide tal cual, se prueba con la marca corregida ("jhon deere", "cat").
+      if (q && !DATA.marcas.some(function (b) { return norm(b.nombre).indexOf(q) >= 0 || compact(b.nombre).indexOf(qc) >= 0; })) {
+        var c = interpretar(q).conocidas.filter(function (k) { return BRAND_WORDS[k.w] || MARCA_ALIAS[k.w]; })
+          .map(function (k) { return k.alts[0]; }).join(' ');
+        if (c) { q = c; qc = compact(c); }
+      }
       qsa('.brand-tile', g).forEach(function (t) {
         var b = BRANDS[t.getAttribute('data-brand')];
         var hay = norm(b.nombre), hc = compact(b.nombre);
@@ -503,32 +509,174 @@
     $('showAll').addEventListener('click', function () { state.showAll = true; applyFilters(); });
   }
 
-  function matchesText(x, q) {
-    if (!q) return true;
-    var nq = norm(q);
-    if (!nq) return true;
-    var cq = compact(q);
+  /* ------------------------------------------------- búsqueda flexible
+     1) Coincidencia exacta de siempre.
+     2) Si no hay resultados: corrige errores de escritura, plurales y sinónimos.
+     3) Si el modelo no figura: muestra lo más parecido y lo avisa.          */
+  function matchesText(x, nq, cq, toks) {
     if (cq && x.hayC.indexOf(cq) >= 0) return true;
-    var toks = nq.split(' ');
     for (var i = 0; i < toks.length; i++) {
-      var t = toks[i]; if (!t) continue;
-      if (x.hay.indexOf(t) < 0 && x.hayC.indexOf(compact(t)) < 0) return false;
+      if (x.hay.indexOf(toks[i]) < 0 && x.hayC.indexOf(compact(toks[i])) < 0) return false;
     }
     return true;
   }
+  // Palabras que no ayudan a identificar el cristal.
+  var STOP = /^(a|al|de|del|el|la|los|las|un|una|para|por|con|y|o|mi|busco|necesito|quiero|cristal|cristales|vidri\w*|maquina|maquinas|maquinaria|modelo)$/;
+  // Cada palabra vale por cualquiera de las alternativas de su grupo.
+  var MARCA_ALIAS = {
+    jd: ['john deere'], cat: ['caterpillar'], mf: ['massey ferguson'], nh: ['new holland'], ih: ['case ih']
+  };
+  var GRUPOS = [
+    ['retroexcavadora', 'retropala', 'retroexcavador', 'retro'],
+    ['pulverizadora', 'pulverizador', 'fumigadora', 'fumigador', 'mosquito', 'autopropulsado', 'autopropulsada'],
+    ['cargadora', 'cargador', 'pala'],
+    ['ventana', 'ventanilla', 'lateral'],
+    ['luneta', 'trasero', 'trasera', 'posterior'],
+    ['delantero', 'delantera', 'frontal'],
+    ['movil', 'corrediza', 'corredizo'],
+    ['izquierda', 'izquierdo', 'izq'],
+    ['derecha', 'derecho', 'der']
+  ];
+  var ALTS = {};
+  GRUPOS.forEach(function (g) { g.forEach(function (w) { ALTS[w] = g; }); });
+  var TIPOS_MAQUINA = /^(tractor|cosechadora|sembradora|excavadora|motoniveladora|topadora|grua)$/;
+  function esMaquina(w) { return TIPOS_MAQUINA.test(w) || (ALTS[w] && GRUPOS.indexOf(ALTS[w]) < 3); }
+
+  // Palabras generales: solas no alcanzan para proponer un cristal "parecido".
+  var GENERICA = /^(parabrisas|puerta|puertas|lunetas|ventanas|ventilete|ventiletes|techo|techos|mirasurco|mirasurcos|otros|superior|inferior|fij[ao]|templado|laminad[ao]|plano|curvo|cabina|cabinas|banda|ceramica|color|gris|verde|bronce|incoloro)$/;
+  function identifica(c) { return !GENERICA.test(c.w) && !ALTS[c.w] && !esMaquina(c.w); }
+
+  var VOCAB = {}, BRAND_WORDS = {};
+  PRODUCTS.forEach(function (x) {
+    x.words = {};
+    (x.hay.match(/[a-zñ0-9]+/g) || []).forEach(function (w) { x.words[w] = 1; if (/^[a-zñ]{3,}$/.test(w)) VOCAB[w] = 1; });
+  });
+  Object.keys(ALTS).forEach(function (w) { if (w.length > 3) VOCAB[w] = 1; });
+  ['cosechadora', 'sembradora', 'topadora', 'tractor'].forEach(function (w) { VOCAB[w] = 1; });
+  DATA.marcas.forEach(function (b) { norm(b.nombre).split(' ').forEach(function (w) { BRAND_WORDS[w] = 1; }); });
+
+  // Distancia de edición; cuenta dos letras cambiadas de lugar como un solo error.
+  function distancia(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  function singular(w) {
+    if (VOCAB[w]) return w;
+    if (/es$/.test(w) && VOCAB[w.slice(0, -2)]) return w.slice(0, -2);
+    if (/s$/.test(w) && VOCAB[w.slice(0, -1)]) return w.slice(0, -1);
+    if (VOCAB[w + 's']) return w + 's';
+    return null;
+  }
+  // Devuelve la palabra conocida más cercana, o null si no se parece a ninguna.
+  function corregir(w) {
+    var ok = singular(w);
+    if (ok || !/^[a-zñ]+$/.test(w) || w.length < 3) return ok;
+    var max = w.length < 6 ? 1 : 2, best = null, bd = 99;
+    Object.keys(w.length < 4 ? BRAND_WORDS : VOCAB).forEach(function (v) {
+      if (v.length < 4 || Math.abs(v.length - w.length) > max) return;
+      if (max === 2 && v.length < 6) return;
+      var d = distancia(w, v) + (BRAND_WORDS[v] ? 0 : 0.5);
+      if (d < bd && d <= max + 0.5) { bd = d; best = v; }
+    });
+    return best;
+  }
+  // Una palabra larga coincide por comienzo; las cortas, solo enteras.
+  function tieneAlguna(x, alts) {
+    return alts.some(function (a) {
+      if (a.indexOf(' ') > 0) return x.hay.indexOf(a) >= 0;
+      if (x.words[a]) return true;
+      return a.length > 4 && x.hay.indexOf(a) >= 0;
+    });
+  }
+  function interpretar(nq) {
+    var conocidas = [], modelos = [], desconocidas = [], texto = [];
+    nq.replace(/[^a-zñ0-9\-\/. ]/g, ' ').split(/\s+/).forEach(function (t) {
+      if (!t || STOP.test(t)) return;
+      if (/\d/.test(t)) { modelos.push(t); texto.push(t); return; }
+      t = t.replace(/[^a-zñ]/g, ''); if (!t) return;
+      if (MARCA_ALIAS[t]) { conocidas.push({ w: t, alts: MARCA_ALIAS[t] }); texto.push(MARCA_ALIAS[t][0]); return; }
+      var v = ALTS[t] ? t : corregir(t);
+      if (!v) { desconocidas.push(t); return; }
+      conocidas.push({ w: v, alts: ALTS[v] || [v] });
+      texto.push(v);
+    });
+    return { conocidas: conocidas, modelos: modelos, desconocidas: desconocidas, texto: texto.join(' ') };
+  }
+  function parecidoModelo(x, modelos) {
+    var best = 0;
+    modelos.forEach(function (m) {
+      var mc = compact(m);
+      Object.keys(x.words).forEach(function (w) {
+        if (!/\d/.test(w)) return;
+        var n = 0; while (n < w.length && n < mc.length && w[n] === mc[n]) n++;
+        if (n >= 2 && n > best) best = n;
+      });
+    });
+    return best;
+  }
+  function compilar(q) {
+    var nq = norm(q), all = { ids: null, rank: null, nota: '' };
+    if (!nq) return all;
+    var cq = compact(q), toks = nq.split(' ');
+    function armar(lista, nota, rank) {
+      var ids = {}; lista.forEach(function (x) { ids[x.p.id] = 1; });
+      return { ids: ids, rank: rank || null, nota: nota };
+    }
+    var ex = PRODUCTS.filter(function (x) { return matchesText(x, nq, cq, toks); });
+    if (ex.length) return armar(ex, '');
+    // Los parabrisas de camión no están en el catálogo: se deja el aviso para consultar por WhatsApp.
+    if (/\bcamion/.test(nq)) return armar([], '');
+    var r = interpretar(nq);
+    function buscar(con, mod) {
+      if (!con.length && !mod.length) return [];
+      return PRODUCTS.filter(function (x) {
+        return con.every(function (c) { return tieneAlguna(x, c.alts); }) &&
+          mod.every(function (m) { return x.hayC.indexOf(compact(m)) >= 0; });
+      });
+    }
+    if (!r.desconocidas.length) {
+      var res = buscar(r.conocidas, r.modelos);
+      if (res.length) return armar(res, 'corregida:' + r.texto);
+    }
+    if (!r.conocidas.some(identifica)) return armar([], '');
+    // Se afloja de a poco: primero el tipo de máquina, después el modelo y por último el tipo de cristal.
+    var sinMaq = r.conocidas.filter(function (c) { return !esMaquina(c.w); });
+    var marca = sinMaq.filter(function (c) { return BRAND_WORDS[c.w] || MARCA_ALIAS[c.w]; });
+    var intentos = [[sinMaq, r.modelos], [r.conocidas, []], [sinMaq, []], [marca, r.modelos], [marca, []]];
+    for (var i = 0; i < intentos.length; i++) {
+      var l = buscar(intentos[i][0], intentos[i][1]);
+      if (!l.length) continue;
+      var rank = {};
+      l.forEach(function (x) { rank[x.p.id] = parecidoModelo(x, r.modelos); });
+      return armar(l, 'parecida', rank);
+    }
+    return armar([], '');
+  }
+  var ultimaBusqueda = { q: null, r: null };
+  function busqueda() {
+    if (ultimaBusqueda.q !== state.f.q) ultimaBusqueda = { q: state.f.q, r: compilar(state.f.q) };
+    return ultimaBusqueda.r;
+  }
   function filtered(skip) {
-    var f = state.f;
+    var f = state.f, b = busqueda();
     var res = PRODUCTS.filter(function (x) {
       if (skip !== 'brand' && f.brand && x.p.marca !== f.brand) return false;
       if (skip !== 'type' && f.type && x.p.tipo !== f.type) return false;
       if (skip !== 'color' && f.color && (x.p.color || '') !== f.color) return false;
-      return matchesText(x, f.q);
+      return !b.ids || !!b.ids[x.p.id];
     });
     var cq = compact(f.q);
     if (cq && !skip) {
       res = res.map(function (x) {
         var r = x.codeC === cq || x.fabC === cq ? 0 : (x.codeC.indexOf(cq) === 0 ? 1 : 2);
-        return { x: x, r: r };
+        return { x: x, r: b.rank ? -b.rank[x.p.id] : r };
       }).sort(function (a, b) { return a.r - b.r; }).map(function (o) { return o.x; });
     }
     return res;
@@ -554,6 +702,7 @@
     $('clearFilters').disabled = !(n || state.f.q || state.showAll);
     renderActiveBrand();
     var total = current.length;
+    renderSearchNote(total);
     var idle = !state.f.q.trim() && !state.f.brand && !state.f.type && !state.showAll;
     $('catIdle').hidden = !idle;
     $('filters').classList.toggle('is-idle', idle);
@@ -576,6 +725,17 @@
       var q = (state.f.q || '').trim();
       $('emptyWa').href = waLink(FOTO_MSG + q);
       if ($('emptyTruck')) $('emptyTruck').href = waLink(CAMION_MSG + q);
+    }
+  }
+  function renderSearchNote(total) {
+    var el = $('searchNote'), n = total ? busqueda().nota : '';
+    el.hidden = !n;
+    if (!n) { el.innerHTML = ''; return; }
+    if (n === 'parecida') {
+      el.innerHTML = '<p><b>No encontramos exactamente “' + esc(state.f.q.trim()) + '”.</b> Te mostramos lo más parecido del catálogo. Si no es el tuyo, mandanos una foto y lo buscamos por vos.</p>' +
+        '<a class="btn btn-wa" href="' + esc(waLink(FOTO_MSG + state.f.q.trim())) + '" target="_blank" rel="noopener noreferrer">' + svg('i-wa') + ' Enviar foto por WhatsApp</a>';
+    } else {
+      el.innerHTML = '<p>Mostrando resultados para <b>“' + esc(n.slice(10)) + '”</b>.</p>';
     }
   }
   function renderActiveBrand() {
@@ -896,6 +1056,8 @@
     $('modeChipText').innerHTML = m === 'mayorista' ? '<span class="mc-pre">Cliente </span><span class="mc-m">mayorista</span>' : m === 'particular' ? '<span class="mc-pre">Cliente </span><span class="mc-m">particular</span>' : '<span class="mc-pre">Elegí tu </span><span class="mc-m">modalidad</span>';
     $('modeChip').classList.toggle('set', !!m);
     $('modeChip').classList.toggle('wholesale', m === 'mayorista');
+    $('cuitReq').hidden = m !== 'mayorista';
+    $('cuitOpt').hidden = m === 'mayorista';
     $('wrapEmpresa').hidden = m !== 'mayorista';
     if ($('optDomicilio')) renderEntrega();
     if (m !== 'mayorista') setErr('Empresa', '');
@@ -1183,7 +1345,7 @@
         return '';
       case 'Cuit':
         var d = cuitDigits(v);
-        if (!d) return 'Ingresá tu CUIT/CUIL.';
+        if (!d) return state.mode === 'mayorista' ? 'Ingresá tu CUIT/CUIL.' : '';
         if (/[^\d]/.test(d)) return 'El CUIT/CUIL solo puede tener números y guiones.';
         if (d.length !== 11) return 'El CUIT/CUIL debe tener 11 números (tenés ' + d.length + ').';
         if (!cuitValid(d)) return 'Ingresá un CUIT/CUIL válido. Revisá los números: el dígito verificador no coincide.';
@@ -1300,7 +1462,7 @@
     L.push('*DATOS DEL CLIENTE*');
     L.push('Nombre y apellido: ' + clean(f.nombre));
     if (may) L.push('Empresa: ' + clean(f.empresa));
-    L.push('CUIT/CUIL: ' + cuitFormat(cuitDigits(f.cuit)));
+    if (cuitDigits(f.cuit)) L.push('CUIT/CUIL: ' + cuitFormat(cuitDigits(f.cuit)));
     L.push('');
     var e = entregaActual();
     L.push('*FORMA DE ENTREGA*');
@@ -1501,6 +1663,17 @@
   renderBadges();
   applyFilters();
   renderDrawer();
+  // Enlaces desde las páginas de marca: /?marca=john-deere o /?cristal=ID
+  (function () {
+    var m = /[?&](marca|cristal)=([a-z0-9-]+)/i.exec(location.search);
+    if (!m) return;
+    var id = m[2], x = m[1] === 'cristal' ? BY_ID[id] : null, marca = x ? x.p.marca : id;
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* */ }
+    if (!BRANDS[marca]) return;
+    state.f.brand = marca;
+    applyFilters();
+    setTimeout(function () { scrollToCatalog(); if (x) openProduct(id); }, 60);
+  })();
   document.documentElement.classList.add('ag-on');
 
   // Exposición mínima para pruebas automáticas (sin datos personales).
