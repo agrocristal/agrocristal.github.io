@@ -107,11 +107,11 @@ def p08():
     rows = [("Particulares", ["Transferencia bancaria"]),
             ("Mayoristas", ["Transferencia bancaria", "eCheq"])]
     for t, opts in rows:
-        h = 140 + 84 * len(opts)
+        h = 116 + 74 * len(opts)
         card(c, 72, y, W - 144, h)
-        text(c, t.upper(), 112, y + 70, BODY, 28, LIME, True, spacing=3)
+        text(c, t.upper(), 112, y + 58, BODY, 28, LIME, True, spacing=3)
         for k, o in enumerate(opts):
-            yy = y + 160 + k * 84
+            yy = y + 138 + k * 74
             c.arc(126, yy - 17, 14, 0, 2*math.pi); c.set_source_rgb(*LIME); c.fill()
             text(c, o, 160, yy, DISPLAY7, 60, WHITE, True)
         y += h + 30
