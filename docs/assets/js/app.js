@@ -151,7 +151,7 @@
   }
   function removeItem(id) {
     state.items = state.items.filter(function (it) { return it.id !== id; });
-    toast('El cristal fue eliminado de tu solicitud.', 'info');
+    toast('El cristal se quitó de tu cotización.', 'info');
     quoteChanged();
   }
   function setMode(m, silent) {
@@ -164,10 +164,10 @@
     if (changed) {
       qsa('.card-actions .stepper input, #pModal .stepper input').forEach(function (i) { i.value = defQty(); i.removeAttribute('aria-invalid'); });
     }
-    if (changed && !silent) {
+    if (changed && !silent && overlays.indexOf('drawer') < 0) {
       toast(m === 'mayorista'
-        ? 'Modalidad mayorista: mínimo ' + MIN + ' unidades por código.'
-        : 'Modalidad particular: podés cotizar desde una unidad.', 'info');
+        ? 'Mayorista: mínimo ' + MIN + ' unidades de cada código.'
+        : 'Particular: podés cotizar desde una unidad.', 'info');
     }
   }
   function quoteChanged() {
@@ -178,10 +178,16 @@
   }
 
   /* ---------------------------------------------------------- toasts */
+  // En el celular los avisos van justo arriba de los botones de "Mi cotización", sin tapar el título ni el cierre.
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      $('toasts').style.setProperty('--pie', $('drawerFoot').offsetHeight + 'px');
+    }).observe($('drawerFoot'));
+  }
   function toast(msg, kind, ms, withAction) {
     var wrap = $('toasts');
     var t = document.createElement('div');
-    t.className = 'toast ' + (kind || 'info');
+    t.className = 'toast ' + (kind === 'ok' || kind === 'warn' ? kind : 'nota');
     t.innerHTML = '<span class="toast-ico">' + svg(kind === 'ok' ? 'i-check' : 'i-info') + '</span><span class="toast-msg"></span>';
     t.querySelector('.toast-msg').textContent = msg;
     if (withAction) {
@@ -337,6 +343,14 @@
         '<span class="brand-count">' + n + ' ' + plural(n, 'cristal', 'cristales') + '</span></button>';
     }).join('');
     wireLogoFallback(g);
+    // En el celular se muestran primero las 8 marcas principales.
+    var more = $('brandMore');
+    more.textContent = 'Ver las ' + g.children.length + ' marcas';
+    g.classList.add('corta');
+    more.addEventListener('click', function () {
+      g.classList.remove('corta'); more.hidden = true;
+      var t = g.children[8]; if (t) t.focus({ preventScroll: true });
+    });
     g.addEventListener('click', function (e) {
       var t = e.target.closest('[data-brand]'); if (!t) return;
       state.f.brand = t.getAttribute('data-brand');
@@ -376,6 +390,8 @@
           hay.split(/\s+/).some(function (w) { return w.indexOf(q) === 0; });
         t.hidden = !ok; if (ok) { shown++; last = t; }
       });
+      g.classList.toggle('corta', !q && !$('brandMore').hidden);
+      $('brandMore').classList.toggle('no', !!q);
       $('brandQClear').hidden = !inp.value;
       $('brandEmpty').hidden = shown > 0;
       g.hidden = shown === 0;
@@ -507,6 +523,9 @@
       state.f.type = c.getAttribute('data-type'); applyFilters();
     });
     $('showAll').addEventListener('click', function () { state.showAll = true; applyFilters(); });
+    $('heroAll').addEventListener('click', function (e) {
+      e.preventDefault(); clearAll(); state.showAll = true; applyFilters(); scrollToCatalog();
+    });
   }
 
   /* ------------------------------------------------- búsqueda flexible
@@ -711,13 +730,13 @@
         return '<button type="button" class="chip" data-type="' + esc(t) + '">' + esc(t) + ' <span>' + (counts[t] || 0) + '</span></button>';
       }).join('');
       $('showAllN').textContent = '(' + total + ')';
-      $('resultCount').textContent = total + ' cristales disponibles';
+      $('resultCount').textContent = total + ' cristales en catálogo';
       $('cards').innerHTML = ''; state.shown = 0;
       $('loadMore').hidden = true; $('empty').hidden = true;
       return;
     }
     $('resultCount').textContent = total === PRODUCTS.length
-      ? total + ' cristales disponibles'
+      ? total + ' cristales en catálogo'
       : total + ' ' + plural(total, 'resultado', 'resultados');
     renderCards(true);
     $('empty').hidden = total > 0;
@@ -763,10 +782,10 @@
       return '<div class="' + cls + ' noimg"><svg class="noimg-ico" viewBox="0 0 120 80" aria-hidden="true">' +
         '<path class="g" d="M14 66 26 16Q28 10 35 10h50q7 0 9 6l12 50q1 4-3 4H17q-4 0-3-4z"/>' +
         '<path class="s" d="M40 22 32 52M50 22 44 44"/></svg>' +
-        '<span class="noimg-t">Croquis no disponible</span><span class="noimg-s">Consultá medidas por WhatsApp</span></div>';
+        '<span class="noimg-t">Dibujo no disponible</span><span class="noimg-s">Consultá medidas por WhatsApp</span></div>';
     }
     return '<div class="' + cls + '"><img src="img/croquis/' + esc(p.imagen.archivo) + '" width="' + p.imagen.ancho + '" height="' + p.imagen.alto +
-      '" alt="Croquis del cristal código ' + esc(p.codigo) + '" ' + (eager ? '' : 'loading="lazy" ') + 'decoding="async"></div>';
+      '" alt="Dibujo del cristal código ' + esc(p.codigo) + '" ' + (eager ? '' : 'loading="lazy" ') + 'decoding="async"></div>';
   }
   function stepperHTML(id, val, small) {
     return '<div class="stepper' + (small ? ' sm' : '') + '" data-id="' + esc(id) + '">' +
@@ -887,13 +906,13 @@
     var p = x.p;
     openProductId = id;
     $('pMedia').innerHTML = imgHTML(p, 'pm-img', true) +
-      (p.imagen ? '<p class="pm-hint">' + svg('i-search') + 'Tocá el croquis para verlo en pantalla completa.</p>' : '');
+      (p.imagen ? '<p class="pm-hint">' + svg('i-search') + 'Tocá el dibujo para verlo más grande.</p>' : '');
     var rows = detailsHTML(p, true);
     $('pInfo').innerHTML =
       '<div class="pm-brand">' + logoHTML(x.brand, 'pm-logo') + '<span class="tag-type">' + esc(p.tipo) + '</span></div>' +
       '<div class="card-code big"><span>Código</span><strong>' + esc(p.codigo) + '</strong></div>' +
       '<h2 id="pTitle">' + esc(p.descripcion) + '</h2>' +
-      '<dl class="pm-specs"><div><dt>Marca</dt><dd>' + esc(x.brand.nombre) + '</dd></div><div><dt>Tipo / ubicación</dt><dd>' + esc(p.tipo) + '</dd></div>' +
+      '<dl class="pm-specs"><div><dt>Marca</dt><dd>' + esc(x.brand.nombre) + '</dd></div><div><dt>Tipo de cristal</dt><dd>' + esc(p.tipo) + '</dd></div>' +
       rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
       '<div class="card-status pm-status" aria-live="polite"></div>' +
       '<div class="card-actions">' + stepperHTML(p.id, defQty(), false) +
@@ -966,7 +985,7 @@
     $('lbHint').textContent = matchMedia('(pointer: coarse)').matches
       ? 'Pellizcá para zoom · arrastrá para mover · doble toque'
       : 'Rueda del mouse para hacer zoom · arrastrá para mover · doble clic para acercar';
-    lbImg.alt = 'Croquis del cristal código ' + p.codigo;
+    lbImg.alt = 'Dibujo del cristal código ' + p.codigo;
     lbImg.onload = function () { lbLayout(); };
     lbImg.src = 'img/croquis/' + p.imagen.archivo;
     openOverlay($('lightbox'), 'lb');
@@ -1053,7 +1072,7 @@
       b.classList.toggle('on', on);
       if (b.getAttribute('role') === 'radio') b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    $('modeChipText').innerHTML = m === 'mayorista' ? '<span class="mc-pre">Cliente </span><span class="mc-m">mayorista</span>' : m === 'particular' ? '<span class="mc-pre">Cliente </span><span class="mc-m">particular</span>' : '<span class="mc-pre">Elegí tu </span><span class="mc-m">modalidad</span>';
+    $('modeChipText').innerHTML = m === 'mayorista' ? '<span class="mc-pre">Cliente </span><span class="mc-m">mayorista</span>' : m === 'particular' ? '<span class="mc-pre">Cliente </span><span class="mc-m">particular</span>' : '¿Particular o mayorista?';
     $('modeChip').classList.toggle('set', !!m);
     $('modeChip').classList.toggle('wholesale', m === 'mayorista');
     $('cuitReq').hidden = m !== 'mayorista';
@@ -1088,7 +1107,7 @@
   /* ------------------------------------------------------------ panel */
   function quoteIssue() {
     var u = totalUnits();
-    if (!state.items.length) return 'Todavía no seleccionaste ningún cristal.';
+    if (!state.items.length) return 'Todavía no elegiste ningún cristal.';
     if (!state.mode) return 'Elegí si sos cliente particular o mayorista para continuar.';
     var bajo = underMin();
     if (bajo.length) {
@@ -1124,8 +1143,8 @@
     var m = state.mode;
     $('modeHint').textContent = m === 'mayorista'
       ? 'Mínimo ' + MIN + ' unidades por código.'
-      : m === 'particular' ? 'Podés solicitar tu cotización desde una unidad.'
-        : 'Elegí tu modalidad para continuar con la solicitud.';
+      : m === 'particular' ? 'Podés cotizar desde una unidad.'
+        : 'Elegí uno de los dos para continuar.';
     $('modeHint').classList.toggle('need', !m);
     // progreso mayorista
     var pr = $('wholesaleProgress');
@@ -1140,11 +1159,13 @@
       pr.classList.toggle('ok', ok);
       var nf = nT - nOk;
       $('progressText').textContent = ok
-        ? '¡Ya podés solicitar tu cotización mayorista!'
+        ? '¡Listo! Ya podés pedir tu cotización mayorista.'
         : (nf === 1 ? 'Falta completar 1 código.' : 'Falta completar ' + nf + ' códigos.');
       $('progressCount').textContent = nOk + ' de ' + nT + ' ' + plural(nT, 'código', 'códigos') + ' con ' + MIN + ' o más';
       $('progressBar').setAttribute('aria-valuetext', $('progressCount').textContent);
     }
+    $('quoteHelp').href = waLink('¡Hola! Estoy armando una cotización en la web y necesito ayuda.' +
+      (items.length ? ' Elegí: ' + items.slice(0, 15).map(function (it) { return 'código ' + BY_ID[it.id].p.codigo + ' (' + it.qty + ')'; }).join(', ') + (items.length > 15 ? ' y más' : '') + '.' : ''));
     var issue = quoteIssue();
     if (state.step === 1) {
       $('blockMsg').hidden = !issue || !items.length;
@@ -1157,6 +1178,7 @@
   }
   function goStep(n) {
     state.step = n; saveUI();
+    $('toasts').innerHTML = '';
     [1, 2, 3].forEach(function (i) {
       $('step' + i).hidden = i !== n;
       $('footRow' + i).hidden = i !== n;
@@ -1198,8 +1220,8 @@
       if (d) removeItem(d.getAttribute('data-del'));
     });
     $('clearQuote').addEventListener('click', function () {
-      askConfirm('¿Vaciar tu solicitud?', 'Se quitarán todos los cristales seleccionados. Esta acción no se puede deshacer.', 'Vaciar solicitud', function () {
-        state.items = []; quoteChanged(); toast('Vaciaste tu solicitud.', 'info');
+      askConfirm('¿Borrar todo?', 'Se van a quitar todos los cristales que elegiste.', 'Sí, borrar todo', function () {
+        state.items = []; quoteChanged(); toast('Borraste todos los cristales.', 'info');
       });
     });
     $('toStep2').addEventListener('click', function () {
@@ -1269,8 +1291,13 @@
     $('subDomicilio').hidden = e !== 'domicilio';
     qsa('.opt-card').forEach(function (c) { c.classList.toggle('on', c.querySelector('input').checked); });
     var tm = e === 'transporte' ? radioVal('tmodo') : '';
-    $('wrapTransporte').hidden = !tm;
-    $('wrapDeposito').hidden = tm !== 'deposito';
+    // Particular: hay una sola forma, no hace falta preguntar.
+    $('wrapTmodo').hidden = !may;
+    var nose = !!state.form.nose;
+    $('fNose').checked = nose;
+    $('wrapNose').hidden = !tm;
+    $('wrapTransporte').hidden = !tm || nose;
+    $('wrapDeposito').hidden = tm !== 'deposito' || nose;
     $('wrapEmbalajeT').hidden = tm !== 'retira';
     $('noteCarton').hidden = tm !== 'deposito';
     $('noteFlete').hidden = !tm;
@@ -1297,11 +1324,13 @@
     FIELDS.forEach(function (k) { $('f' + k).value = ''; setErr(k, ''); });
     qsa('#step2 input[type="radio"]').forEach(function (r) { r.checked = false; });
     Object.keys(RADIOS).forEach(function (n) { setErr(RADIOS[n], ''); });
+    $('fNose').checked = false; state.form.nose = false;
     touched = {}; renderEntrega();
   }
   function readForm() {
     FIELDS.forEach(function (k) { state.form[k.toLowerCase()] = $('f' + k).value; });
     Object.keys(RADIOS).forEach(function (n) { state.form[n] = radioVal(n); });
+    state.form.nose = $('fNose').checked;
     saveForm();
   }
   function setErr(k, msg) {
@@ -1377,10 +1406,10 @@
         if (radioVal('entrega') === 'transporte' && radioVal('tmodo') === 'retira' && !radioVal('embalajeT')) return 'Elegí caja de cartón o cajón de madera.';
         return '';
       case 'Transporte':
-        if (radioVal('entrega') === 'transporte' && radioVal('tmodo') && !c) return 'Indicá el nombre del transporte o expreso.';
+        if (radioVal('entrega') === 'transporte' && radioVal('tmodo') && !state.form.nose && !c) return 'Indicá el nombre del transporte, o marcá “Todavía no lo sé”.';
         return '';
       case 'Deposito':
-        if (radioVal('entrega') === 'transporte' && radioVal('tmodo') === 'deposito' && c.length < 4) return 'Indicá la dirección del depósito donde dejamos el paquete.';
+        if (radioVal('entrega') === 'transporte' && radioVal('tmodo') === 'deposito' && !state.form.nose && c.length < 4) return 'Indicá la dirección del depósito donde dejamos el pedido, o marcá “Todavía no lo sé”.';
         return '';
       case 'Cp':
         if (!c || entregaActual() !== 'domicilio') return '';
@@ -1403,11 +1432,11 @@
       if (!$('f' + first)) { var grp = { Entrega: 'entrega', Embalaje: 'embalaje', Tmodo: 'tmodo', EmbalajeT: 'embalajeT' }[first]; el = document.querySelector('input[name="' + grp + '"]') || el; }
       el.focus();
       try { el.scrollIntoView({ block: 'center' }); } catch (e) { /* */ }
-      toast('Completá tus datos para continuar.', 'warn');
     }
     return !first;
   }
   function initForm() {
+    $('fNose').addEventListener('change', function () { readForm(); renderEntrega(); });
     qsa('#step2 input[type="radio"]').forEach(function (r) {
       r.addEventListener('change', function () {
         readForm(); renderEntrega();
@@ -1472,9 +1501,9 @@
       L.push('Quedo a la espera de la dirección y el horario de retiro.');
     } else if (e === 'transporte') {
       L.push('Modalidad: ' + (TMODO_TXT[f.tmodo] || ''));
-      L.push('Transporte: ' + clean(f.transporte));
+      L.push('Transporte: ' + (f.nose ? 'todavía no lo sé, lo vemos por WhatsApp' : clean(f.transporte)));
       if (f.tmodo === 'deposito') {
-        L.push('Dirección del depósito: ' + clean(f.deposito));
+        if (!f.nose) L.push('Dirección del depósito: ' + clean(f.deposito));
         L.push('Embalaje: Caja de cartón (costo adicional)');
       } else {
         L.push('Embalaje: ' + (EMBALAJE_TXT[f.embalajeT] || ''));
@@ -1522,8 +1551,8 @@
     sendLock = false;
     $('sendWa').classList.remove('is-busy');
     $('readyBox').classList.remove('sent');
-    $('readyTitle').textContent = 'Revisá tu solicitud antes de enviarla.';
-    $('readyText').textContent = 'Al presionar el botón se abrirá WhatsApp con este mensaje. Recordá enviarlo para que podamos preparar tu cotización.';
+    $('readyTitle').textContent = 'Revisá que esté todo bien y envialo.';
+    $('readyText').textContent = 'Al tocar el botón se abre WhatsApp con este mensaje. No te olvides de enviarlo: así nos llega.';
   }
   function renderPreview() {
     var msg = buildMessage();
@@ -1532,7 +1561,7 @@
     var long = link.length > MAX_URL;
     $('longNote').hidden = !long;
     $('sendWa').href = long ? waLink('') : link;
-    $('sendWaText').textContent = long ? 'Copiar solicitud y abrir WhatsApp' : 'Enviar solicitud de cotización por WhatsApp';
+    $('sendWaText').textContent = long ? 'Copiar mensaje y abrir WhatsApp' : 'Enviar por WhatsApp';
     $('sendWa').setAttribute('data-long', long ? '1' : '0');
   }
   function onSend(e) {
@@ -1550,10 +1579,10 @@
     $('sendWa').classList.add('is-busy');
     setTimeout(function () { sendLock = false; $('sendWa').classList.remove('is-busy'); }, 3000);
     $('readyBox').classList.add('sent');
-    $('readyTitle').textContent = 'Tu solicitud está lista. Completá el envío desde WhatsApp.';
+    $('readyTitle').textContent = '¡Ya casi! Falta enviarlo desde WhatsApp.';
     $('readyText').textContent = long
-      ? 'Copiamos tu solicitud. Pegala en el chat de WhatsApp que se abrió y enviala para que podamos cotizar tus cristales.'
-      : 'Se abrió WhatsApp con los datos de tu solicitud. Recordá enviar el mensaje para que podamos preparar tu cotización. Tu selección queda guardada por si necesitás volver.';
+      ? 'Copiamos tu mensaje. Pegalo en el chat de WhatsApp que se abrió y envialo.'
+      : 'Se abrió WhatsApp con tu mensaje. Tocá enviar para que nos llegue. Los cristales que elegiste quedan guardados por si querés volver.';
   }
   function copyFallback(text) {
     var ta = document.createElement('textarea');
@@ -1569,7 +1598,7 @@
   }
   function copyText(text, quiet) {
     function done(ok) {
-      if (ok) toast(quiet ? 'Copiamos tu solicitud. Pegala en WhatsApp y enviala.' : 'Solicitud copiada. Pegala en un chat de WhatsApp con nuestro número.', 'ok', 4200);
+      if (ok) toast(quiet ? 'Copiamos tu mensaje. Pegalo en WhatsApp y envialo.' : 'Mensaje copiado. Pegalo en un chat de WhatsApp con nuestro número.', 'ok', 4200);
       else {
         toast('No pudimos copiar automáticamente. Mantené presionado el texto de la vista previa para copiarlo.', 'warn', 6000);
         selectPreview();
@@ -1589,7 +1618,7 @@
   }
   function doCopy() {
     readForm();
-    if (quoteIssue() || !validateForm(false)) { toast('Completá tu solicitud antes de copiarla.', 'warn'); return; }
+    if (quoteIssue() || !validateForm(false)) { toast('Completá tus datos antes de copiar el mensaje.', 'warn'); return; }
     copyText(buildMessage(), false);
   }
 

@@ -127,8 +127,8 @@ def tarjeta(c, m, base):
     specs = [(k, c.get(v)) for k, v in (('Color', 'color'), ('Agujeros', 'agujeros'), ('Medidas', 'medidas')) if c.get(v)]
     im = c.get('imagen')
     foto = ('<div class="card-img"><img src="%simg/croquis/%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></div>'
-            % (base, e(im['archivo']), im['ancho'], im['alto'], e('Croquis: ' + c['descripcion'] + ', código ' + c['codigo']))
-            if im else '<div class="card-img mp-sin">Croquis no disponible</div>')
+            % (base, e(im['archivo']), im['ancho'], im['alto'], e('Dibujo: ' + c['descripcion'] + ', código ' + c['codigo']))
+            if im else '<div class="card-img mp-sin">Dibujo no disponible</div>')
     fab = c.get('codigoFabricante')
     enlace = '%s?cristal=%s' % (base, e(c['id']))
     return ('<article class="card"><a class="card-media" href="%s" tabindex="-1" aria-hidden="true">%s</a><div class="card-body">'
@@ -149,7 +149,7 @@ def pagina_marca(m, wa, visible, version):
     nombres = [t.lower() for t in tipos if t != 'Otros cristales'] or ['cristales']
     n = len(m['cristales'])
     titulo = '%s %s | AGROCRISTAL' % (lista([t.capitalize() if i == 0 else t for i, t in enumerate(nombres[:3])]), m['lindo'])
-    descripcion = ('Cristales compatibles con maquinaria %s: %s. %s en catálogo, con código y croquis. '
+    descripcion = ('Cristales compatibles con maquinaria %s: %s. %s en catálogo, con código y dibujo. '
                    'Envíos a todo el país y cotización en el día por WhatsApp.') % (m['lindo'], lista(nombres), plural(n))
     ancla = lambda t: re.sub(r'\W+', '-', t.lower())
     cuerpo = ['<header class="mp-head"><span class="mp-logo%s"><img src="%s%s" alt="Logo %s"></span><div>' %
@@ -171,7 +171,7 @@ def pagina_marca(m, wa, visible, version):
 
 def pagina_indice(marcas, wa, visible, version):
     base = '../'
-    cuerpo = ['<header class="mp-head"><div><h1>Cristales por marca de maquinaria</h1><p>Elegí la marca de tu máquina para ver sus cristales, con código y croquis.</p></div></header>',
+    cuerpo = ['<header class="mp-head"><div><h1>Cristales por marca de maquinaria</h1><p>Elegí la marca de tu máquina para ver sus cristales, con código y dibujo.</p></div></header>',
               '<div class="brand-grid mp-marcas">']
     for m in marcas:
         logo = '<span class="brand-logo%s"><img src="%s%s" alt="" loading="lazy" decoding="async"></span>' % (
