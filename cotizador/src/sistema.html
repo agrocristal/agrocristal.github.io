@@ -346,7 +346,7 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
   <h2>Clientes mayoristas y presupuesto</h2>
   <div class="grid" style="margin-top:10px">
     <label>Mínimo mayorista (unidades)<input data-c="mayorista.minimo" type="number" inputmode="numeric"></label>
-    <label>Cómo se cuenta el mínimo<select data-c="mayorista.tipo"><option value="total">Total de unidades (se combinan códigos)</option><option value="codigo">Por cada código</option></select></label>
+    <label>Cómo se cuenta el mínimo<select data-c="mayorista.tipo"><option value="codigo">Por cada código</option><option value="total">Total de unidades (se combinan códigos)</option></select></label>
     <label>Validez por defecto (días)<input data-c="validez" type="number" inputmode="numeric"></label>
     <label>Pago particulares<input data-c="pago.particular"></label>
     <label>Pago mayoristas<input data-c="pago.mayorista"></label>
@@ -550,7 +550,7 @@ function limpiarDesc(s){
 const DEF = {
   empresa:{nombre:'AGROCRISTAL', rubro:'Cristales para maquinaria agrícola y vial', direccion:'Córdoba, Argentina', telefono:'+54 9 3512 69-4567', email:'', web:'agrocristal.com.ar', cuit:'', condIva:'', logoId:''},
   precios:{metodo:'recargo', particular:0, mayorista:0, minimo:0, redondeo:'0', redModo:'arriba', ivaCosto:'no'},
-  mayorista:{minimo:6, tipo:'total'}, costoDias:30, validez:7,
+  mayorista:{minimo:4, tipo:'codigo'}, costoDias:30, validez:7,
   pago:{particular:'Transferencia bancaria.', mayorista:'Transferencia bancaria o eCheq.'},
   condiciones:'Precios finales en pesos argentinos.\nDisponibilidad y plazo de entrega a confirmar al momento de la compra.\nVencida la validez, los precios pueden modificarse sin previo aviso.\nCristales compatibles. No somos concesionarios oficiales de las marcas mencionadas.',
   leyenda:'Presupuesto comercial. Documento no válido como factura.', ocultar:''
@@ -674,7 +674,7 @@ function avisosCot(T){
   });
   if (c.modalidad === 'mayorista' && c.items.length){
     const min = nz(C().mayorista.minimo);
-    if (C().mayorista.tipo === 'codigo'){ const low = c.items.filter(it => nz(it.cant) < min).map(it => it.codigo); if (low.length) A.push(['w', `Mayorista: ${low.join(', ')} no llega${low.length > 1 ? 'n' : ''} al mínimo de ${min} unidades por código.`]); }
+    if (C().mayorista.tipo === 'codigo'){ const q = new Map(); c.items.forEach(it => { const k = it.codigo || it.desc || 'Cristal sin código'; q.set(k, (q.get(k) || 0) + nz(it.cant)); }); const low = [...q].filter(([, n]) => n < min).map(([k]) => k); if (low.length) A.push(['w', `Mayorista: ${low.join(', ')} no llega${low.length > 1 ? 'n' : ''} al mínimo de ${min} unidades por código.`]); }
     else { const q = c.items.reduce((a, b) => a + nz(b.cant), 0); if (q < min) A.push(['w', `Mayorista: ${q} unidades en total; el mínimo es ${min}.`]); }
   }
   c.extras.forEach(x => { if (x.desc && !(nz(x.precio) > 0)) A.push(['w', `"${x.desc}" no tiene precio: no sale en el presupuesto.`]); });
