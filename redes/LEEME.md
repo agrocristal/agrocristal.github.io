@@ -1,11 +1,11 @@
 # AGROCRISTAL — Redes sociales
 
-Piezas para Instagram (@agrocristal.cba) y Facebook. Esta carpeta **no se publica en el sitio**, porque GitHub Pages sirve solo `docs/`. Igual el repositorio es público: acá no va nada con precios, proveedor, teléfono ni dirección web.
+Piezas para Instagram (@agrocristal.cba) y Facebook. Esta carpeta **no se publica en el sitio**, porque GitHub Pages sirve solo `docs/`. Igual el repositorio es público: acá no va nada con precios ni proveedor.
 
 ## Reglas de todas las piezas
 - Siempre "cristales", nunca "vidrio".
 - Sin precios, sin nombrar al proveedor y sin prometer stock.
-- Sin teléfono ni web, porque van a cambiar. El contacto es "Cotizá por WhatsApp".
+- Contacto: "Cotizá por WhatsApp". Si la pieza lleva teléfono o web, son +54 9 351 269-4567 y agrocristal.com.ar.
 - Al nombrar marcas, aclarar en el texto de la publicación: "Cristales compatibles: no somos concesionarios oficiales de las marcas."
 - Colores: carbón `#0c100b`, lima `#86d508`, blanco. Tipografía Barlow / Barlow Semi Condensed, la misma del sitio.
 
@@ -18,9 +18,9 @@ Piezas para Instagram (@agrocristal.cba) y Facebook. Esta carpeta **no se public
   - La 04 se corrigió el 28/12/2026: retiro en Córdoba o Buenos Aires, a granel, y entrega a domicilio sujeta a evaluación. Se genera con `herramientas/envios_04.html`.
 - `tanda2/publicaciones/`: publicaciones 05 a 12 (1080×1350).
   - 05 Marcas · 06 Búsqueda por foto · 07 Particulares y mayoristas · 08 Formas de pago · 09 Embalaje · 10 Tipos de cristales · 11 Por qué elegirnos · 12 Parabrisas para camiones.
-- `destacados/`: tapas de las historias destacadas (1080×1920), 5 globitos en este orden:
-  - 1 Marcas · 2 Cómo cotizar · 3 Envíos · 4 Preguntas · 5 Nosotros (la tapa de Nosotros está pendiente).
-  - Más adelante, Nosotros puede pasar a ser Reseñas, solo con capturas reales de clientes.
+- `programadas/`: imágenes corregidas de los carruseles programados (dicen "cristal" en lugar de "vidrio").
+- `destacados/`: tapas de las historias destacadas (1080×1920), 4 globitos en este orden:
+  - 1 Marcas · 2 Cómo cotizar · 3 Envíos · 4 Preguntas.
 - `historias/`: contenido de cada destacado (1080×1920). Abajo queda espacio para el sticker de enlace o de WhatsApp.
   - Marcas: `marcas-historia.png` (los 27 logos, con la aclaración de compatibles).
   - Cómo cotizar: `como-cotizar-historia.png` (3 pasos y el tip de la foto).
