@@ -117,7 +117,7 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
 <div class="card">
   <div class="row between"><h2 id="cTitle">Nueva cotización</h2>
     <div class="row"><span id="cEstado"></span><button id="deshacer" class="sm" disabled title="Deshacer el último cambio">↶ Deshacer</button><button id="cNueva" class="sm">Empezar otra</button></div></div>
-  <div id="cLock"></div>
+  <div id="enCurso"></div><div id="cLock"></div>
   <ol id="pasos">
     <li><button data-ir="1"><b>1</b>Cliente</button></li>
     <li><button data-ir="2"><b>2</b>Cristales y precios</button></li>
@@ -235,6 +235,8 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
     <label>Transporte<input id="p_transp"></label>
     <label>Dirección del depósito / entrega<input id="p_dir"></label>
     <label>Embalaje<select id="p_emb"><option value="">—</option><option value="granel">A granel</option><option value="carton">Caja de cartón</option><option value="madera">Cajón de madera</option></select></label>
+    <label id="lEmbP" class="hide">Precio del embalaje ($)<input id="p_embP" inputmode="decimal" autocomplete="off"></label>
+    <label id="lFleP" class="hide">Precio del flete ($)<input id="p_fleP" inputmode="decimal" autocomplete="off"></label>
   </div>
   <label style="margin-top:12px">Condiciones de entrega o envío (texto del presupuesto)<textarea id="p_ent" rows="2"></textarea></label>
   <label style="margin-top:12px">Observaciones<textarea id="p_obs" rows="2"></textarea></label>
@@ -375,6 +377,13 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
 </div>
 
 <div class="card">
+  <div class="row between"><h2>Clientes guardados</h2><button id="kNuevo" class="sm">+ Cliente a mano</button></div>
+  <p class="note">Se guardan solos al cotizar. Las cotizaciones ya hechas no cambian si editás un cliente.</p>
+  <label>Buscar<input id="kq" placeholder="Nombre, empresa, CUIT o teléfono"></label>
+  <div class="scroll" style="margin-top:12px"><table class="fichas"><thead><tr><th>Cliente</th><th>Teléfono</th><th>Localidad</th><th></th></tr></thead><tbody id="kTb"></tbody></table></div>
+</div>
+
+<div class="card">
   <h2>Copias de seguridad</h2>
   <p class="note">La copia completa es un archivo .zip con todos los datos (productos, costos, reglas de margen, cotizaciones, clientes, proformas y ajustes) y todos los PDF guardados (presupuestos emitidos, proformas y logo). Sirve también para pasar el sistema a otra cuenta: en el sistema nuevo, "Restaurar desde archivo" sube los PDF y reconecta cada uno con su cotización.</p>
   <div class="row"><button id="bkDl" class="pri">Descargar copia completa (.zip)</button><label><button id="bkUpBtn" type="button">Restaurar desde archivo</button><input id="bkIn" type="file" accept=".zip,.json,application/zip,application/json" class="hide"></label></div>
@@ -425,6 +434,8 @@ const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
 const money = n => isFinite(n) ? '$ ' + r2(n).toLocaleString('es-AR', {minimumFractionDigits:2, maximumFractionDigits:2}) : '—';
 const pct = n => isFinite(n) ? (Math.round(n * 10) / 10).toLocaleString('es-AR') + ' %' : '—';
 const num = v => { if (v === '' || v == null) return NaN; const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : NaN; };
+/* importe para mostrar en un campo, con puntos de miles */
+const verAR = v => { const n = num(v); return isFinite(n) ? n.toLocaleString('es-AR', {maximumFractionDigits:2}) : ''; };
 const nz = v => { const n = num(v); return isFinite(n) ? n : 0; };
 const hoyISO = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
 const fISO = iso => { if (!iso) return '—'; const [y, m, d] = iso.slice(0, 10).split('-'); return d + '/' + m + '/' + y; };
@@ -599,13 +610,14 @@ function errTxt(e){ const c = e && e.code; return c === 'quota_exceeded' ? 'la b
   const t = setTimeout(() => { if (!loaded.prods || !loaded.cots) $('sync').textContent = 'La base tarda en responder…'; }, 10000);
   const fail = e => { $('sync').textContent = 'Sin conexión con la base'; banner('<div class="msg e">Se perdió la conexión con la base (' + esc(errTxt(e)) + '). Recargá la página.</div>'); };
   DB.doc('config/general').onSnapshot(s => { if (s.exists) D.cfg = merge(DEF, s.data()); if (!s.metadata.fromCache){ D.cfgLoaded = true; loaded.cfg = true; } renderAjustes(); renderCot(); syncLabel(); }, fail);
-  DB.doc('config/numeracion').onSnapshot(s => { D.ultimo = s.exists ? (s.data().ultimo || 0) : 0; if (document.activeElement !== $('numUlt')) $('numUlt').value = D.ultimo; }, fail);
+  DB.doc('config/numeracion').onSnapshot(s => { D.ultimo = s.exists ? (s.data().ultimo || 0) : 0; if (!s.metadata.fromCache) loaded.num = true; if (document.activeElement !== $('numUlt')) $('numUlt').value = D.ultimo; }, fail);
   let tP = null;
   DB.collection('productos').onSnapshot(s => { D.prods = new Map(s.docs.map(d => [d.id, d.data()])); if (!s.metadata.fromCache) loaded.prods = true; clearTimeout(tP); tP = setTimeout(() => { renderProductos(); renderCot(); syncLabel(); }, 300); }, fail);
   let tC = null;
   DB.collection('cotizaciones').onSnapshot(s => { D.cots = new Map(s.docs.map(d => [d.id, d.data()])); if (!s.metadata.fromCache) loaded.cots = true; clearTimeout(tC); tC = setTimeout(() => { renderHist(); syncLabel(); }, 300); }, fail);
   DB.doc('listas/ultima').onSnapshot(s => { D.lista = s.exists ? s.data() : null; }, fail);
-  DB.collection('clientes').onSnapshot(s => { D.clis = new Map(s.docs.map(d => [d.id, d.data()])); $('cliList').innerHTML = [...D.clis.values()].map(c => `<option value="${esc(c.nombre)}">${esc([c.empresa, c.cuit].filter(Boolean).join(' · '))}</option>`).join(''); }, fail);
+  DB.doc('enCurso/actual').get().then(s => { if (s.exists) ofrecerEnCurso(s.data()); }, () => {});
+  DB.collection('clientes').onSnapshot(s => { D.clis = new Map(s.docs.map(d => [d.id, d.data()])); $('cliList').innerHTML = [...D.clis.values()].map(c => `<option value="${esc(c.nombre)}">${esc([c.empresa, c.cuit].filter(Boolean).join(' · '))}</option>`).join(''); renderClientes(); }, fail);
   function syncLabel(){ if (loaded.cfg && loaded.prods && loaded.cots){ clearTimeout(t); $('sync').textContent = 'Sincronizado · ' + D.prods.size + ' productos · ' + D.cots.size + ' cotizaciones'; } }
 })();
 
@@ -717,7 +729,7 @@ function renderCot(){
   for (const k in F){ const el = $(k); if (document.activeElement !== el) el.value = F[k] ?? ''; el.disabled = !ed; }
   ['pdfIn','sq','addEx','waGo','bGuardar','manual','qCod','qCant','qAdd'].forEach(k => $(k).disabled = !ed);
   $('drop').style.opacity = ed ? 1 : .5;
-  marcarPasos(); setTimeout(renderRev, 0);
+  precioEntrega(); marcarPasos(); setTimeout(renderRev, 0);
   $('regla').textContent = `Lista ${c.modalidad} · ${rentLbl()} general ${String(nz(C().precios[c.modalidad])).replace('.', ',')} %` + (C().precios.ivaCosto === 'si' ? ' · costo con IVA' : ' · costo sin IVA');
   renderItems();
 }
@@ -733,7 +745,7 @@ function renderItems(){
         return `<input class="pc" type="number" step="0.5" inputmode="decimal" data-i="${i}" data-k="pctManual" value="${esc(it.pctManual ?? '')}" placeholder="${esc(pa.txt)}"${dis || (it.costoNeto > 0 ? '' : ' disabled')} aria-label="Margen % de este código" title="Vacío: usa ${pa.regla ? 'la regla del producto' : 'el % general'} (${esc(pa.txt)})">`
           + (ed && enBase && it.costoNeto > 0 ? `<br><button class="sm" data-fijar="${i}" title="Guardar este % como regla del producto para la lista ${cur.modalidad}" style="min-height:28px;padding:2px 8px;margin-top:3px">${pa.regla ? 'Regla ✓' : 'Fijar'}</button>` : ''); })()}</td>
       <td class="n" data-pl="${i}" title="${esc(l.pl.regla)}">${l.pl.cb > 0 ? money(l.pl.p) : '—'}</td>
-      <td class="n"><input class="p" type="number" step="0.01" inputmode="decimal" data-i="${i}" data-k="precioManual" value="${esc(it.precioManual ?? '')}" placeholder="—"${dis} aria-label="Precio a mano"></td>
+      <td class="n"><input class="p" inputmode="decimal" data-i="${i}" data-k="precioManual" value="${esc(verAR(it.precioManual))}" placeholder="—"${dis} aria-label="Precio a mano"></td>
       <td class="n"><input class="pc" type="number" step="0.5" min="0" inputmode="decimal" data-i="${i}" data-k="dto" value="${esc(it.dto ?? '')}" placeholder="0"${dis} aria-label="Descuento %"></td>
       <td class="n" data-sub="${i}"><strong>${money(l.sub)}</strong></td>
       <td class="n" data-rent="${i}"><span class="tag ${rc}">${pct(l.rent)}</span></td>
@@ -742,8 +754,8 @@ function renderItems(){
       <td class="note">Concepto</td>
       <td><input class="d" data-j="${j}" data-k="desc" value="${esc(x.desc)}" placeholder="Embalaje, flete…"${dis} aria-label="Concepto"></td>
       <td class="n"><input class="q" type="number" min="1" data-j="${j}" data-k="cant" value="${esc(x.cant)}"${dis} aria-label="Cantidad"></td>
-      <td class="n"><input class="p" type="number" step="0.01" data-j="${j}" data-k="costo" value="${esc(x.costo ?? '')}" placeholder="Costo"${dis} aria-label="Costo del concepto"></td><td></td><td></td>
-      <td class="n"><input class="p" type="number" step="0.01" data-j="${j}" data-k="precio" value="${esc(x.precio ?? '')}" placeholder="Precio"${dis} aria-label="Precio del concepto"></td><td></td>
+      <td class="n"><input class="p" inputmode="decimal" data-j="${j}" data-k="costo" value="${esc(verAR(x.costo))}" placeholder="Costo"${dis} aria-label="Costo del concepto"></td><td></td><td></td>
+      <td class="n"><input class="p" inputmode="decimal" data-j="${j}" data-k="precio" value="${esc(verAR(x.precio))}" placeholder="Precio"${dis} aria-label="Precio del concepto"></td><td></td>
       <td class="n" data-subx="${j}">${money(nz(x.precio) * (nz(x.cant) || 1))}</td><td></td>
       <td>${ed ? `<button class="sm" data-delx="${j}" aria-label="Quitar">Quitar</button>` : ''}</td></tr>`).join('')
     : '<tr><td colspan="11" class="note">Buscá un cristal arriba para empezar.</td></tr>';
@@ -767,8 +779,9 @@ function renderTot(T){
 }
 $('itTb').addEventListener('input', e => {
   const t = e.target, k = t.dataset.k; if (!k || !editable()) return;
-  if (t.dataset.i != null){ const it = cur.items[+t.dataset.i]; it[k] = k === 'desc' ? t.value : t.value === '' ? '' : t.value; }
-  else { cur.extras[+t.dataset.j][k] = t.value; }
+  const val = ['precioManual','precio','costo'].includes(k) ? (x => isFinite(x) ? x : '')(numAR(t.value)) : t.value;
+  if (t.dataset.i != null){ const it = cur.items[+t.dataset.i]; it[k] = val; }
+  else { cur.extras[+t.dataset.j][k] = val; }
   const T = totales();
   T.L.forEach((l, i) => { const pe = document.querySelector(`[data-pl="${i}"]`); if (pe){ pe.textContent = l.pl.cb > 0 ? money(l.pl.p) : '—'; pe.title = l.pl.regla; }
     const s = document.querySelector(`[data-sub="${i}"]`); if (s) s.innerHTML = '<strong>' + money(l.sub) + '</strong>'; const r = document.querySelector(`[data-rent="${i}"]`); if (r){ const rc = rentClass(l.rent); r.innerHTML = `<span class="tag ${rc}">${pct(l.rent)}</span>`; r.parentElement.className = rc === 'e' ? 'bad' : rc === 'w' ? 'low' : ''; } });
@@ -807,10 +820,15 @@ bindC('p_obs', v => cur.obs = v);
 bindC('dtoG', v => { cur.dtoGlobal = v; renderTot(); });
 [['p_entSel','tipo'],['p_transp','transporte'],['p_dir','dir'],['p_emb','embalaje']].forEach(([id, k]) => bindC(id, v => {
   cur.entrega[k] = v;
-  if (k === 'embalaje' || k === 'tipo') syncEmbalaje();
+  if (k === 'embalaje' || k === 'tipo'){ syncEmbalaje(); precioEntrega(); }
   if (!cur.entregaManual){ cur.entregaTxt = entregaAuto(); $('p_ent').value = cur.entregaTxt; }
   if (k === 'embalaje' || k === 'tipo') renderItems(); else renderTot();
 }));
+const ENT = [['p_embP','lEmbP','emb'],['p_fleP','lFleP','flete']];
+function precioEntrega(){
+  for (const [id, lab, k] of ENT){ const x = cur.extras.find(e => e[k]); $(lab).classList.toggle('hide', !x); $(id).disabled = !editable(); if (document.activeElement !== $(id)) $(id).value = x ? verAR(x.precio) : ''; }
+}
+ENT.forEach(([id, , k]) => bindC(id, v => { const x = cur.extras.find(e => e[k]), n = numAR(v); if (x){ x.precio = isFinite(n) ? n : ''; renderItems(); } }));
 function syncEmbalaje(){
   const v = cur.entrega.embalaje, want = v === 'carton' ? 'Embalaje: caja de cartón' : v === 'madera' ? 'Embalaje: cajón de madera a medida' : null;
   const x = cur.extras.find(e => e.emb);
@@ -821,7 +839,7 @@ function syncEmbalaje(){
   if (cur.entrega.tipo === 'domicilio' && !fl) cur.extras.push({flete:true, desc:'Flete', cant:1, precio:'', costo:''});
   if (cur.entrega.tipo !== 'domicilio' && fl && !(nz(fl.precio) > 0)) cur.extras = cur.extras.filter(e => e !== fl);
 }
-$('cNueva').onclick = async () => { if (cur.items.length && cur.estado === 'Borrador' && !await confirmar('¿Empezar otra cotización? Lo que no guardaste se pierde.')) return; cur = nuevaCot(); cur.pago = C().pago.particular; imp = null; $('impCard').classList.add('hide'); $('cEst').textContent = ''; $('qRes').innerHTML = ''; limpiarHist(); renderCot(); irPaso(1); };
+$('cNueva').onclick = async () => { if (sinGuardar() && !await confirmar('¿Empezar otra cotización? Lo que no guardaste se pierde.')) return; cur = nuevaCot(); cur.pago = C().pago.particular; imp = null; $('impCard').classList.add('hide'); $('cEst').textContent = ''; $('qRes').innerHTML = ''; limpiarHist(); renderCot(); irPaso(1); };
 
 /* ---------- agregar desde la base ---------- */
 function itemDesdeProd(key, p, cant){
@@ -864,7 +882,7 @@ $('slist').addEventListener('click', async e => {
 document.addEventListener('click', e => { if (!e.target.closest('#sres')) $('slist').classList.add('hide'); });
 
 /* ---------- WhatsApp ---------- */
-$('waGo').onclick = () => {
+$('waGo').onclick = async () => {
   const L = $('waMsg').value.replace(/\r/g, '').split('\n').map(l => l.replace(/\*/g, '').trim());
   const val = lab => { const r = L.find(l => l.toLowerCase().startsWith(lab.toLowerCase() + ':')); return r ? r.slice(lab.length + 1).trim() : ''; };
   const after = h => { const i = L.findIndex(l => l.toUpperCase() === h); return i >= 0 ? (L.slice(i + 1).find(l => l) || '') : ''; };
@@ -890,9 +908,11 @@ $('waGo').onclick = () => {
     const it = cur.items.find(i => i.codigo === cd);
     if (it){ it.cant = q; nq++; continue; }
     const m = [...D.prods.entries()].filter(([, p]) => p.codigo === cd);
-    if (m.length === 1){ cur.items.push(itemDesdeProd(m[0][0], m[0][1], q)); nq++; } else sinBase.push(cd);
+    if (m.length === 1){ cur.items.push(itemDesdeProd(m[0][0], m[0][1], q)); nq++; }
+    else if (m.length > 1 || (D.lista?.items || []).some(r => String(r[0]) === cd)){ const antes = cur.items.length; await agregarCodigos(cd, q); if (cur.items.length > antes) nq++; else sinBase.push(cd); }
+    else sinBase.push(cd);
   }
-  $('waRes').textContent = got || nq ? `Listo: datos completados${nq ? ' y ' + nq + ' código(s) con su cantidad' : ''}.${sinBase.length ? ' Sin costo en la base: ' + sinBase.join(', ') + ' (importá la proforma: las cantidades se aplican solas).' : ''}` : 'No reconocí el formato del mensaje.';
+  $('waRes').textContent = got || nq ? `Listo: datos completados${nq ? ' y ' + nq + ' código(s) con su cantidad' : ''}.${sinBase.length ? ' Sin costo en la base: ' + sinBase.join(', ') + ' (agregalos a mano en el paso 2, o importá la proforma y las cantidades se aplican solas).' : ''}` : 'No reconocí el formato del mensaje.';
   renderCot();
 };
 
@@ -1017,20 +1037,51 @@ function snapshot(){
 }
 async function asignarNumero(){
   if (cur.numero) return;
+  if (DB && !(loaded.num && loaded.cots)) throw {message:'los datos todavía se están cargando; probá de nuevo en unos segundos'};
   const ult = Math.max(D.ultimo, ...[...D.cots.values()].map(c => c.numero || 0));
   cur.numero = ult + 1;
   if (DB) await guardar('config/numeracion', {ultimo:cur.numero});
   D.ultimo = cur.numero;
 }
+const keyCliente = c => keyOf((c.cuit || '').replace(/\D/g, '') || (c.empresa || c.nombre).toLowerCase().replace(/\s+/g, '-'));
 async function guardarCliente(){
   const c = cur.cliente; if (!c.nombre && !c.empresa) return;
-  const id = keyOf((c.cuit || '').replace(/\D/g, '') || (c.empresa || c.nombre).toLowerCase().replace(/\s+/g, '-'));
+  const id = keyCliente(c);
   if (!id || !DB) return;
   const prev = D.clis.get(id);
   const data = {nombre:c.nombre, empresa:c.empresa, cuit:c.cuit, tel:c.tel, email:c.email, loc:c.loc, modalidad:cur.modalidad, actualizado:new Date().toISOString()};
   if (prev && ['nombre','empresa','cuit','tel','email','loc','modalidad'].every(k => (prev[k] || '') === (data[k] || ''))) return;
   try { await guardar('clientes/' + id, data); } catch(e){}
 }
+/* Lo que se está cargando se guarda solo: si el celular cierra la página, se puede seguir (también desde el otro teléfono) */
+let firmaOk = '', encPend = null, encUlt = '', encTimer = null;
+const firma = () => JSON.stringify({...cur, estado:'', pdfId:''});
+const sinGuardar = () => editable() && (cur.items.length > 0 || cur.extras.length > 0 || Object.values(cur.cliente).some(Boolean)) && firma() !== firmaOk;
+const alDia = () => { firmaOk = firma(); };
+async function guardarEnCurso(){
+  if (!DB || encPend) return;
+  const f = sinGuardar() ? firma() : '';
+  if (f === encUlt) return;
+  const antes = encUlt; encUlt = f;
+  try { if (f) await guardar('enCurso/actual', {cot:clone(cur), hora:new Date().toISOString()}); else await DB.doc('enCurso/actual').delete(); }
+  catch(e){ encUlt = antes; }
+}
+function programarEnCurso(){ clearTimeout(encTimer); encTimer = setTimeout(guardarEnCurso, 1500); }
+$('v-cotizar').addEventListener('input', programarEnCurso);
+$('v-cotizar').addEventListener('click', programarEnCurso);
+document.addEventListener('visibilitychange', () => { if (document.hidden) guardarEnCurso(); });
+function ofrecerEnCurso(d){
+  if (!d || !d.cot || !Array.isArray(d.cot.items) || sinGuardar()) return;
+  encPend = d;
+  const h = new Date(d.hora), c = d.cot;
+  $('enCurso').innerHTML = `<div class="msg o"><strong>Quedó una cotización sin guardar</strong><br>${esc(c.cliente?.empresa || c.cliente?.nombre || 'Sin nombre')} · ${c.items.length} código(s) · ${fISO(d.hora.slice(0, 10))} ${String(h.getHours()).padStart(2, '0')}:${String(h.getMinutes()).padStart(2, '0')}<div class="row" style="margin-top:8px"><button class="pri" data-enc="1">Seguir con esa</button><button data-enc="0">Descartarla</button></div></div>`;
+}
+$('enCurso').addEventListener('click', async e => {
+  const b = e.target.closest('[data-enc]'); if (!b || !encPend) return;
+  if (b.dataset.enc === '1'){ if (!await puedoPisar()) return; cur = {...nuevaCot(), ...clone(encPend.cot)}; limpiarHist(); }
+  encPend = null; encUlt = '?'; $('enCurso').innerHTML = ''; renderCot(); if (b.dataset.enc === '1') irPaso(cur.items.length ? 2 : 1); guardarEnCurso();
+});
+const puedoPisar = async () => !sinGuardar() || confirmar('La cotización que estás armando no está guardada. ¿Dejarla y seguir?');
 async function guardarCot(estado){
   await asignarNumero();
   if (!cur.id){ cur.id = 'c' + pad(cur.numero) + '-' + uid(); cur.creado = new Date().toISOString(); }
@@ -1038,6 +1089,7 @@ async function guardarCot(estado){
   const s = snapshot();
   if (DB) await guardar('cotizaciones/' + cur.id, s);
   D.cots.set(cur.id, s);
+  alDia(); programarEnCurso();
   await guardarCliente();
   return s;
 }
@@ -1079,8 +1131,8 @@ function telWa(t){
 }
 function textoWa(){
   const s = cur.id && !editable() ? D.cots.get(cur.id) : snapshot();
-  const n = cur.numero ? pad(cur.numero) : '(sin número)';
-  const L = [`*Presupuesto ${s.empresa.nombre} N° ${n}*`, `Fecha: ${fISO(s.fecha)} · Válido hasta: ${fISO(addDias(s.fecha, nz(s.validez)))}`, '', 'Cliente: ' + (s.cliente.empresa || s.cliente.nombre || '—'), ''];
+  const n = cur.numero ? pad(cur.numero) : '';
+  const L = [`*Presupuesto ${s.empresa.nombre}${n ? ' N° ' + n : ''}*`, `Fecha: ${fISO(s.fecha)} · Válido hasta: ${fISO(addDias(s.fecha, nz(s.validez)))}`, '', 'Cliente: ' + (s.cliente.empresa || s.cliente.nombre || '—'), ''];
   s.items.forEach(it => L.push(`• ${it.codigo} ${ocultarTxt(it.desc)}${it.color ? ' (' + it.color + ')' : ''}: ${it.cant} × ${money(it.precioUnit)}${nz(it.dto) ? ' -' + pct(nz(it.dto)) : ''} = ${money(it.subtotal)}`));
   s.extras.filter(x => x.desc && nz(x.precio) > 0).forEach(x => L.push(`• ${x.desc}: ${money(nz(x.precio) * (nz(x.cant) || 1))}`));
   if (s.totales.descuento) L.push('', 'Descuento comercial: -' + money(s.totales.descuento));
@@ -1160,7 +1212,7 @@ async function buildPdf(s){
   const half = Math.ceil(d.datos.length / 2), boxH = 6 + half * 5;
   pdf.setFillColor(241, 244, 236); pdf.roundedRect(M, y, W - 2 * M, boxH, 2, 2, 'F');
   pdf.setFontSize(10); pdf.setTextColor(18, 23, 17);
-  d.datos.forEach((r, i) => { const x = i < half ? M + 4 : W / 2 + 2, yy = y + 6 + (i % half) * 5; pdf.setFont('helvetica', 'bold'); pdf.text(r[0] + ':', x, yy); const w = pdf.getTextWidth(r[0] + ': '); pdf.setFont('helvetica', 'normal'); pdf.text(pdf.splitTextToSize(String(r[1]), 88 - w)[0], x + w, yy); });
+  d.datos.forEach((r, i) => { const x = i < half ? M + 4 : W / 2 + 2, yy = y + 6 + (i % half) * 5; pdf.setFont('helvetica', 'bold'); pdf.text(r[0] + ':', x, yy); const w = pdf.getTextWidth(r[0] + ': '); pdf.setFont('helvetica', 'normal'); let fz = 10; while (fz > 6 && pdf.getTextWidth(String(r[1])) > 84 - w) pdf.setFontSize(fz -= 0.5); pdf.text(pdf.splitTextToSize(String(r[1]), 86 - w)[0], x + w, yy); pdf.setFontSize(10); });
   y += boxH + 5;
   const nc = d.head.length, cs = {0:{cellWidth:16, fontStyle:'bold'}, 2:{cellWidth:16}, 3:{cellWidth:12, halign:'right'}, 4:{cellWidth:26, halign:'right'}, [nc - 1]:{cellWidth:28, halign:'right'}};
   if (d.hasDto) cs[5] = {cellWidth:15, halign:'right'};
@@ -1227,8 +1279,9 @@ $('hTb').addEventListener('click', async e => {
     catch(err){ alertar('No se pudo abrir el PDF guardado: ' + errTxt(err)); }
     return;
   }
-  if (d.abrir){ cur = clone(D.cots.get(d.abrir)); limpiarHist(); location.hash = '#cotizar'; renderCot(); irPaso(editable() ? 2 : 4); }
+  if (d.abrir){ if (cur.id !== d.abrir && !await puedoPisar()) return; cur = clone(D.cots.get(d.abrir)); alDia(); limpiarHist(); location.hash = '#cotizar'; renderCot(); irPaso(editable() ? 2 : 4); }
   if (d.dup){
+    if (!await puedoPisar()) return;
     const o = clone(D.cots.get(d.dup));
     const act = await confirmar('¿Actualizar los costos con los de la base de productos?\n\nAceptar: usa los costos actuales. Cancelar: mantiene los costos de la cotización original.');
     cur = {...nuevaCot(), modalidad:o.modalidad, cliente:o.cliente, extras:o.extras, dtoGlobal:o.dtoGlobal, entrega:o.entrega, entregaTxt:o.entregaTxt, entregaManual:o.entregaManual, obs:o.obs, pago:o.pago, pagoManual:o.pagoManual,
@@ -1266,14 +1319,14 @@ function renderProductos(){
   rotular($('pTb'));
 }
 function editorProd(x){
-  const p = x.p, rgSel = m => { const r = (p.reglas || {})[m] || {}; return `<label>Regla ${m}<select data-pe="reglas.${m}.tipo"><option value="">General (${String(nz(C().precios[m])).replace('.', ',')} %)</option><option value="pct"${r.tipo === 'pct' ? ' selected' : ''}>% especial</option><option value="precio"${r.tipo === 'precio' ? ' selected' : ''}>Precio fijo</option></select></label><label>Valor (${r.tipo === 'precio' ? '$' : '%'})<input data-pe="reglas.${m}.valor" type="number" step="0.01" value="${esc(r.valor ?? '')}"${r.tipo ? '' : ' disabled'}></label>`; };
+  const p = x.p, rgSel = m => { const r = (p.reglas || {})[m] || {}; return `<label>Regla ${m}<select data-pe="reglas.${m}.tipo"><option value="">General (${String(nz(C().precios[m])).replace('.', ',')} %)</option><option value="pct"${r.tipo === 'pct' ? ' selected' : ''}>% especial</option><option value="precio"${r.tipo === 'precio' ? ' selected' : ''}>Precio fijo</option></select></label><label>Valor (${r.tipo === 'precio' ? '$' : '%'})<input data-pe="reglas.${m}.valor" data-ar inputmode="decimal" value="${esc(verAR(r.valor))}"${r.tipo ? '' : ' disabled'}></label>`; };
   const H = (p.historial || []).slice().reverse();
   return `<div class="ed">
     <div class="grid">
       <label>Descripción<input data-pe="descripcion" value="${esc(p.descripcion)}"></label>
       <label>Marca<input data-pe="marca" value="${esc(p.marca || '')}"></label>
       <label>Modelo<input data-pe="modelo" value="${esc(p.modelo || '')}"></label>
-      <label>Costo unitario neto ($)<input data-pe="costo" type="number" step="0.01" value="${esc(p.costo)}"></label>
+      <label>Costo unitario sin IVA ($)<input data-pe="costo" data-ar inputmode="decimal" value="${esc(verAR(p.costo))}"></label>
       <label>Fecha del costo<input data-pe="costoFecha" type="date" value="${esc(p.costoFecha || '')}"></label>
       ${rgSel('particular')}${rgSel('mayorista')}
     </div>
@@ -1289,7 +1342,7 @@ $('pTb').addEventListener('click', async e => {
   if (d.pguardar){
     const k = d.pguardar, p = clone(D.prods.get(k)), ed = t.closest('.ed');
     const antes = p.costo;
-    ed.querySelectorAll('[data-pe]').forEach(i => { const v = i.type === 'number' ? num(i.value) : i.value; setP(p, i.dataset.pe, i.type === 'number' && !isFinite(v) ? '' : v); });
+    ed.querySelectorAll('[data-pe]').forEach(i => { const n = i.type === 'number' || i.dataset.ar != null, v = n ? numAR(i.value) : i.value; setP(p, i.dataset.pe, n && !isFinite(v) ? '' : v); });
     ['particular','mayorista'].forEach(m => { if (!p.reglas?.[m]?.tipo) delete (p.reglas || {})[m]; });
     if (!(p.costo > 0)){ alertar('El costo tiene que ser mayor que cero.'); return; }
     if (Math.abs(p.costo - antes) > 0.005){ if (!p.costoFecha || p.costoFecha < hoyISO()) p.costoFecha = hoyISO(); p.historial = (p.historial || []).concat([{fecha:p.costoFecha, costo:p.costo, origen:'carga manual', reg:new Date().toISOString()}]).slice(-60); }
@@ -1305,12 +1358,12 @@ $('pTb').addEventListener('click', async e => {
 });
 $('pTb').addEventListener('change', e => { const s = e.target; if (s.dataset.pe && s.dataset.pe.endsWith('.tipo')){ const v = s.closest('label').nextElementSibling.querySelector('input'); v.disabled = !s.value; } });
 $('pNuevo').onclick = async () => {
-  const r = await formDlg('Producto a mano', [['codigo','Código'],['color','Color'],['descripcion','Descripción'],['marca','Marca'],['modelo','Modelo'],['costo','Costo unitario neto ($)','number'],['costoFecha','Fecha del costo','date']], {costoFecha:hoyISO()});
+  const r = await formDlg('Producto a mano', [['codigo','Código'],['color','Color'],['descripcion','Descripción'],['marca','Marca'],['modelo','Modelo'],['costo','Costo unitario sin IVA ($)'],['costoFecha','Fecha del costo','date']], {costoFecha:hoyISO()});
   if (!r) return;
-  if (!r.codigo || !(num(r.costo) > 0) || !r.descripcion){ alertar('Código, descripción y costo son obligatorios.'); return; }
+  if (!r.codigo || !(numAR(r.costo) > 0) || !r.descripcion){ alertar('Código, descripción y costo son obligatorios.'); return; }
   const k = keyOf(r.codigo, r.color);
   if (D.prods.has(k)){ alertar('Ese código y color ya están en la base. Editalo desde la lista.'); return; }
-  const p = {codigo:r.codigo.trim(), color:r.color.trim(), descripcion:r.descripcion.trim(), marca:r.marca.trim(), modelo:r.modelo.trim(), costo:r2(num(r.costo)), iva:21, costoFecha:r.costoFecha || hoyISO(), reglas:{}, creado:new Date().toISOString(), actualizado:new Date().toISOString()};
+  const p = {codigo:r.codigo.trim(), color:r.color.trim(), descripcion:r.descripcion.trim(), marca:r.marca.trim(), modelo:r.modelo.trim(), costo:r2(numAR(r.costo)), iva:21, costoFecha:r.costoFecha || hoyISO(), reglas:{}, creado:new Date().toISOString(), actualizado:new Date().toISOString()};
   p.historial = [{fecha:p.costoFecha, costo:p.costo, origen:'carga manual', pp:precioLista(p.costo, 21, 'particular', {}).p, pm:precioLista(p.costo, 21, 'mayorista', {}).p}];
   try { if (DB) await guardar('productos/' + k, p); D.prods.set(k, p); pSel = k; renderProductos(); } catch(err){ alertar('No se pudo guardar: ' + errTxt(err)); }
 };
@@ -1328,6 +1381,33 @@ async function bajar(fn, data){
   try { await DL.save({filename:fn, data}); return true; } catch(e){ if (e && e.code !== 'declined') alertar('No se pudo descargar: ' + errTxt(e)); return false; }
 }
 
+/* ================= clientes ================= */
+function renderClientes(){
+  const w = llano($('kq').value).split(/\s+/).filter(Boolean);
+  const L = [...D.clis.entries()].filter(([, c]) => { const h = llano([c.nombre, c.empresa, c.cuit, c.tel, c.loc].join(' ')); return w.every(x => h.includes(x)); }).sort((a, b) => llano(a[1].empresa || a[1].nombre).localeCompare(llano(b[1].empresa || b[1].nombre)));
+  $('kTb').innerHTML = L.length ? L.map(([k, c]) => `<tr><td><strong>${esc(c.empresa || c.nombre)}</strong>${c.empresa && c.nombre ? '<br><span class="note">' + esc(c.nombre) + '</span>' : ''}</td><td>${esc(c.tel || '—')}</td><td>${esc(c.loc || '—')}</td><td><div class="row"><button class="sm" data-ked="${esc(k)}">Editar</button><button class="sm dan" data-kdel="${esc(k)}">Eliminar</button></div></td></tr>`).join('') : `<tr><td colspan="4" class="note">${D.clis.size ? 'Sin resultados.' : 'Todavía no hay clientes guardados.'}</td></tr>`;
+  rotular($('kTb'));
+}
+async function editarCliente(k){
+  const prev = k ? D.clis.get(k) : null;
+  const r = await formDlg(prev ? 'Editar cliente' : 'Cliente a mano', [['nombre','Nombre y apellido'],['empresa','Empresa'],['cuit','CUIT/CUIL'],['tel','Teléfono'],['email','Email'],['loc','Localidad / provincia']], prev || {});
+  if (!r) return;
+  for (const x in r) r[x] = r[x].trim();
+  if (!r.nombre && !r.empresa){ alertar('Poné el nombre o la empresa.'); return; }
+  const id = keyCliente(r);
+  if (id !== k && D.clis.has(id) && !await confirmar('Ya hay un cliente guardado con ese CUIT o nombre. ¿Reemplazarlo con estos datos?')) return;
+  const data = {...(prev || {modalidad:'particular'}), ...r, actualizado:new Date().toISOString()};
+  try { await guardar('clientes/' + id, data); if (k && k !== id) await DB.doc('clientes/' + k).delete(); D.clis.set(id, data); if (k && k !== id) D.clis.delete(k); renderClientes(); }
+  catch(e){ alertar('No se pudo guardar: ' + errTxt(e)); }
+}
+$('kq').addEventListener('input', renderClientes);
+$('kNuevo').onclick = () => editarCliente(null);
+$('kTb').addEventListener('click', async e => {
+  const d = e.target.dataset;
+  if (d.ked) editarCliente(d.ked);
+  if (d.kdel){ if (!await confirmar('¿Eliminar este cliente? Sus cotizaciones quedan en el Historial.')) return; try { await DB.doc('clientes/' + d.kdel).delete(); D.clis.delete(d.kdel); renderClientes(); } catch(err){ alertar('No se pudo eliminar: ' + errTxt(err)); } }
+});
+
 /* ================= ajustes ================= */
 let ajTimer = null;
 function renderAjustes(){
@@ -1337,6 +1417,7 @@ function renderAjustes(){
   $('ejemplo').textContent = `Ejemplo con un costo neto de ${money(cb)}: particular ${money(P.p)} (${pct(rent(P.p, P.cb))} de ${rentLbl()}), mayorista ${money(M.p)} (${pct(rent(M.p, M.cb))}).` + (C().precios.ivaCosto === 'si' ? ' El costo base incluye el IVA de la proforma.' : '');
 }
 document.querySelectorAll('[data-c]').forEach(el => el.addEventListener('input', () => {
+  if (DB && !D.cfgLoaded){ $('ajEst').textContent = 'Los ajustes todavía se están cargando. Probá de nuevo en unos segundos.'; renderAjustes(); return; }
   const v = el.type === 'number' ? num(el.value) : el.value;
   setP(D.cfg, el.dataset.c, el.type === 'number' ? (isFinite(v) ? v : '') : v);
   renderAjustes(); renderCot(); renderProductos();
@@ -1824,7 +1905,7 @@ function route(){
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-function renderAll(){ renderAjustes(); renderCot(); renderHist(); renderProductos(); }
+function renderAll(){ renderAjustes(); renderCot(); renderHist(); renderProductos(); renderClientes(); }
 cur.pago = DEF.pago.particular;
 route(); renderAll(); irPaso(1);
 }
