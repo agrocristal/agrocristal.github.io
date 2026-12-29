@@ -306,6 +306,17 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
   <div class="row" style="margin-top:10px"><button class="pri" id="lpOk">Confirmar: guardar costos en la base</button></div>
   <p class="note" id="lpEst" aria-live="polite"></p>
 </div>
+<div class="card" id="auCard">
+  <h2>Aumento del proveedor</h2>
+  <p class="note" id="auUlt"></p>
+  <div class="grid">
+    <label>Porcentaje (%)<input id="auPct" inputmode="decimal" placeholder="Ej.: 6" autocomplete="off"></label>
+    <label>Desde qué fecha<input id="auFecha" type="date"></label>
+  </div>
+  <p id="auPrev" class="note" aria-live="polite">Sube los costos de tus productos y de toda la lista. Los precios de venta se recalculan solos con tus porcentajes.</p>
+  <div class="row"><button id="auOk" class="pri">Aplicar aumento</button><button id="auSeguir" class="hide">Terminar de aplicarlo</button><button id="auDes" class="hide">Deshacer el último</button></div>
+  <p class="note" id="auEst" aria-live="polite"></p>
+</div>
 <style>
 #pTb tr.sel td{background:var(--soft)}
 .ed{background:var(--bg);border-radius:12px;padding:14px;margin:6px 0}
@@ -586,7 +597,7 @@ const merge = (a, b) => { const o = clone(a); for (const k in b || {}) o[k] = (b
 
 /* ================= datos ================= */
 let DB = null, ASSETS = null, DL = null;
-const D = {cfg:clone(DEF), cfgLoaded:false, ultimo:0, prods:new Map(), cots:new Map(), clis:new Map(), lista:null};
+const D = {cfg:clone(DEF), cfgLoaded:false, ultimo:0, prods:new Map(), cots:new Map(), clis:new Map(), lista:null, aumento:null};
 const C = () => D.cfg;
 let loaded = {cfg:false, prods:false, cots:false};
 function banner(html){ $('banner').innerHTML = html; }
@@ -615,7 +626,8 @@ function errTxt(e){ const c = e && e.code; return c === 'quota_exceeded' ? 'la b
   DB.collection('productos').onSnapshot(s => { D.prods = new Map(s.docs.map(d => [d.id, d.data()])); if (!s.metadata.fromCache) loaded.prods = true; clearTimeout(tP); tP = setTimeout(() => { renderProductos(); renderCot(); syncLabel(); }, 300); }, fail);
   let tC = null;
   DB.collection('cotizaciones').onSnapshot(s => { D.cots = new Map(s.docs.map(d => [d.id, d.data()])); if (!s.metadata.fromCache) loaded.cots = true; clearTimeout(tC); tC = setTimeout(() => { renderHist(); syncLabel(); }, 300); }, fail);
-  DB.doc('listas/ultima').onSnapshot(s => { D.lista = s.exists ? s.data() : null; }, fail);
+  DB.doc('listas/ultima').onSnapshot(s => { D.lista = s.exists ? s.data() : null; if (!s.metadata.fromCache) loaded.lista = true; renderAumento(); }, fail);
+  DB.doc('config/aumento').onSnapshot(s => { D.aumento = s.exists ? s.data() : null; if (!s.metadata.fromCache) loaded.aumento = true; renderAumento(); }, fail);
   DB.doc('enCurso/actual').get().then(s => { if (s.exists) ofrecerEnCurso(s.data()); }, () => {});
   DB.collection('clientes').onSnapshot(s => { D.clis = new Map(s.docs.map(d => [d.id, d.data()])); $('cliList').innerHTML = [...D.clis.values()].map(c => `<option value="${esc(c.nombre)}">${esc([c.empresa, c.cuit].filter(Boolean).join(' · '))}</option>`).join(''); renderClientes(); }, fail);
   function syncLabel(){ if (loaded.cfg && loaded.prods && loaded.cots){ clearTimeout(t); $('sync').textContent = 'Sincronizado · ' + D.prods.size + ' productos · ' + D.cots.size + ' cotizaciones'; } }
@@ -1381,6 +1393,83 @@ async function bajar(fn, data){
   try { await DL.save({filename:fn, data}); return true; } catch(e){ if (e && e.code !== 'declined') alertar('No se pudo descargar: ' + errTxt(e)); return false; }
 }
 
+/* ================= aumento del proveedor ================= */
+/* config/aumento guarda los costos anteriores y listas/anterior la lista: con eso se puede terminar si se corta a la mitad, o deshacer */
+const pctTxt = v => String(v).replace('.', ',') + ' %';
+let auOcupado = false;
+function renderAumento(){
+  const a = D.aumento, medio = a && a.estado !== 'listo';
+  const nota = D.lista ? (D.lista.nota || 'Lista del ' + fISO(D.lista.fecha)) : 'No hay una lista cargada';
+  $('auUlt').innerHTML = (medio ? `<span class="tag w">El ${a.estado === 'deshaciendo' ? 'deshacer del ' : ''}aumento del ${esc(pctTxt(a.pct))} quedó por la mitad</span>` : `Lo que tenés cargado hoy: <strong>${esc(nota)}</strong>.`);
+  $('auSeguir').classList.toggle('hide', !medio); $('auSeguir').textContent = a && a.estado === 'deshaciendo' ? 'Terminar de deshacerlo' : 'Terminar de aplicarlo';
+  $('auDes').classList.toggle('hide', !a || a.estado === 'deshaciendo');
+  if (a) $('auDes').textContent = `Deshacer el ${pctTxt(a.pct)} del ${fISO(a.fecha)}`;
+  $('auOk').disabled = auOcupado || !!medio; $('auSeguir').disabled = $('auDes').disabled = auOcupado;
+}
+function auPrevio(){
+  const v = numAR($('auPct').value), x = [...D.prods.values()].find(p => p.costo > 0);
+  if (!(v > 0) || !x){ $('auPrev').textContent = 'Sube los costos de tus productos y de toda la lista. Los precios de venta se recalculan solos con tus porcentajes.'; return; }
+  const a = precioLista(x.costo, x.iva, 'particular', x.reglas).p, b = precioLista(r2(x.costo * (1 + v / 100)), x.iva, 'particular', x.reglas).p;
+  $('auPrev').innerHTML = `Ejemplo, ${esc(x.codigo)} ${esc(x.descripcion)}: de <strong>${money(a)}</strong> a <strong>${money(b)}</strong> (particular).`;
+}
+$('auFecha').value = hoyISO();
+$('auPct').addEventListener('input', auPrevio);
+async function aumentoSeguir(){
+  const a = clone(D.aumento), f = 1 + a.pct / 100, atras = a.estado === 'deshaciendo';
+  auOcupado = true; renderAumento();
+  try {
+    if (atras){
+      if (D.lista && D.lista.aumentoId === a.id){ const s = await DB.doc('listas/anterior').get(); if (!s.exists) throw {message:'no se encontró la lista anterior'}; const L = clone(s.data()); await guardar('listas/ultima', L); D.lista = L; }
+    } else if (D.lista && D.lista.aumentoId !== a.id && a.conLista){
+      const L = clone(D.lista); await guardar('listas/anterior', L);
+      L.items.forEach(r => { for (const c in r[3]) r[3][c] = r2(r[3][c] * f); });
+      L.nota = (L.nota || 'Lista del ' + fISO(L.fecha)) + ' + ' + pctTxt(a.pct) + ' (' + fISO(a.fecha) + ')'; L.fecha = a.fecha; L.aumentoId = a.id;
+      await guardar('listas/ultima', L); D.lista = L;
+    }
+    let n = 0; const K = Object.keys(a.prods);
+    for (const k of K){
+      n++; const q = D.prods.get(k); if (!q) continue;
+      const p = clone(q), v = a.prods[k];
+      if (atras){ if (p.aumentoId !== a.id) continue; if (Math.abs(p.costo - r2(v.costo * f)) < 0.006){ p.costo = v.costo; p.costoFecha = v.costoFecha; } p.historial = (p.historial || []).filter(h => h.aumentoId !== a.id); delete p.aumentoId; }
+      else { if (p.aumentoId === a.id) continue; p.costo = r2(v.costo * f); p.costoFecha = a.fecha; p.aumentoId = a.id;
+        p.historial = (p.historial || []).concat([{fecha:a.fecha, costo:p.costo, origen:'Aumento del ' + pctTxt(a.pct), aumentoId:a.id, pp:precioLista(p.costo, p.iva, 'particular', p.reglas).p, pm:precioLista(p.costo, p.iva, 'mayorista', p.reglas).p, reg:new Date().toISOString()}]).slice(-60); }
+      p.actualizado = new Date().toISOString();
+      await guardar('productos/' + k, p); D.prods.set(k, p);
+      if (n % 5 === 0) $('auEst').textContent = `Guardando… ${n} de ${K.length}`;
+    }
+    if (atras){ await DB.doc('config/aumento').delete(); D.aumento = null; $('auEst').textContent = `Listo: se deshizo el ${pctTxt(a.pct)}.`; }
+    else { a.estado = 'listo'; await guardar('config/aumento', a); D.aumento = a;
+      const fijos = [...D.prods.values()].filter(p => ['particular','mayorista'].some(m => p.reglas?.[m]?.tipo === 'precio')).length;
+      $('auEst').textContent = `Listo: ${pctTxt(a.pct)} aplicado a ${K.length} producto(s)${a.conLista ? ' y a los ' + D.lista.items.length + ' códigos de la lista' : ''}.${a.salteados ? ' ' + a.salteados + ' sin tocar porque su costo es posterior al ' + fISO(a.fecha) + '.' : ''}${fijos ? ' ' + fijos + ' con precio de venta fijo: ese precio no cambia, revisalo.' : ''} Las cotizaciones ya armadas no cambian.`; }
+    $('auPct').value = '';
+  } catch(e){ $('auEst').textContent = 'Se cortó antes de terminar (' + errTxt(e) + '). No se duplica nada: tocá "Terminar".'; }
+  auOcupado = false; renderAumento(); renderProductos();
+}
+$('auOk').onclick = async () => {
+  const v = numAR($('auPct').value), fecha = $('auFecha').value;
+  if (!(v > 0 && v <= 200)){ alertar('Escribí el porcentaje del aumento, por ejemplo 6.'); return; }
+  if (!fecha || fecha > hoyISO()){ alertar('Elegí la fecha del aumento: hoy o antes.'); return; }
+  if (!DB || !(loaded.prods && loaded.lista && loaded.aumento && loaded.cfg)){ alertar('Los datos todavía se están cargando. Probá de nuevo en unos segundos.'); return; }
+  const prods = {}; let salteados = 0;
+  D.prods.forEach((p, k) => { if (!(p.costo > 0)) return; if (p.costoFecha > fecha){ salteados++; return; } prods[k] = {costo:p.costo, costoFecha:p.costoFecha || ''}; });
+  const conLista = !!(D.lista && Array.isArray(D.lista.items) && !(D.lista.fecha > fecha));
+  if (!conLista && !Object.keys(prods).length){ alertar('Todo lo que tenés cargado es posterior a esa fecha: no hay nada para aumentar.'); return; }
+  const nota = D.lista ? D.lista.nota || 'Lista del ' + fISO(D.lista.fecha) : 'sin lista';
+  if (!await confirmar(`¿Aplicar un aumento del ${pctTxt(v)}?\n\nLo que tenés cargado hoy: ${nota}. Si ese aumento ya está incluido, cancelá para no sumarlo dos veces.\n\nCambia el costo de ${Object.keys(prods).length} producto(s)${conLista ? ' y de los ' + D.lista.items.length + ' códigos de la lista' : '. La lista no cambia, porque es posterior a esa fecha'}.${salteados ? ' ' + salteados + ' producto(s) quedan igual porque su costo es posterior.' : ''} Después lo podés deshacer.`)) return;
+  const a = {id:uid(), pct:v, fecha, estado:'aplicando', conLista, salteados, prods, hora:new Date().toISOString()};
+  try { await guardar('config/aumento', a); D.aumento = a; } catch(e){ $('auEst').textContent = 'No se pudo empezar: ' + errTxt(e) + '. No cambió nada.'; return; }
+  await aumentoSeguir();
+};
+$('auSeguir').onclick = aumentoSeguir;
+$('auDes').onclick = async () => {
+  const a = clone(D.aumento); if (!a) return;
+  if (!await confirmar(`¿Deshacer el aumento del ${pctTxt(a.pct)}? Vuelven los costos anteriores. Si después cambiaste el costo de algún producto a mano, ese cambio se conserva.`)) return;
+  if (D.lista && a.conLista && a.estado === 'listo' && D.lista.aumentoId !== a.id && !await confirmar('Después de ese aumento importaste otra lista. La lista nueva queda como está y solo se deshace en los productos. ¿Seguir?')) return;
+  a.estado = 'deshaciendo';
+  try { await guardar('config/aumento', a); D.aumento = a; } catch(e){ $('auEst').textContent = 'No se pudo deshacer: ' + errTxt(e); return; }
+  await aumentoSeguir();
+};
+
 /* ================= clientes ================= */
 function renderClientes(){
   const w = llano($('kq').value).split(/\s+/).filter(Boolean);
@@ -1905,7 +1994,7 @@ function route(){
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-function renderAll(){ renderAjustes(); renderCot(); renderHist(); renderProductos(); renderClientes(); }
+function renderAll(){ renderAjustes(); renderCot(); renderHist(); renderProductos(); renderClientes(); renderAumento(); }
 cur.pago = DEF.pago.particular;
 route(); renderAll(); irPaso(1);
 }
