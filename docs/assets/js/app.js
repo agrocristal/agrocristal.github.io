@@ -648,6 +648,13 @@
       var ids = {}; lista.forEach(function (x) { ids[x.p.id] = 1; });
       return { ids: ids, rank: rank || null, nota: nota };
     }
+    // "cristal", "cristales": no dicen cuál buscan, se muestra todo el catálogo.
+    if (toks.every(function (t) { return STOP.test(t); }) && /\b(cristal|vidri)/.test(nq)) return armar(PRODUCTS, '');
+    // Las siglas de marca ("jd", "mf") valen por la marca, no por las letras sueltas.
+    if (toks.some(function (t) { return MARCA_ALIAS[t]; })) {
+      var s = interpretar(nq), porSigla = s.desconocidas.length ? [] : buscar(s.conocidas, s.modelos);
+      if (porSigla.length) return armar(porSigla, 'corregida:' + s.texto);
+    }
     var ex = PRODUCTS.filter(function (x) { return matchesText(x, nq, cq, toks); });
     if (ex.length) return armar(ex, '');
     // Los parabrisas de camión no están en el catálogo: se deja el aviso para consultar por WhatsApp.

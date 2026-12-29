@@ -507,6 +507,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta izquierda METALFOR FUMIGADORA",
   "color": "Verde",
   "agujeros": "9",
+  "medidas": "817 × 1425 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB040051"
@@ -525,6 +526,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta izquierda METALFOR FUMIGADORA",
   "color": "Gris",
   "agujeros": "9",
+  "medidas": "817 × 1425 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB040051"
@@ -561,6 +563,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado para METALFOR CABINA X70",
   "color": "Verde",
+  "medidas": "1389 × 920 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB060109"
@@ -669,6 +672,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado para METALFOR CABINA X70",
   "color": "Degradé",
+  "medidas": "1389 × 920 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB060109"
@@ -686,6 +690,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta METALFOR CABINA X70",
   "color": "Verde",
+  "medidas": "647 × 680 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB060139"
@@ -793,6 +798,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral METALFOR CABINA X70",
   "color": "Verde",
+  "medidas": "495 × 736 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB060122"
@@ -810,6 +816,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha FIJA METALFOR CABINA X70",
   "color": "Verde",
+  "medidas": "338 × 610 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB060111"
@@ -847,6 +854,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral derecha METALFOR FUMIGADORA superior",
   "color": "Verde",
   "agujeros": "6",
+  "medidas": "763 × 847 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB040057"
@@ -865,6 +873,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral derecha METALFOR FUMIGADORA superior",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "763 × 847 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB040057"
@@ -882,6 +891,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha METALFOR FUTURA 2500 AB POSTERIOR",
   "color": "Gris",
+  "medidas": "640 × 790 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "206220105"
@@ -899,6 +909,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha METALFOR 7030",
   "color": "Gris",
+  "medidas": "563 × 790 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB050039"
@@ -916,6 +927,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda METALFOR 7030",
   "color": "Gris",
+  "medidas": "563 × 790 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "CAB050038"
@@ -933,6 +945,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Otros cristales",
   "descripcion": "Cristal METALFOR - INSPECCION TAPA TOLVA",
   "color": "Incoloro",
+  "medidas": "226 × 106 mm",
   "codigoFabricante": {
    "etiqueta": "Código METALFOR",
    "valor": "C010501131"
@@ -1022,6 +1035,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta derecha PLA FUMIGADORA M174",
   "color": "Verde",
+  "medidas": "1094 × 1492 mm",
   "codigoFabricante": {
    "etiqueta": "Código PLA",
    "valor": "601051104 / 37453"
@@ -1040,6 +1054,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta izquierda PLA FUMIGADORA M173",
   "color": "Verde",
   "agujeros": "8",
+  "medidas": "1115 × 1518 mm",
   "codigoFabricante": {
    "etiqueta": "Código PLA",
    "valor": "601051103 / 37452"
@@ -1057,6 +1072,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado para PLA FUMIGADORA MOTOR DELANTERO",
   "color": "Verde",
+  "medidas": "1277 × 1473 mm",
   "codigoFabricante": {
    "etiqueta": "Código PLA",
    "valor": "39932"
@@ -1074,6 +1090,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado PLA FUMIGADORA M175",
   "color": "Verde",
+  "medidas": "1277 × 1473 mm",
   "codigoFabricante": {
    "etiqueta": "Código PLA",
    "valor": "601051105 / 37448"
@@ -1091,6 +1108,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta PLA FUMIGADORA M176",
   "color": "Verde",
+  "medidas": "675 × 709 mm",
   "codigoFabricante": {
    "etiqueta": "Código PLA",
    "valor": "601051106 / 37449"
@@ -1108,6 +1126,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana trasera FIJA PLA FUMIGADORA M177",
   "color": "Verde",
+  "medidas": "385 × 709 mm",
   "codigoFabricante": {
    "etiqueta": "Código PLA",
    "valor": "601051107 / 37450"
@@ -1125,6 +1144,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana trasera FIJA derecha PLA FUMIGADORA M177",
   "color": "Verde",
+  "medidas": "385 × 709 mm",
   "codigoFabricante": {
    "etiqueta": "Código PLA",
    "valor": "601051117 / 37451"
@@ -1143,6 +1163,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta derecha MASSEY-FERGUSON",
   "color": "Gris",
   "agujeros": "8",
+  "medidas": "858 × 1466 mm",
   "imagen": {
    "archivo": "cr-6bcfe1df7971.webp",
    "ancho": 272,
@@ -1157,6 +1178,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Lateral MASSEY FERGUSON 630 - inferior Puerta",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "811 × 684 mm",
   "imagen": {
    "archivo": "cr-bf5d7879c563.webp",
    "ancho": 413,
@@ -1171,6 +1193,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta MASSEY FERGUSON 5650 143",
   "color": "Bronce",
   "agujeros": "7",
+  "medidas": "765 × 1436 mm",
   "imagen": {
    "archivo": "cr-9718b92cc8c9.webp",
    "ancho": 419,
@@ -1185,6 +1208,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta izquierda MASSEY-FERGUSON",
   "color": "Gris",
   "agujeros": "10",
+  "medidas": "858 × 1466 mm",
   "imagen": {
    "archivo": "cr-45f716a1b430.webp",
    "ancho": 406,
@@ -1199,6 +1223,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta izquierda MASSEY FERGUSON TRACTOR 4283/4299 - T021656",
   "color": "Gris",
   "agujeros": "10",
+  "medidas": "829 × 1435 mm",
   "imagen": {
    "archivo": "cr-189719348d5c.webp",
    "ancho": 447,
@@ -1213,6 +1238,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta derecha MASSEY FERGUSON TRACTOR 4283/4299 - T021657",
   "color": "Gris",
   "agujeros": "8",
+  "medidas": "824 × 1435 mm",
   "imagen": {
    "archivo": "cr-88cfb1ca06e7.webp",
    "ancho": 462,
@@ -1227,6 +1253,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta móvil MASSEY FERGUSON 5650",
   "color": "Incoloro",
   "agujeros": "12",
+  "medidas": "870 × 1350 mm",
   "imagen": {
    "archivo": "cr-a2b4dab0fa60.webp",
    "ancho": 407,
@@ -1241,6 +1268,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta MASSEY FERGUSON 4297",
   "color": "Verde",
   "agujeros": "7",
+  "medidas": "1053 × 1412 mm",
   "imagen": {
    "archivo": "cr-b53831540153.webp",
    "ancho": 355,
@@ -1255,6 +1283,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventilete móvil PLAN MASSEY FERGUSON 299 G.O",
   "color": "Verde",
   "agujeros": "5",
+  "medidas": "895 × 840 mm",
   "imagen": {
    "archivo": "cr-613faaeb7233.webp",
    "ancho": 477,
@@ -1269,6 +1298,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado MASSEY FERGUSON 1465-1680 - BADEN 083",
   "color": "Bronce",
   "agujeros": "6",
+  "medidas": "1020 × 810 mm",
   "imagen": {
    "archivo": "cr-b4ab173a4708.webp",
    "ancho": 457,
@@ -1283,6 +1313,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado MASSEY FERGUSON 292",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1170 × 696 mm",
   "imagen": {
    "archivo": "cr-44d3665e774a.webp",
    "ancho": 540,
@@ -1297,6 +1328,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado MASSEY FERGUSON 292/297 trasero - DEUTZ 6110",
   "color": "Gris",
   "agujeros": "8",
+  "medidas": "1240 × 870 mm",
   "imagen": {
    "archivo": "cr-882c5c2294ad.webp",
    "ancho": 473,
@@ -1311,6 +1343,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado MASSEY FERGUSON 4283 - T0303128",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1108 × 719 mm",
   "imagen": {
    "archivo": "cr-9df19b3b19a8.webp",
    "ancho": 491,
@@ -1325,6 +1358,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado MASSEY FERGUSON 4299",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1179 × 710 mm",
   "imagen": {
    "archivo": "cr-16cc2d100833.webp",
    "ancho": 558,
@@ -1339,6 +1373,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta MASSEY-FERGUSON - T000131",
   "color": "Gris",
   "agujeros": "7",
+  "medidas": "1150 × 840 mm",
   "imagen": {
    "archivo": "cr-b0a450ba7f8f.webp",
    "ancho": 454,
@@ -1353,6 +1388,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta MASSEY FERGUSON 4283 - T023703",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1087 × 570 mm",
   "imagen": {
    "archivo": "cr-ba87c3932f19.webp",
    "ancho": 483,
@@ -1367,6 +1403,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta MASSEY FERGUSON 4299",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1210 × 577 mm",
   "imagen": {
    "archivo": "cr-d7fdde4ac656.webp",
    "ancho": 540,
@@ -1396,6 +1433,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral derecha MASSEY FERGUSON 650-660-680 - PL 036",
   "color": "Bronce",
   "agujeros": "4",
+  "medidas": "842 × 840 mm",
   "imagen": {
    "archivo": "cr-814e81c26d4f.webp",
    "ancho": 425,
@@ -1425,6 +1463,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana delantera MASSEY-FERGUSON Integral 297",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "672 × 947 mm",
   "imagen": {
    "archivo": "cr-d80a2ea6251c.webp",
    "ancho": 407,
@@ -1439,6 +1478,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral izquierda MASSEY FERGUSON TRACTOR superior 292 - T000133",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "726 × 886 mm",
   "imagen": {
    "archivo": "cr-63142fa3c2ec.webp",
    "ancho": 437,
@@ -1453,6 +1493,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Lateral MASSEY FERGUSON TRACTOR 292 - T000128 - T022733",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "780 × 645 mm",
   "imagen": {
    "archivo": "cr-bcb620d87956.webp",
    "ancho": 489,
@@ -1467,6 +1508,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Lateral MASSEY FERGUSON TRACTOR 292 - T000132",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "757 × 767 mm",
   "imagen": {
    "archivo": "cr-9c77ddd255fe.webp",
    "ancho": 465,
@@ -1481,6 +1523,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Lateral MASSEY FERGUSON 4299",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "645 × 652 mm",
   "imagen": {
    "archivo": "cr-19c89f4cd3e9.webp",
    "ancho": 427,
@@ -1495,6 +1538,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral MOVIL MASSEY FERGUSON 650-660-680",
   "color": "Bronce",
   "agujeros": "4",
+  "medidas": "834 × 811 mm",
   "imagen": {
    "archivo": "cr-6b5a26a660b4.webp",
    "ancho": 488,
@@ -1509,6 +1553,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Lateral MASSEY FERGUSON 292",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "759 × 745 mm",
   "imagen": {
    "archivo": "cr-53e9f8a5e597.webp",
    "ancho": 404,
@@ -1523,6 +1568,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Mirasurco MASSEY FERGUSON 4283",
   "color": "Gris",
   "agujeros": "2",
+  "medidas": "261 × 710 mm",
   "imagen": {
    "archivo": "cr-8eb2f3f883cf.webp",
    "ancho": 358,
@@ -1536,6 +1582,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco MASSEY FERGUSON 6711",
   "color": "Gris",
+  "medidas": "353 × 451 mm",
   "imagen": {
    "archivo": "cr-399b252adfaf.webp",
    "ancho": 338,
@@ -1549,6 +1596,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Ventana lateral izquierda CATERPILLAR 416E inferior Puerta",
   "color": "Verde",
+  "medidas": "966 × 538 mm",
   "imagen": {
    "archivo": "cr-0a87ae939548.webp",
    "ancho": 459,
@@ -1562,6 +1610,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Ventana lateral derecha CATERPILLAR 416E inferior Puerta",
   "color": "Verde",
+  "medidas": "966 × 538 mm",
   "imagen": {
    "archivo": "cr-50e482be237c.webp",
    "ancho": 427,
@@ -1576,6 +1625,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta lateral MOVIL CATERPILLAR 416-C",
   "color": "Verde",
   "agujeros": "5",
+  "medidas": "580 × 1375 mm",
   "imagen": {
    "archivo": "cr-77b8a37170ae.webp",
    "ancho": 405,
@@ -1589,6 +1639,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Ventana lateral izquierda CATERPILLAR 416-F inferior Puerta",
   "color": "Incoloro",
+  "medidas": "573 × 465 mm",
   "imagen": {
    "archivo": "cr-ea7025ec390e.webp",
    "ancho": 491,
@@ -1602,6 +1653,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Ventana lateral derecha CATERPILLAR 416-F inferior Puerta",
   "color": "Incoloro",
+  "medidas": "573 × 465 mm",
   "imagen": {
    "archivo": "cr-445c4a616ed8.webp",
    "ancho": 498,
@@ -1616,6 +1668,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta lateral MOVIL CATERPILLAR - F2",
   "color": "Incoloro",
   "agujeros": "9",
+  "medidas": "785 × 1023 mm",
   "imagen": {
    "archivo": "cr-1cffa8991e2e.webp",
    "ancho": 448,
@@ -1630,6 +1683,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta CATERPILLAR - F2",
   "color": "Incoloro",
   "agujeros": "9",
+  "medidas": "779 × 1069 mm",
   "imagen": {
    "archivo": "cr-c7222170ca02.webp",
    "ancho": 455,
@@ -1644,6 +1698,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta trasera MOVIL CATERPILLAR 426 C",
   "color": "Incoloro",
   "agujeros": "5",
+  "medidas": "584 × 1376 mm",
   "imagen": {
    "archivo": "cr-8c554aaaf8ea.webp",
    "ancho": 262,
@@ -1687,6 +1742,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado INF. CATERPILLAR 320 CABINA RECTA",
   "color": "Verde",
+  "medidas": "830 × 410 mm",
   "imagen": {
    "archivo": "cr-fc8cc17eb8f5.webp",
    "ancho": 468,
@@ -1700,6 +1756,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CATERPILLAR - CABINA 320 MODIFICADA",
   "color": "Incoloro",
+  "medidas": "800 × 395 mm",
   "imagen": {
    "archivo": "cr-b3a5f9dee636.webp",
    "ancho": 490,
@@ -1713,6 +1770,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CATERPILLAR 320",
   "color": "Incoloro",
+  "medidas": "841 × 1105 mm",
   "imagen": {
    "archivo": "cr-186f2856a9a2.webp",
    "ancho": 452,
@@ -1768,6 +1826,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado para CATERPILLAR 416E",
   "color": "Verde",
+  "medidas": "1355 × 978 mm",
   "imagen": {
    "archivo": "cr-024f16dffcdc.webp",
    "ancho": 476,
@@ -1781,6 +1840,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado CATERPILLAR 924",
   "color": "Incoloro",
+  "medidas": "1060 × 1100 mm",
   "imagen": {
    "archivo": "cr-9d57c07ac241.webp",
    "ancho": 403,
@@ -1794,6 +1854,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado CATERPILLAR 416-F",
   "color": "Incoloro",
+  "medidas": "1565 × 970 mm",
   "imagen": {
    "archivo": "cr-152634dfbdc4.webp",
    "ancho": 478,
@@ -1807,6 +1868,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CATERPILLAR 120H MOTONIVELADORA",
   "color": "Incoloro",
+  "medidas": "1465 × 855 mm",
   "imagen": {
    "archivo": "cr-d0c5201ff01d.webp",
    "ancho": 529,
@@ -1820,6 +1882,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado SUP. CATERPILLAR 320",
   "color": "Incoloro",
+  "medidas": "805 × 1000 mm",
   "imagen": {
    "archivo": "cr-e1ed31f1e287.webp",
    "ancho": 570,
@@ -1847,6 +1910,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CATERPILLAR 416-F",
   "color": "Incoloro",
+  "medidas": "1565 × 970 mm",
   "imagen": {
    "archivo": "cr-1b4bd34375f5.webp",
    "ancho": 478,
@@ -1860,6 +1924,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CATERPILLAR 320 X- superior",
   "color": "Incoloro",
+  "medidas": "840 × 1025 mm",
   "imagen": {
    "archivo": "cr-2d0b544ef6e4.webp",
    "ancho": 465,
@@ -1873,6 +1938,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CATERPILLAR",
   "color": "Incoloro",
+  "medidas": "1040 × 1080 mm",
   "imagen": {
    "archivo": "cr-229b42bea981.webp",
    "ancho": 498,
@@ -1886,6 +1952,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CATERPILLAR 320 2D",
   "color": "Incoloro",
+  "medidas": "831 × 403 mm",
   "imagen": {
    "archivo": "cr-e1cf0c86d77a.webp",
    "ancho": 602,
@@ -1900,6 +1967,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado INF. CATERPILLAR 416-F",
   "color": "Incoloro",
   "agujeros": "4",
+  "medidas": "915 × 535 mm",
   "imagen": {
    "archivo": "cr-c0cccb4b0c49.webp",
    "ancho": 531,
@@ -1913,6 +1981,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CATERPILLAR - 980H",
   "color": "Incoloro",
+  "medidas": "1215 × 1080 mm",
   "imagen": {
    "archivo": "cr-29e0bdaa8cbb.webp",
    "ancho": 491,
@@ -1926,6 +1995,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CATERPILLAR - 966H",
   "color": "Incoloro",
+  "medidas": "355 × 1500 mm",
   "imagen": {
    "archivo": "cr-919e2bd56835.webp",
    "ancho": 423,
@@ -1939,6 +2009,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado CATERPILLAR 416-F 2",
   "color": "Incoloro",
+  "medidas": "1350 × 984 mm",
   "imagen": {
    "archivo": "cr-fa7ed028c80f.webp",
    "ancho": 505,
@@ -1952,6 +2023,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado CATERPILLAR 416-F 2",
   "color": "Verde",
+  "medidas": "1350 × 984 mm",
   "imagen": {
    "archivo": "cr-fa7ed028c80f.webp",
    "ancho": 505,
@@ -1965,6 +2037,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta superior CATERPILLAR 416E",
   "color": "Verde",
+  "medidas": "898 × 761 mm",
   "imagen": {
    "archivo": "cr-b28f8dbde4e9.webp",
    "ancho": 483,
@@ -1979,6 +2052,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta CATERPILLAR 416E",
   "color": "Verde",
   "agujeros": "4",
+  "medidas": "887 × 726 mm",
   "imagen": {
    "archivo": "cr-5d715feec50c.webp",
    "ancho": 415,
@@ -1992,6 +2066,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta CATERPILLAR 924",
   "color": "Incoloro",
+  "medidas": "1280 × 860 mm",
   "imagen": {
    "archivo": "cr-fb66a811dd9c.webp",
    "ancho": 512,
@@ -2006,6 +2081,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta CATERPILLAR 416-F",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "917 × 925 mm",
   "imagen": {
    "archivo": "cr-136e26876831.webp",
    "ancho": 497,
@@ -2019,6 +2095,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta CATERPILLAR 320 2D",
   "color": "Incoloro",
+  "medidas": "764 × 545 mm",
   "imagen": {
    "archivo": "cr-46155710a1bf.webp",
    "ancho": 496,
@@ -2033,6 +2110,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral izquierda CATERPILLAR 416E",
   "color": "Verde",
   "agujeros": "6",
+  "medidas": "914 × 1002 mm",
   "imagen": {
    "archivo": "cr-edbea8fc9da2.webp",
    "ancho": 503,
@@ -2047,6 +2125,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral derecha CATERPILLAR 416E",
   "color": "Verde",
   "agujeros": "6",
+  "medidas": "914 × 1002 mm",
   "imagen": {
    "archivo": "cr-9cb1c6b77720.webp",
    "ancho": 430,
@@ -2060,6 +2139,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda CATERPILLAR 416E inferior TRASERO",
   "color": "Verde",
+  "medidas": "862 × 531 mm",
   "imagen": {
    "archivo": "cr-6771bf6888db.webp",
    "ancho": 405,
@@ -2073,6 +2153,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha CATERPILLAR 416E inferior TRASERO",
   "color": "Verde",
+  "medidas": "862 × 531 mm",
   "imagen": {
    "archivo": "cr-31f9ccf76363.webp",
    "ancho": 434,
@@ -2087,6 +2168,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior CATERPILLAR 416E izquierda",
   "color": "Verde",
   "agujeros": "7",
+  "medidas": "849 × 1001 mm",
   "imagen": {
    "archivo": "cr-21bde5588667.webp",
    "ancho": 484,
@@ -2116,6 +2198,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior CATERPILLAR 416E",
   "color": "Verde",
   "agujeros": "8",
+  "medidas": "849 × 1001 mm",
   "imagen": {
    "archivo": "cr-94ba5d6876da.webp",
    "ancho": 484,
@@ -2145,6 +2228,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral izquierda CATERPILLAR 416-F",
   "color": "Incoloro",
   "agujeros": "8",
+  "medidas": "785 × 995 mm",
   "imagen": {
    "archivo": "cr-c974fb316d59.webp",
    "ancho": 442,
@@ -2158,6 +2242,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda CATERPILLAR 416-F inferior trasera",
   "color": "Incoloro",
+  "medidas": "696 × 512 mm",
   "imagen": {
    "archivo": "cr-b4c0b5f875a8.webp",
    "ancho": 487,
@@ -2171,6 +2256,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha CATERPILLAR 416-F inferior trasera",
   "color": "Incoloro",
+  "medidas": "696 × 512 mm",
   "imagen": {
    "archivo": "cr-7b68c52d6f8e.webp",
    "ancho": 498,
@@ -2184,6 +2270,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana derecha CATERPILLAR 320",
   "color": "Incoloro",
+  "medidas": "1410 × 1340 mm",
   "imagen": {
    "archivo": "cr-97489116c276.webp",
    "ancho": 458,
@@ -2197,6 +2284,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral CATERPILLAR - TH 406",
   "color": "Incoloro",
+  "medidas": "591 × 1003 mm",
   "imagen": {
    "archivo": "cr-6eb752ac811f.webp",
    "ancho": 365,
@@ -2239,6 +2327,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL CATERPILLAR - 416 D",
   "color": "Verde",
   "agujeros": "3",
+  "medidas": "839 × 1170 mm",
   "imagen": {
    "archivo": "cr-4775e895593d.webp",
    "ancho": 418,
@@ -2252,6 +2341,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral CATERPILLAR 426 C",
   "color": "Incoloro",
+  "medidas": "1215 × 310 mm",
   "imagen": {
    "archivo": "cr-7f5fd1f5ca0c.webp",
    "ancho": 548,
@@ -2280,6 +2370,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Cristal inferior CATERPILLAR 416-C",
   "color": "Incoloro",
+  "medidas": "505 × 373 mm",
   "imagen": {
    "archivo": "cr-cf2ea020ed25.webp",
    "ancho": 398,
@@ -2294,6 +2385,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL CATERPILLAR 320 2D",
   "color": "Incoloro",
   "agujeros": "1",
+  "medidas": "893 × 490 mm",
   "imagen": {
    "archivo": "cr-4684fdb8483a.webp",
    "ancho": 522,
@@ -2307,6 +2399,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana FIJA izquierda CATERPILLAR 320 2D",
   "color": "Incoloro",
+  "medidas": "356 × 982 mm",
   "imagen": {
    "archivo": "cr-99de0f149b49.webp",
    "ancho": 358,
@@ -2321,6 +2414,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral MOVIL CATERPILLAR 320 2D - izquierda",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "419 × 808 mm",
   "imagen": {
    "archivo": "cr-a1471ee84602.webp",
    "ancho": 373,
@@ -2335,6 +2429,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral MOVIL CATERPILLAR 320 2D - derecha",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "525 × 806 mm",
   "imagen": {
    "archivo": "cr-6d4cb43eebae.webp",
    "ancho": 360,
@@ -2378,6 +2473,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral MOVIL CATERPILLAR CS78B",
   "color": "Incoloro",
   "agujeros": "7",
+  "medidas": "609 × 1160 mm",
   "imagen": {
    "archivo": "cr-9609bbb5f6f0.webp",
    "ancho": 328,
@@ -2406,6 +2502,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda CATERPILLAR 416-C",
   "color": "Verde",
+  "medidas": "588 × 1394 mm",
   "imagen": {
    "archivo": "cr-d2c6194a8d95.webp",
    "ancho": 528,
@@ -2419,6 +2516,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha CATERPILLAR 416-C",
   "color": "Verde",
+  "medidas": "588 × 1394 mm",
   "imagen": {
    "archivo": "cr-0ff875eb9b2a.webp",
    "ancho": 445,
@@ -2432,6 +2530,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco CATERPILLAR 416E",
   "color": "Verde",
+  "medidas": "375 × 545 mm",
   "imagen": {
    "archivo": "cr-9f3c2b3cd78f.webp",
    "ancho": 394,
@@ -2445,6 +2544,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco izquierda CATERPILLAR 416E",
   "color": "Verde",
+  "medidas": "375 × 545 mm",
   "imagen": {
    "archivo": "cr-4bb1cccd2fdf.webp",
    "ancho": 374,
@@ -2458,6 +2558,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco CATERPILLAR 924",
   "color": "Incoloro",
+  "medidas": "580 × 1480 mm",
   "imagen": {
    "archivo": "cr-e879eeb7a0c7.webp",
    "ancho": 263,
@@ -2471,6 +2572,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco CATERPILLAR 426 C",
   "color": "Incoloro",
+  "medidas": "547 × 1442 mm",
   "imagen": {
    "archivo": "cr-023b6d280c15.webp",
    "ancho": 253,
@@ -2484,6 +2586,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco derecha CATERPILLAR 924",
   "color": "Verde",
+  "medidas": "584 × 1488 mm",
   "imagen": {
    "archivo": "cr-17858e3e66ad.webp",
    "ancho": 314,
@@ -2497,6 +2600,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco izquierda CATERPILLAR 924",
   "color": "Verde",
+  "medidas": "584 × 1488 mm",
   "imagen": {
    "archivo": "cr-f658b3cf8336.webp",
    "ancho": 268,
@@ -2510,6 +2614,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco CATERPILLAR 140K",
   "color": "Incoloro",
+  "medidas": "567 × 814 mm",
   "imagen": {
    "archivo": "cr-09bc3e452fb9.webp",
    "ancho": 426,
@@ -2523,6 +2628,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco CATERPILLAR 416-F 2",
   "color": "Incoloro",
+  "medidas": "292 × 670 mm",
   "imagen": {
    "archivo": "cr-5f0e491d9141.webp",
    "ancho": 418,
@@ -2536,6 +2642,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta CASE W20",
   "color": "Incoloro",
+  "medidas": "569 × 1454 mm",
   "imagen": {
    "archivo": "cr-12fa787c47ac.webp",
    "ancho": 269,
@@ -2550,6 +2657,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta trasera derecha CASE 580N",
   "color": "Verde",
   "agujeros": "10",
+  "medidas": "767 × 921 mm",
   "imagen": {
    "archivo": "cr-8b1b798fe977.webp",
    "ancho": 425,
@@ -2564,6 +2672,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta trasera izquierda CASE 580N",
   "color": "Verde",
   "agujeros": "10",
+  "medidas": "767 × 921 mm",
   "imagen": {
    "archivo": "cr-5111d628b67c.webp",
    "ancho": 454,
@@ -2608,6 +2717,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta CASE W20E",
   "color": "Incoloro",
   "agujeros": "11",
+  "medidas": "584 × 1451 mm",
   "imagen": {
    "archivo": "cr-5b28fce3a0e2.webp",
    "ancho": 369,
@@ -2621,6 +2731,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta trasera izquierda CASE W20E",
   "color": "Incoloro",
+  "medidas": "595 × 1461 mm",
   "imagen": {
    "archivo": "cr-b13e94e6effe.webp",
    "ancho": 423,
@@ -2650,6 +2761,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta CASE 580N izquierda",
   "color": "Verde",
   "agujeros": "7",
+  "medidas": "778 × 879 mm",
   "imagen": {
    "archivo": "cr-df4d1f25cfaa.webp",
    "ancho": 460,
@@ -2664,6 +2776,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta móvil CASE 20W",
   "color": "Incoloro",
   "agujeros": "7",
+  "medidas": "694 × 857 mm",
   "imagen": {
    "archivo": "cr-2407e876ffbf.webp",
    "ancho": 449,
@@ -2677,6 +2790,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta CASE MOTONIVELADORA 845B",
   "color": "Incoloro",
+  "medidas": "959 × 1593 mm",
   "imagen": {
    "archivo": "cr-355ac512e4fe.webp",
    "ancho": 268,
@@ -2690,6 +2804,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta derecha CASE MOTONIVELADORA",
   "color": "Incoloro",
+  "medidas": "965 × 1383 mm",
   "imagen": {
    "archivo": "cr-009d752c453c.webp",
    "ancho": 423,
@@ -2747,6 +2862,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CASE 90 - T0307749",
   "color": "Gris",
+  "medidas": "1286 × 823 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T0307749"
@@ -2764,6 +2880,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado CASE 575 SV",
   "color": "Incoloro",
+  "medidas": "310 × 535 mm",
   "imagen": {
    "archivo": "cr-e0548238b4bf.webp",
    "ancho": 423,
@@ -2777,6 +2894,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta superior CASE 580N",
   "color": "Verde",
+  "medidas": "1067 × 680 mm",
   "imagen": {
    "archivo": "cr-203a1ba842fd.webp",
    "ancho": 402,
@@ -2791,6 +2909,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta MEDIA CASE 580N",
   "color": "Verde",
   "agujeros": "4",
+  "medidas": "1078 × 705 mm",
   "imagen": {
    "archivo": "cr-11e4936ee63f.webp",
    "ancho": 365,
@@ -2804,6 +2923,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta inferior CASE 580N",
   "color": "Verde",
+  "medidas": "1078 × 555 mm",
   "imagen": {
    "archivo": "cr-fe0e2a6a66c0.webp",
    "ancho": 380,
@@ -2818,6 +2938,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta CASE 95",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "994 × 692 mm",
   "imagen": {
    "archivo": "cr-a5b891829296.webp",
    "ancho": 376,
@@ -2832,6 +2953,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta CASE 95",
   "color": "Verde",
   "agujeros": "4",
+  "medidas": "994 × 692 mm",
   "imagen": {
    "archivo": "cr-a5b891829296.webp",
    "ancho": 376,
@@ -2846,6 +2968,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta CASE 580S",
   "color": "Verde",
   "agujeros": "14",
+  "medidas": "1035 × 555 mm",
   "imagen": {
    "archivo": "cr-dc43766f2682.webp",
    "ancho": 381,
@@ -2860,6 +2983,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior CASE 95",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "972 × 870 mm",
   "imagen": {
    "archivo": "cr-6e9be8ba44f9.webp",
    "ancho": 427,
@@ -2874,6 +2998,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior CASE 95 - CONTRARIO Puerta",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "965 × 791 mm",
   "imagen": {
    "archivo": "cr-4962403b8328.webp",
    "ancho": 484,
@@ -2888,6 +3013,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior CASE 95 / NEW HOLLAND 5100",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "964 × 792 mm",
   "imagen": {
    "archivo": "cr-cd4fe2e5b033.webp",
    "ancho": 441,
@@ -2916,6 +3042,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha CASE 580N",
   "color": "Verde",
+  "medidas": "526 × 807 mm",
   "imagen": {
    "archivo": "cr-ae9e22ce3a7f.webp",
    "ancho": 409,
@@ -2929,6 +3056,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda CASE 580N",
   "color": "Verde",
+  "medidas": "526 × 807 mm",
   "imagen": {
    "archivo": "cr-44b1b3c1a0e3.webp",
    "ancho": 424,
@@ -2942,6 +3070,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior CASE W20E",
   "color": "Incoloro",
+  "medidas": "488 × 603 mm",
   "imagen": {
    "archivo": "cr-73bf6cfd76f3.webp",
    "ancho": 440,
@@ -2955,6 +3084,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL CASE 865B",
   "color": "Incoloro",
+  "medidas": "743 × 1453 mm",
   "imagen": {
    "archivo": "cr-8695e3c42ebb.webp",
    "ancho": 324,
@@ -2968,6 +3098,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda CASE MOTONIVELADORA 845B",
   "color": "Incoloro",
+  "medidas": "746 × 1660 mm",
   "imagen": {
    "archivo": "cr-c3d1f86081af.webp",
    "ancho": 278,
@@ -2981,6 +3112,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda CASE 570",
   "color": "Incoloro",
+  "medidas": "754 × 1045 mm",
   "imagen": {
    "archivo": "cr-6549e97fdd02.webp",
    "ancho": 348,
@@ -2994,6 +3126,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior CASE 570",
   "color": "Incoloro",
+  "medidas": "750 × 520 mm",
   "imagen": {
    "archivo": "cr-b117923a800f.webp",
    "ancho": 461,
@@ -3007,6 +3140,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana trasera FIJA CASE 570",
   "color": "Incoloro",
+  "medidas": "752 × 1039 mm",
   "imagen": {
    "archivo": "cr-7d36318aec0a.webp",
    "ancho": 438,
@@ -3018,8 +3152,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "case-ih",
   "codigo": "62536",
   "tipo": "Ventanas",
-  "descripcion": "CUST.inferior FIJA derecha CASE 580N",
+  "descripcion": "Custodia inferior FIJA derecha CASE 580N",
   "color": "Verde",
+  "medidas": "830 × 679 mm",
   "imagen": {
    "archivo": "cr-ff8437d63057.webp",
    "ancho": 522,
@@ -3031,8 +3166,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "case-ih",
   "codigo": "62530",
   "tipo": "Ventanas",
-  "descripcion": "CUST.trasera derecha CASE 580N",
+  "descripcion": "Custodia trasera derecha CASE 580N",
   "color": "Verde",
+  "medidas": "963 × 539 mm",
   "imagen": {
    "archivo": "cr-e8c938ec69e2.webp",
    "ancho": 531,
@@ -3044,8 +3180,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "case-ih",
   "codigo": "62531",
   "tipo": "Ventanas",
-  "descripcion": "CUST.trasera izquierda CASE 580N",
+  "descripcion": "Custodia trasera izquierda CASE 580N",
   "color": "Verde",
+  "medidas": "963 × 539 mm",
   "imagen": {
    "archivo": "cr-19fda3197cd0.webp",
    "ancho": 505,
@@ -3060,6 +3197,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral izquierda CASE 80/90 JXM",
   "color": "Gris",
   "agujeros": "2",
+  "medidas": "232 × 599 mm",
   "imagen": {
    "archivo": "cr-318859f9a09d.webp",
    "ancho": 423,
@@ -3074,6 +3212,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral derecha CASE 80/90 JXM",
   "color": "Gris",
   "agujeros": "2",
+  "medidas": "232 × 599 mm",
   "imagen": {
    "archivo": "cr-bcf573743a98.webp",
    "ancho": 423,
@@ -3103,6 +3242,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta NEW HOLLAND RETROEXCAVADORA B90B",
   "color": "Verde",
   "agujeros": "5",
+  "medidas": "795 × 940 mm",
   "imagen": {
    "archivo": "cr-edb06b0598dc.webp",
    "ancho": 380,
@@ -3117,6 +3257,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta NEW HOLLAND RETROEXCAVADORA B90B RETROPALA",
   "color": "Verde",
   "agujeros": "5",
+  "medidas": "799 × 962 mm",
   "imagen": {
    "archivo": "cr-6de69fb1cacd.webp",
    "ancho": 369,
@@ -3130,6 +3271,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "LATERAL NEW HOLLAND B90B RETRO PALA superior de Puerta",
   "color": "Incoloro",
+  "medidas": "874 × 957 mm",
   "imagen": {
    "archivo": "cr-345e30620ceb.webp",
    "ancho": 583,
@@ -3143,6 +3285,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Fijo inferior Puerta NEW HOLLAND - ULLOP RODILLO",
   "color": "Incoloro",
+  "medidas": "510 × 666 mm",
   "imagen": {
    "archivo": "cr-fece6c0029ce.webp",
    "ancho": 464,
@@ -3157,6 +3300,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado NEW HOLLAND TL95",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1175 × 754 mm",
   "imagen": {
    "archivo": "cr-5678706a0e8b.webp",
    "ancho": 545,
@@ -3170,6 +3314,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado NEW HOLLAND B90B RETRO PALA",
   "color": "Verde",
+  "medidas": "1171 × 1494 mm",
   "imagen": {
    "archivo": "cr-f92005e657d6.webp",
    "ancho": 465,
@@ -3183,6 +3328,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado NEW HOLLAND RETROEXCAVADORA B90B",
   "color": "Verde",
+  "medidas": "1328 × 994 mm",
   "imagen": {
    "archivo": "cr-fdfdb6041092.webp",
    "ancho": 479,
@@ -3196,6 +3342,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado NEW HOLLAND MOTONIVELADORA superior",
   "color": "Incoloro",
+  "medidas": "1340 × 960 mm",
   "imagen": {
    "archivo": "cr-2277c13ce052.webp",
    "ancho": 520,
@@ -3209,6 +3356,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado NEW HOLLAND MOTONIVELADORA inferior",
   "color": "Incoloro",
+  "medidas": "1340 × 813 mm",
   "imagen": {
    "archivo": "cr-229d7a2c6018.webp",
    "ancho": 519,
@@ -3223,6 +3371,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado NEW HOLLAND",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1173 × 740 mm",
   "imagen": {
    "archivo": "cr-1bfabd30b97b.webp",
    "ancho": 542,
@@ -3237,6 +3386,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta NEW HOLLAND TL95 TS100 - T022309",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1272 × 635 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T022309"
@@ -3255,6 +3405,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta NEW HOLLAND TD85 F",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1066 × 765 mm",
   "imagen": {
    "archivo": "cr-aa52f1581dbb.webp",
    "ancho": 478,
@@ -3269,6 +3420,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta LAMINADA NEW HOLLAND B90B RETRO PALA",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "910 × 1245 mm",
   "imagen": {
    "archivo": "cr-b5d8b6e3d172.webp",
    "ancho": 403,
@@ -3283,6 +3435,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta NEW HOLLAND TD5 110",
   "color": "Incoloro",
   "agujeros": "8",
+  "medidas": "902 × 597 mm",
   "imagen": {
    "archivo": "cr-4a87f0f16c35.webp",
    "ancho": 446,
@@ -3297,6 +3450,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta móvil NEW HOLLAND",
   "color": "Incoloro",
   "agujeros": "9",
+  "medidas": "1498 × 911 mm",
   "imagen": {
    "archivo": "cr-6a44d60c6be4.webp",
    "ancho": 555,
@@ -3341,6 +3495,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior NEW HOLLAND TL95 T019857",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "842 × 700 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T019857"
@@ -3374,6 +3529,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior NEW HOLLAND LB90 RETROPALA",
   "color": "Verde",
   "agujeros": "6",
+  "medidas": "763 × 911 mm",
   "imagen": {
    "archivo": "cr-66f4da6351df.webp",
    "ancho": 338,
@@ -3388,6 +3544,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL NEW HOLLAND LB90 RETROPALA",
   "color": "Verde",
   "agujeros": "7",
+  "medidas": "838 × 1018 mm",
   "imagen": {
    "archivo": "cr-66bee9060528.webp",
    "ancho": 424,
@@ -3402,6 +3559,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana trasera FIJA NEW HOLLAND 7630",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "810 × 239 mm",
   "imagen": {
    "archivo": "cr-8df6ef72c7b7.webp",
    "ancho": 557,
@@ -3416,6 +3574,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior NEW HOLLAND TM 150",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "900 × 737 mm",
   "imagen": {
    "archivo": "cr-fb1e83fc05cc.webp",
    "ancho": 474,
@@ -3445,6 +3604,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior CASE 95 NEW HOLLAND 5100",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "964 × 792 mm",
   "imagen": {
    "archivo": "cr-cd4fe2e5b033.webp",
    "ancho": 441,
@@ -3474,6 +3634,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral NEW HOLLAND B80C",
   "color": "Incoloro",
   "agujeros": "9",
+  "medidas": "637 × 1026 mm",
   "imagen": {
    "archivo": "cr-82bc899cc671.webp",
    "ancho": 302,
@@ -3517,6 +3678,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Mirasurco NEW HOLLAND 5.100",
   "color": "Gris",
   "agujeros": "2",
+  "medidas": "298 × 580 mm",
   "imagen": {
    "archivo": "cr-7cf06e3f04b2.webp",
    "ancho": 334,
@@ -3531,6 +3693,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta izquierda VALTRA 07 BL77 - BL88",
   "color": "Gris",
   "agujeros": "9",
+  "medidas": "950 × 1426 mm",
   "imagen": {
    "archivo": "cr-140884083e39.webp",
    "ancho": 588,
@@ -3545,6 +3708,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA 07 - superior Puerta",
   "color": "Gris",
   "agujeros": "1",
+  "medidas": "156 × 232 mm",
   "imagen": {
    "archivo": "cr-51aef25f100f.webp",
    "ancho": 436,
@@ -3574,6 +3738,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA 06 - inferior Puerta",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "870 × 733 mm",
   "imagen": {
    "archivo": "cr-b3b4f8b7956d.webp",
    "ancho": 497,
@@ -3603,6 +3768,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA 14 - superior Puerta",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "900 × 806 mm",
   "imagen": {
    "archivo": "cr-b0d02f6e1050.webp",
    "ancho": 485,
@@ -3617,6 +3783,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Fijo inferior Puerta VALTRA 850/950",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "817 × 741 mm",
   "imagen": {
    "archivo": "cr-65b4b7ecec66.webp",
    "ancho": 640,
@@ -3630,6 +3797,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventiletes",
   "descripcion": "Ventilete delantera derecha VALTRA 05 A-990",
   "color": "Gris",
+  "medidas": "352 × 568 mm",
   "imagen": {
    "archivo": "cr-855f0e304037.webp",
    "ancho": 572,
@@ -3643,6 +3811,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventiletes",
   "descripcion": "Ventilete delantera izquierda VALTRA 05 A-990",
   "color": "Gris",
+  "medidas": "352 × 568 mm",
   "imagen": {
    "archivo": "cr-9b77b42ef64d.webp",
    "ancho": 546,
@@ -3657,6 +3826,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado VALTRA FUTURA T023624",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1278 × 836 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T023624"
@@ -3675,6 +3845,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado VALTRA A-750F",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1103 × 932 mm",
   "imagen": {
    "archivo": "cr-29438326d02b.webp",
    "ancho": 640,
@@ -3689,6 +3860,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado VALTRA 07",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1155 × 842 mm",
   "imagen": {
    "archivo": "cr-2c36f444dd71.webp",
    "ancho": 613,
@@ -3702,6 +3874,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado VALTRA BIT 180",
   "color": "Incoloro",
+  "medidas": "1100 × 1025 mm",
   "imagen": {
    "archivo": "cr-a1ad68c98c76.webp",
    "ancho": 640,
@@ -3716,6 +3889,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado VALTRA 06 - 05 - T0304405",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1251 × 822 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T0304405"
@@ -3734,6 +3908,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta VALTRA A-750F",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1098 × 849 mm",
   "imagen": {
    "archivo": "cr-b2248b8c2f03.webp",
    "ancho": 640,
@@ -3763,6 +3938,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta VALTRA A990 / A950 GVENT00120",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1192 × 653 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "GVENT00120"
@@ -3781,6 +3957,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta VALTRA 07",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1300 × 708 mm",
   "imagen": {
    "archivo": "cr-3ba8ce8d0bfe.webp",
    "ancho": 616,
@@ -3810,6 +3987,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior VALTRA APACHE 75",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "695 × 733 mm",
   "imagen": {
    "archivo": "cr-dcee5a4a730f.webp",
    "ancho": 483,
@@ -3824,6 +4002,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana derecha VALTRA 14 LINEA FUT A990",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "564 × 718 mm",
   "imagen": {
    "archivo": "cr-dc618ffc6be9.webp",
    "ancho": 584,
@@ -3838,6 +4017,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana izquierda VALTRA 14 LINEA FUT A990",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "562 × 718 mm",
   "imagen": {
    "archivo": "cr-9b37f59a77f5.webp",
    "ancho": 579,
@@ -3852,6 +4032,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral izquierda VALTRA 07",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "899 × 813 mm",
   "imagen": {
    "archivo": "cr-8e09bb05b8e9.webp",
    "ancho": 640,
@@ -3866,6 +4047,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral derecha VALTRA 07 T001690",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "899 × 813 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T001690"
@@ -3884,6 +4066,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA 07 T001692",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "931 × 651 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T001692"
@@ -3902,6 +4085,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA 05 inferior Puerta",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "964 × 652 mm",
   "imagen": {
    "archivo": "cr-b8844a78db28.webp",
    "ancho": 640,
@@ -3916,6 +4100,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA 05 superior Puerta",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "822 × 829 mm",
   "imagen": {
    "archivo": "cr-84de4f56db19.webp",
    "ancho": 630,
@@ -3930,6 +4115,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA A-750F",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "493 × 909 mm",
   "imagen": {
    "archivo": "cr-a12f74b2ebc0.webp",
    "ancho": 586,
@@ -3944,6 +4130,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior VALTRA A-750F",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "787 × 512 mm",
   "imagen": {
    "archivo": "cr-82573e93d3dc.webp",
    "ancho": 640,
@@ -3958,6 +4145,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior VALTRA A990 / A950",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "822 × 899 mm",
   "imagen": {
    "archivo": "cr-8ede99d28c0a.webp",
    "ancho": 640,
@@ -3972,6 +4160,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior VALTRA A990 / A950 izquierda",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "822 × 899 mm",
   "imagen": {
    "archivo": "cr-26d1e4df0f98.webp",
    "ancho": 640,
@@ -3986,6 +4175,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior VALTRA A990 / A950",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "828 × 690 mm",
   "imagen": {
    "archivo": "cr-bfe034d4d29e.webp",
    "ancho": 602,
@@ -4000,6 +4190,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA 14",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "654 × 782 mm",
   "imagen": {
    "archivo": "cr-22c1d22e2d5e.webp",
    "ancho": 466,
@@ -4014,6 +4205,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana trasera FIJA VALTRA 05 A990 FUTURA",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "330 × 355 mm",
   "imagen": {
    "archivo": "cr-eae6fd86853a.webp",
    "ancho": 466,
@@ -4028,6 +4220,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral MOVIL VALTRA 05 /06",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "677 × 765 mm",
   "imagen": {
    "archivo": "cr-f1c3fa0154b5.webp",
    "ancho": 597,
@@ -4042,6 +4235,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA 04",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "668 × 771 mm",
   "imagen": {
    "archivo": "cr-b205cec78fca.webp",
    "ancho": 604,
@@ -4056,6 +4250,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA 04",
   "color": "Verde",
   "agujeros": "3",
+  "medidas": "668 × 771 mm",
   "imagen": {
    "archivo": "cr-b205cec78fca.webp",
    "ancho": 604,
@@ -4069,6 +4264,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL superior VALTRA 04 VALTRA",
   "color": "Gris",
+  "medidas": "800 × 829 mm",
   "imagen": {
    "archivo": "cr-c9e40036ef98.webp",
    "ancho": 469,
@@ -4082,6 +4278,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL superior VALTRA 04 VALTRA",
   "color": "Verde",
+  "medidas": "800 × 829 mm",
   "imagen": {
    "archivo": "cr-c9e40036ef98.webp",
    "ancho": 469,
@@ -4096,6 +4293,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana FIJA VALTRA 06",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "868 × 324 mm",
   "imagen": {
    "archivo": "cr-1694ed43f87b.webp",
    "ancho": 640,
@@ -4109,6 +4307,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana FIJA VALTRA 07",
   "color": "Gris",
+  "medidas": "730 × 245 mm",
   "imagen": {
    "archivo": "cr-e2291650dec6.webp",
    "ancho": 640,
@@ -4123,6 +4322,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior VALTRA 04",
   "color": "Gris",
   "agujeros": "5",
+  "medidas": "795 × 732 mm",
   "imagen": {
    "archivo": "cr-7864c92a8fb6.webp",
    "ancho": 640,
@@ -4137,6 +4337,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior VALTRA 04",
   "color": "Verde",
   "agujeros": "5",
+  "medidas": "795 × 732 mm",
   "imagen": {
    "archivo": "cr-7864c92a8fb6.webp",
    "ancho": 640,
@@ -4151,6 +4352,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL inferior VALTRA A990 / A950 LUJO",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "755 × 700 mm",
   "imagen": {
    "archivo": "cr-fa4d760e3661.webp",
    "ancho": 640,
@@ -4165,6 +4367,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL VALTRA A990 / A950 LINEA LUJO",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "503 × 658 mm",
   "imagen": {
    "archivo": "cr-3b1294ca82a1.webp",
    "ancho": 547,
@@ -4179,6 +4382,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral izquierda VALTRA 07 - T001693",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "744 × 779 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T001693"
@@ -4197,6 +4401,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral derecha VALTRA 07 - T0020846",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "744 × 779 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T0020846"
@@ -4215,6 +4420,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta PAUNY 250",
   "color": "Gris",
   "agujeros": "8",
+  "medidas": "741 × 1334 mm",
   "imagen": {
    "archivo": "cr-2843793e4473.webp",
    "ancho": 304,
@@ -4229,6 +4435,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado PAUNY TRACTOR 210A",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1245 × 820 mm",
   "imagen": {
    "archivo": "cr-efe321921001.webp",
    "ancho": 509,
@@ -4243,6 +4450,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado PAUNY TRACTOR 180A",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1143 × 822 mm",
   "imagen": {
    "archivo": "cr-a4ef676e29bb.webp",
    "ancho": 464,
@@ -4257,6 +4465,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta PAUNY TRACTOR 210A",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1350 × 753 mm",
   "imagen": {
    "archivo": "cr-32a4e6567ee5.webp",
    "ancho": 522,
@@ -4271,6 +4480,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta PAUNY TRACTOR 180A",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1264 × 762 mm",
   "imagen": {
    "archivo": "cr-2c35e8b5c673.webp",
    "ancho": 519,
@@ -4285,6 +4495,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta PAUNY TRACTOR 180",
   "color": "Bronce",
   "agujeros": "8",
+  "medidas": "780 × 802 mm",
   "imagen": {
    "archivo": "cr-919d8c79aa8e.webp",
    "ancho": 453,
@@ -4299,6 +4510,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta PAUNY TRACTOR 180",
   "color": "Verde Plus",
   "agujeros": "8",
+  "medidas": "780 × 802 mm",
   "imagen": {
    "archivo": "cr-919d8c79aa8e.webp",
    "ancho": 453,
@@ -4313,6 +4525,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior PAUNY TRACTOR 180 A - T030042",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "810 × 860 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T030042"
@@ -4331,6 +4544,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana izquierda PAUNY TRACTOR 180 A - T0300046",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "806 × 651 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T0300046"
@@ -4349,6 +4563,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana delantera PAUNY TRACTOR",
   "color": "Gris",
   "agujeros": "2",
+  "medidas": "282 × 568 mm",
   "imagen": {
    "archivo": "cr-5ccb2b69b4b7.webp",
    "ancho": 447,
@@ -4363,6 +4578,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL PAUNY TRACTOR 180/210",
   "color": "Gris",
   "agujeros": "3",
+  "medidas": "679 × 796 mm",
   "imagen": {
    "archivo": "cr-1077307eda17.webp",
    "ancho": 484,
@@ -4377,6 +4593,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior PAUNY TRACTOR 180 A - T0300043",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "809 × 863 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "T0300043"
@@ -4395,6 +4612,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Mirasurco PAUNY TRACTOR 180A",
   "color": "Gris",
   "agujeros": "2",
+  "medidas": "232 × 590 mm",
   "imagen": {
    "archivo": "cr-15f79fbff349.webp",
    "ancho": 304,
@@ -4408,6 +4626,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta izquierda JCB 541-70",
   "color": "Incoloro",
+  "medidas": "558 × 1219 mm",
   "imagen": {
    "archivo": "cr-542beb56fa8b.webp",
    "ancho": 423,
@@ -4421,6 +4640,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta izquierda JCB - 3CX",
   "color": "Incoloro",
+  "medidas": "820 × 987 mm",
   "imagen": {
    "archivo": "cr-7dc06312c8c8.webp",
    "ancho": 423,
@@ -4432,8 +4652,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "jcb",
   "codigo": "62653",
   "tipo": "Puertas",
-  "descripcion": "superior de Puerta izquierda JCB",
+  "descripcion": "Superior de Puerta izquierda JCB",
   "color": "Incoloro",
+  "medidas": "943 × 815 mm",
   "imagen": {
    "archivo": "cr-2731650ecff0.webp",
    "ancho": 456,
@@ -4447,6 +4668,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado SUP. JCB - JS220LC",
   "color": "Incoloro",
+  "medidas": "753 × 930 mm",
   "imagen": {
    "archivo": "cr-b8b79295ee25.webp",
    "ancho": 395,
@@ -4461,6 +4683,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado INF. JCB - JS220LC",
   "color": "Incoloro",
   "agujeros": "4",
+  "medidas": "749 × 412 mm",
   "imagen": {
    "archivo": "cr-0b0476b395c7.webp",
    "ancho": 591,
@@ -4474,6 +4697,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado JCB - 225",
   "color": "Incoloro",
+  "medidas": "803 × 980 mm",
   "imagen": {
    "archivo": "cr-538bad88d692.webp",
    "ancho": 423,
@@ -4487,6 +4711,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas JCB - 531.70",
   "color": "Incoloro",
+  "medidas": "850 × 1030 mm",
   "imagen": {
    "archivo": "cr-cb6cf03b1d48.webp",
    "ancho": 557,
@@ -4501,6 +4726,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta JCB",
   "color": "Incoloro",
   "agujeros": "6",
+  "medidas": "850 × 752 mm",
   "imagen": {
    "archivo": "cr-e085c0ff23ce.webp",
    "ancho": 458,
@@ -4514,6 +4740,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana derecha JCB RETROEXCAVADORA",
   "color": "Incoloro",
+  "medidas": "568 × 1005 mm",
   "imagen": {
    "archivo": "cr-5559f5185c2f.webp",
    "ancho": 585,
@@ -4527,6 +4754,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana derecha JCB 541-70",
   "color": "Incoloro",
+  "medidas": "1622 × 927 mm",
   "imagen": {
    "archivo": "cr-a5466cbb889c.webp",
    "ancho": 585,
@@ -4540,6 +4768,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda JCB 3CX",
   "color": "Incoloro",
+  "medidas": "398 × 1264 mm",
   "imagen": {
    "archivo": "cr-902267d457bb.webp",
    "ancho": 423,
@@ -4553,6 +4782,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha JCB 3CX",
   "color": "Incoloro",
+  "medidas": "398 × 1264 mm",
   "imagen": {
    "archivo": "cr-84f7961fc7b3.webp",
    "ancho": 423,
@@ -4566,6 +4796,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha JCB - MINI CARGADORA",
   "color": "Incoloro",
+  "medidas": "1222 × 984 mm",
   "imagen": {
    "archivo": "cr-6b022e61dcdd.webp",
    "ancho": 524,
@@ -4579,6 +4810,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior JCB 3CX",
   "color": "Incoloro",
+  "medidas": "809 × 502 mm",
   "imagen": {
    "archivo": "cr-c28908d529dd.webp",
    "ancho": 452,
@@ -4592,6 +4824,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco JCB 3CX",
   "color": "Incoloro",
+  "medidas": "395 × 1269 mm",
   "imagen": {
    "archivo": "cr-dce7f17c3bd6.webp",
    "ancho": 306,
@@ -4606,6 +4839,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta KOMATSU WA-250",
   "color": "Verde",
   "agujeros": "6",
+  "medidas": "605 × 495 mm",
   "imagen": {
    "archivo": "cr-67003e40661d.webp",
    "ancho": 452,
@@ -4619,6 +4853,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta KOMATSU PC 200",
   "color": "Incoloro",
+  "medidas": "1554 × 1111 mm",
   "imagen": {
    "archivo": "cr-c6856e66cd0c.webp",
    "ancho": 450,
@@ -4632,6 +4867,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta derecha KOMATSU MOTONIVELADORA",
   "color": "Incoloro",
+  "medidas": "969 × 1603 mm",
   "imagen": {
    "archivo": "cr-7ac204181496.webp",
    "ancho": 423,
@@ -4645,6 +4881,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta izquierda KOMATSU MOTONIVELADORA",
   "color": "Incoloro",
+  "medidas": "648 × 1417 mm",
   "imagen": {
    "archivo": "cr-ae925526b454.webp",
    "ancho": 423,
@@ -4659,6 +4896,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta KOMATSU WA200-6",
   "color": "Incoloro",
   "agujeros": "8",
+  "medidas": "820 × 1192 mm",
   "imagen": {
    "archivo": "cr-62554d2d3d8d.webp",
    "ancho": 396,
@@ -4672,6 +4910,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado KOMATSU WA-250",
   "color": "Incoloro",
+  "medidas": "822 × 951 mm",
   "imagen": {
    "archivo": "cr-e03ca3dc1697.webp",
    "ancho": 557,
@@ -4685,6 +4924,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado INF. KOMATSU PC 220-LC6",
   "color": "Incoloro",
+  "medidas": "800 × 470 mm",
   "imagen": {
    "archivo": "cr-ad06325a9a33.webp",
    "ancho": 404,
@@ -4699,6 +4939,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado KOMATSU PC 200",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "825 × 470 mm",
   "imagen": {
    "archivo": "cr-9f94e9f44a1e.webp",
    "ancho": 497,
@@ -4712,6 +4953,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado SUP. KOMATSU PC 200",
   "color": "Incoloro",
+  "medidas": "815 × 1000 mm",
   "imagen": {
    "archivo": "cr-9112556b65f4.webp",
    "ancho": 516,
@@ -4725,6 +4967,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado KOMATSU WA200-6",
   "color": "Incoloro",
+  "medidas": "970 × 1110 mm",
   "imagen": {
    "archivo": "cr-ff0c39253163.webp",
    "ancho": 447,
@@ -4738,6 +4981,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta KOMATSU PC 220-LC6",
   "color": "Incoloro",
+  "medidas": "810 × 570 mm",
   "imagen": {
    "archivo": "cr-cf2515f9c480.webp",
    "ancho": 481,
@@ -4752,6 +4996,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta KOMATSU WA200-6",
   "color": "Incoloro",
   "agujeros": "1",
+  "medidas": "1185 × 930 mm",
   "imagen": {
    "archivo": "cr-5975c38338cf.webp",
    "ancho": 521,
@@ -4795,6 +5040,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral KOMATSU PC 220-LC6 inferior Puerta - L200",
   "color": "Incoloro",
+  "medidas": "846 × 612 mm",
   "imagen": {
    "archivo": "cr-7355c8073ef7.webp",
    "ancho": 447,
@@ -4808,6 +5054,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda KOMATSU PC 200",
   "color": "Incoloro",
+  "medidas": "525 × 850 mm",
   "imagen": {
    "archivo": "cr-ec24ca4a83fc.webp",
    "ancho": 380,
@@ -4821,6 +5068,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda KOMATSU WA200-6",
   "color": "Incoloro",
+  "medidas": "638 × 1025 mm",
   "imagen": {
    "archivo": "cr-60afe3fc2b92.webp",
    "ancho": 431,
@@ -4834,6 +5082,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral derecha KOMATSU WA200-6",
   "color": "Incoloro",
+  "medidas": "638 × 1025 mm",
   "imagen": {
    "archivo": "cr-c0b829a5fd22.webp",
    "ancho": 423,
@@ -4847,6 +5096,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado VOLVO BM L180",
   "color": "Verde",
+  "medidas": "1236 × 1066 mm",
   "imagen": {
    "archivo": "cr-e3736304ecb0.webp",
    "ancho": 489,
@@ -4858,8 +5108,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "volvo",
   "codigo": "63013",
   "tipo": "Parabrisas",
-  "descripcion": "Parabrisas laminado INFERIOR VOLVO S/MODELO EC220E",
+  "descripcion": "Parabrisas laminado INFERIOR VOLVO EC220E",
   "color": "Incoloro",
+  "medidas": "818 × 383 mm",
   "imagen": {
    "archivo": "cr-7a98948207b9.webp",
    "ancho": 485,
@@ -4873,6 +5124,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado VOLVO PALA L90F",
   "color": "Verde",
+  "medidas": "1190 × 1122 mm",
   "imagen": {
    "archivo": "cr-af1e352d223b.webp",
    "ancho": 502,
@@ -4886,6 +5138,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado inferior VOLVO EXCAVADORA",
   "color": "Incoloro",
+  "medidas": "855 × 405 mm",
   "imagen": {
    "archivo": "cr-37dbee70cbc8.webp",
    "ancho": 463,
@@ -4897,8 +5150,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "volvo",
   "codigo": "62716",
   "tipo": "Parabrisas",
-  "descripcion": "Parabrisas templado VOLVO S/MODELO EC 210",
+  "descripcion": "Parabrisas templado VOLVO EC 210",
   "color": "Incoloro",
+  "medidas": "807 × 1019 mm",
   "imagen": {
    "archivo": "cr-0ce8ba132f44.webp",
    "ancho": 423,
@@ -4912,6 +5166,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral FIJA VOLVO PALA L90F A005",
   "color": "Incoloro",
+  "medidas": "449 × 1328 mm",
   "imagen": {
    "archivo": "cr-cb369c1f6e3f.webp",
    "ancho": 386,
@@ -4923,8 +5178,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "volvo",
   "codigo": "62666",
   "tipo": "Ventanas",
-  "descripcion": "Ventana FIJA derecha VOLVO S/MODELO BL60",
+  "descripcion": "Ventana FIJA derecha VOLVO BL60",
   "color": "Incoloro",
+  "medidas": "347 × 1026 mm",
   "imagen": {
    "archivo": "cr-026673cabbc6.webp",
    "ancho": 423,
@@ -4936,8 +5192,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "volvo",
   "codigo": "62667",
   "tipo": "Ventanas",
-  "descripcion": "Ventana delantera FIJA izquierda VOLVO S/MODELO BL60",
+  "descripcion": "Ventana delantera FIJA izquierda VOLVO BL60",
   "color": "Incoloro",
+  "medidas": "347 × 1026 mm",
   "imagen": {
    "archivo": "cr-7f9ec01166c1.webp",
    "ancho": 423,
@@ -4949,8 +5206,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "volvo",
   "codigo": "62693",
   "tipo": "Ventanas",
-  "descripcion": "Ventana FIJA VOLVO S/MODELO 220 LC",
+  "descripcion": "Ventana FIJA VOLVO 220 LC",
   "color": "Incoloro",
+  "medidas": "1629 × 1223 mm",
   "imagen": {
    "archivo": "cr-83b6ec9425dc.webp",
    "ancho": 489,
@@ -4964,6 +5222,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado LIEBHERR KR CABINA CONDUCTOR",
   "color": "Verde",
+  "medidas": "2318 × 1035 mm",
   "imagen": {
    "archivo": "cr-7e4060067168.webp",
    "ancho": 586,
@@ -4977,6 +5236,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado LIEBHERR KR CABINA OPERADOR",
   "color": "Verde",
+  "medidas": "742 × 1048 mm",
   "imagen": {
    "archivo": "cr-9c88194257cb.webp",
    "ancho": 468,
@@ -5019,6 +5279,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado LIEBHERR LTM 1050",
   "color": "Incoloro",
   "agujeros": "12",
+  "medidas": "854 × 1128 mm",
   "imagen": {
    "archivo": "cr-7fb558e3deae.webp",
    "ancho": 383,
@@ -5033,6 +5294,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado LIEBHERR LTM 1150 - MOD.'05",
   "color": "Verde",
   "agujeros": "14",
+  "medidas": "790 × 1084 mm",
   "imagen": {
    "archivo": "cr-c06bca1a241f.webp",
    "ancho": 457,
@@ -5047,6 +5309,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Techo laminado LIEBHERR LTM 1350",
   "color": "Incoloro",
   "agujeros": "6",
+  "medidas": "742 × 943 mm",
   "imagen": {
    "archivo": "cr-7e0a9b6f8236.webp",
    "ancho": 397,
@@ -5075,6 +5338,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado HITACHI 200 EXCAVADORA",
   "color": "Verde",
+  "medidas": "759 × 1041 mm",
   "imagen": {
    "archivo": "cr-c47f34ea5a30.webp",
    "ancho": 396,
@@ -5088,6 +5352,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado INF. HITACHI ZX135US",
   "color": "Incoloro",
+  "medidas": "865 × 373 mm",
   "imagen": {
    "archivo": "cr-fb7d8b079c9c.webp",
    "ancho": 489,
@@ -5102,6 +5367,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado SUP. HITACHI ZX135US",
   "color": "Incoloro",
   "agujeros": "1",
+  "medidas": "847 × 1081 mm",
   "imagen": {
    "archivo": "cr-dafce78c21a2.webp",
    "ancho": 433,
@@ -5116,6 +5382,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta agrícola - XCMG",
   "color": "Incoloro",
   "agujeros": "5",
+  "medidas": "425 × 926 mm",
   "imagen": {
    "archivo": "cr-0930756386b4.webp",
    "ancho": 423,
@@ -5130,6 +5397,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta derecha HYUNDAI - 940C",
   "color": "Incoloro",
   "agujeros": "4",
+  "medidas": "870 × 1460 mm",
   "imagen": {
    "archivo": "cr-0940fb8eec44.webp",
    "ancho": 424,
@@ -5144,6 +5412,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta izquierda HYUNDAI - 940C",
   "color": "Incoloro",
   "agujeros": "4",
+  "medidas": "870 × 1460 mm",
   "imagen": {
    "archivo": "cr-03e885a51129.webp",
    "ancho": 423,
@@ -5157,6 +5426,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado - HYUNDAI",
   "color": "Bronce",
+  "medidas": "1056 × 830 mm",
   "imagen": {
    "archivo": "cr-420cfed247d5.webp",
    "ancho": 387,
@@ -5170,6 +5440,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado HYUNDAI - RETROPALA",
   "color": "Verde",
+  "medidas": "770 × 1007 mm",
   "imagen": {
    "archivo": "cr-31694ae86eb1.webp",
    "ancho": 454,
@@ -5183,6 +5454,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado HYUNDAI - agrícola",
   "color": "Incoloro",
+  "medidas": "768 × 880 mm",
   "imagen": {
    "archivo": "cr-0931f07370fa.webp",
    "ancho": 473,
@@ -5196,6 +5468,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado INF. HYUNDAI - 220",
   "color": "Incoloro",
+  "medidas": "830 × 450 mm",
   "imagen": {
    "archivo": "cr-fa53271b699b.webp",
    "ancho": 404,
@@ -5209,6 +5482,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado HYUNDAI 220 EXCAVADORA",
   "color": "Verde",
+  "medidas": "835 × 1064 mm",
   "imagen": {
    "archivo": "cr-131ddcdc6444.webp",
    "ancho": 391,
@@ -5222,6 +5496,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado HYUNDAI - LC7",
   "color": "Incoloro",
+  "medidas": "802 × 1038 mm",
   "imagen": {
    "archivo": "cr-ecc1c5e8d0dd.webp",
    "ancho": 404,
@@ -5235,6 +5510,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado HYUNDAI - inferior",
   "color": "Incoloro",
+  "medidas": "855 × 460 mm",
   "imagen": {
    "archivo": "cr-344ffbe79dae.webp",
    "ancho": 366,
@@ -5248,6 +5524,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado HYUNDAI HL780",
   "color": "Incoloro",
+  "medidas": "935 × 1068 mm",
   "imagen": {
    "archivo": "cr-e5c34a013af2.webp",
    "ancho": 426,
@@ -5261,6 +5538,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado HYUNDAI",
   "color": "Incoloro",
+  "medidas": "760 × 1000 mm",
   "imagen": {
    "archivo": "cr-128f8a8d8679.webp",
    "ancho": 365,
@@ -5274,6 +5552,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado HYUNDAI H940C",
   "color": "Verde",
+  "medidas": "1342 × 1138 mm",
   "imagen": {
    "archivo": "cr-861c354b02f9.webp",
    "ancho": 525,
@@ -5295,6 +5574,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado SUP. HYUNDAI HL780 - HL750",
   "color": "Verde",
+  "medidas": "1090 × 1060 mm",
   "imagen": {
    "archivo": "cr-468be8418696.webp",
    "ancho": 376,
@@ -5308,6 +5588,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL superior HYUNDAI",
   "color": "Verde",
+  "medidas": "814 × 790 mm",
   "imagen": {
    "archivo": "cr-fcfee6d3862e.webp",
    "ancho": 583,
@@ -5321,6 +5602,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral HYUNDAI 220 LC95",
   "color": "Incoloro",
+  "medidas": "1003 × 399 mm",
   "imagen": {
    "archivo": "cr-7a92039d09ed.webp",
    "ancho": 504,
@@ -5334,6 +5616,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL HYUNDAI - 930",
   "color": "Verde",
+  "medidas": "850 × 1454 mm",
   "imagen": {
    "archivo": "cr-e4c2808827a8.webp",
    "ancho": 409,
@@ -5347,6 +5630,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL HYUNDAI - 930 - inferior",
   "color": "Verde",
+  "medidas": "1000 × 330 mm",
   "imagen": {
    "archivo": "cr-39fe24b5fd5f.webp",
    "ancho": 556,
@@ -5360,6 +5644,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL HYUNDAI - 930 C",
   "color": "Verde",
+  "medidas": "826 × 634 mm",
   "imagen": {
    "archivo": "cr-fc193ae9fa5d.webp",
    "ancho": 498,
@@ -5373,6 +5658,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral HYUNDAI 140 LC9",
   "color": "Incoloro",
+  "medidas": "451 × 1132 mm",
   "imagen": {
    "archivo": "cr-cda194a41f27.webp",
    "ancho": 304,
@@ -5386,6 +5672,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana derecha HYUNDAI - LC09",
   "color": "Incoloro",
+  "medidas": "1613 × 1208 mm",
   "imagen": {
    "archivo": "cr-a07be0df19a8.webp",
    "ancho": 517,
@@ -5399,6 +5686,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral HYUNDAI",
   "color": "Incoloro",
+  "medidas": "1555 × 1193 mm",
   "imagen": {
    "archivo": "cr-4cbb5501464e.webp",
    "ancho": 516,
@@ -5413,6 +5701,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral MOVIL HYUNDAI 220 - 210",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "437 × 778 mm",
   "imagen": {
    "archivo": "cr-7eb732d949cc.webp",
    "ancho": 411,
@@ -5426,6 +5715,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado LIUGONG",
   "color": "Verde",
+  "medidas": "1010 × 1050 mm",
   "imagen": {
    "archivo": "cr-9374ebe7d675.webp",
    "ancho": 481,
@@ -5439,6 +5729,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado LIUGONG 855H",
   "color": "Verde",
+  "medidas": "868 × 989 mm",
   "imagen": {
    "archivo": "cr-0f4c356f697d.webp",
    "ancho": 426,
@@ -5452,6 +5743,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado LIUGONG 915D",
   "color": "Incoloro",
+  "medidas": "846 × 1036 mm",
   "imagen": {
    "archivo": "cr-51afa066b26c.webp",
    "ancho": 374,
@@ -5465,6 +5757,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas templado LIUGONG 365A MINI CARGADOR",
   "color": "Incoloro",
+  "medidas": "680 × 833 mm",
   "imagen": {
    "archivo": "cr-4e5153377e5c.webp",
    "ancho": 436,
@@ -5478,6 +5771,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral FIJA LIUGONG",
   "color": "Verde",
+  "medidas": "520 × 1520 mm",
   "imagen": {
    "archivo": "cr-8d773d41fe9f.webp",
    "ancho": 348,
@@ -5491,6 +5785,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Mirasurcos",
   "descripcion": "Mirasurco LIUGONG CLG820C",
   "color": "Incoloro",
+  "medidas": "448 × 1222 mm",
   "imagen": {
    "archivo": "cr-425888ca554f.webp",
    "ancho": 309,
@@ -5504,6 +5799,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado BOBCAT - 6729776",
   "color": "Verde",
+  "medidas": "710 × 880 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "6729776"
@@ -5522,6 +5818,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado BOBCAT",
   "color": "Verde",
   "agujeros": "11",
+  "medidas": "801 × 1061 mm",
   "imagen": {
    "archivo": "cr-5aa1075c2bee.webp",
    "ancho": 563,
@@ -5536,6 +5833,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas BOBCAT",
   "color": "Verde",
   "agujeros": "11",
+  "medidas": "801 × 1061 mm",
   "imagen": {
    "archivo": "cr-149544517010.webp",
    "ancho": 563,
@@ -5549,6 +5847,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta BOBCAT",
   "color": "Verde",
+  "medidas": "668 × 397 mm",
   "imagen": {
    "archivo": "cr-2da6251b3ec2.webp",
    "ancho": 413,
@@ -5562,6 +5861,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta LAMINADA BOBCAT",
   "color": "Verde",
+  "medidas": "656 × 370 mm",
   "imagen": {
    "archivo": "cr-716271eed6ad.webp",
    "ancho": 485,
@@ -5576,6 +5876,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral MOVIL BOBCAT",
   "color": "Incoloro",
   "agujeros": "1",
+  "medidas": "485 × 468 mm",
   "imagen": {
    "archivo": "cr-ef852340c819.webp",
    "ancho": 457,
@@ -5590,6 +5891,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado HIDROMEK RETROPALA 102B",
   "color": "Verde",
   "agujeros": "2",
+  "medidas": "1013 × 1314 mm",
   "imagen": {
    "archivo": "cr-81cd2df6aeb7.webp",
    "ancho": 340,
@@ -5601,9 +5903,10 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "terex",
   "codigo": "62441",
   "tipo": "Puertas",
-  "descripcion": "superior de Puerta izquierda TEREX PALA",
+  "descripcion": "Superior de Puerta izquierda TEREX PALA",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "868 × 1052 mm",
   "imagen": {
    "archivo": "cr-2935ea8e5d74.webp",
    "ancho": 602,
@@ -5615,9 +5918,10 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "terex",
   "codigo": "62442",
   "tipo": "Puertas",
-  "descripcion": "superior de Puerta derecha TEREX PALA",
+  "descripcion": "Superior de Puerta derecha TEREX PALA",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "868 × 1052 mm",
   "imagen": {
    "archivo": "cr-d21aefcdd7f9.webp",
    "ancho": 602,
@@ -5629,9 +5933,10 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "terex",
   "codigo": "62444",
   "tipo": "Puertas",
-  "descripcion": "inferior de Puerta derecha TEREX PALA",
+  "descripcion": "Inferior de Puerta derecha TEREX PALA",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "897 × 620 mm",
   "imagen": {
    "archivo": "cr-78621e890d14.webp",
    "ancho": 602,
@@ -5645,6 +5950,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Fijo superior de Puerta TEREX 760B M12",
   "color": "Incoloro",
+  "medidas": "818 × 1000 mm",
   "imagen": {
    "archivo": "cr-774f08650cbb.webp",
    "ancho": 375,
@@ -5658,6 +5964,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado IZQ. TEREX 760B",
   "color": "Verde",
+  "medidas": "1021 × 1216 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "NRPTX6099910M1"
@@ -5675,6 +5982,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado TEREX GRUA",
   "color": "Verde",
+  "medidas": "1335 × 1053 mm",
   "imagen": {
    "archivo": "cr-ab564f56da33.webp",
    "ancho": 484,
@@ -5704,6 +6012,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas TEREX GRUA",
   "color": "Verde",
   "agujeros": "15",
+  "medidas": "782 × 615 mm",
   "imagen": {
    "archivo": "cr-2148fad7863c.webp",
    "ancho": 418,
@@ -5718,6 +6027,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas laminado INF.izquierda TEREX GRUA",
   "color": "Verde",
   "agujeros": "2",
+  "medidas": "376 × 552 mm",
   "imagen": {
    "archivo": "cr-25f7ff748fc5.webp",
    "ancho": 444,
@@ -5732,6 +6042,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado TEREX GRUA",
   "color": "Incoloro",
   "agujeros": "10",
+  "medidas": "830 × 960 mm",
   "imagen": {
    "archivo": "cr-00a35d61b35c.webp",
    "ancho": 525,
@@ -5760,6 +6071,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta TEREX GRUA TH 407",
   "color": "Incoloro",
   "agujeros": "2",
+  "medidas": "987 × 1182 mm",
   "imagen": {
    "archivo": "cr-9b524e948f50.webp",
    "ancho": 444,
@@ -5774,6 +6086,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior TEREX GRUA",
   "color": "Incoloro",
   "agujeros": "5",
+  "medidas": "818 × 999 mm",
   "imagen": {
    "archivo": "cr-f72b9cd501b1.webp",
    "ancho": 393,
@@ -5787,6 +6100,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "LATERAL inferior TEREX 760B",
   "color": "Incoloro",
+  "medidas": "824 × 537 mm",
   "imagen": {
    "archivo": "cr-a4329ce5ed70.webp",
    "ancho": 449,
@@ -5800,6 +6114,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Techos",
   "descripcion": "Techo laminado TEREX RT665",
   "color": "Incoloro",
+  "medidas": "817 × 1002 mm",
   "imagen": {
    "archivo": "cr-9d3adaecbc15.webp",
    "ancho": 453,
@@ -5814,6 +6129,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta HAMM APLANADORA",
   "color": "Verde",
   "agujeros": "8",
+  "medidas": "993 × 1556 mm",
   "imagen": {
    "archivo": "cr-4c66efbf7a80.webp",
    "ancho": 364,
@@ -5836,6 +6152,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta delantera HAMM GRW 280",
   "color": "Verde",
   "agujeros": "14",
+  "medidas": "882 × 1540 mm",
   "imagen": {
    "archivo": "cr-034423212b1c.webp",
    "ancho": 445,
@@ -5890,6 +6207,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta AGRINAR - 9014535",
   "color": "Gris",
   "agujeros": "10",
+  "medidas": "897 × 1494 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "9014535"
@@ -5907,6 +6225,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Cristal inferior AGRINAR - 9014957",
   "color": "Gris",
+  "medidas": "820 × 445 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "9014957"
@@ -5925,6 +6244,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta AGRINAR 120",
   "color": "Bronce",
   "agujeros": "5",
+  "medidas": "744 × 736 mm",
   "imagen": {
    "archivo": "cr-93983bce49b4.webp",
    "ancho": 493,
@@ -5939,6 +6259,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL AGRINAR superior de Puerta - 17MM",
   "color": "Bronce",
   "agujeros": "6",
+  "medidas": "893 × 677 mm",
   "imagen": {
    "archivo": "cr-553589af4a58.webp",
    "ancho": 392,
@@ -5953,6 +6274,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado AGRINAR",
   "color": "Bronce",
   "agujeros": "4",
+  "medidas": "1130 × 715 mm",
   "imagen": {
    "archivo": "cr-cb8e49c02857.webp",
    "ancho": 492,
@@ -5967,6 +6289,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado AGRINAR 150-4",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1230 × 709 mm",
   "imagen": {
    "archivo": "cr-d43550e2fb39.webp",
    "ancho": 492,
@@ -5981,6 +6304,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Parabrisas templado AGRINAR A150",
   "color": "Bronce",
   "agujeros": "4",
+  "medidas": "1163 × 680 mm",
   "imagen": {
    "archivo": "cr-6ec9c2a08df4.webp",
    "ancho": 444,
@@ -5994,6 +6318,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Lunetas",
   "descripcion": "Luneta AGRINAR - 9012926",
   "color": "Gris",
+  "medidas": "695 × 325 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "9012926"
@@ -6012,6 +6337,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta AGRINAR S.A. - 9012927",
   "color": "Gris",
   "agujeros": "4",
+  "medidas": "1119 × 831 mm",
   "codigoFabricante": {
    "etiqueta": "Código del fabricante",
    "valor": "9012927"
@@ -6030,6 +6356,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta AGRINAR",
   "color": "Gris",
   "agujeros": "8",
+  "medidas": "1040 × 810 mm",
   "imagen": {
    "archivo": "cr-32adc7ba7932.webp",
    "ancho": 534,
@@ -6044,6 +6371,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Luneta AGRINAR S.A",
   "color": "Bronce",
   "agujeros": "4",
+  "medidas": "1151 × 802 mm",
   "imagen": {
    "archivo": "cr-8bee509f41c1.webp",
    "ancho": 467,
@@ -6058,6 +6386,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral AGRINAR",
   "color": "Bronce",
   "agujeros": "3",
+  "medidas": "755 × 630 mm",
   "imagen": {
    "archivo": "cr-17678ba75963.webp",
    "ancho": 422,
@@ -6072,6 +6401,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior AGRINAR",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "899 × 678 mm",
   "imagen": {
    "archivo": "cr-a87ae46dc4c6.webp",
    "ancho": 443,
@@ -6086,6 +6416,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "LATERAL superior AGRINAR 120",
   "color": "Gris",
   "agujeros": "6",
+  "medidas": "840 × 715 mm",
   "imagen": {
    "archivo": "cr-020b5f62ac0b.webp",
    "ancho": 458,
@@ -6100,6 +6431,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Ventana lateral AGRINAR 120",
   "color": "Bronce",
   "agujeros": "4",
+  "medidas": "655 × 700 mm",
   "imagen": {
    "archivo": "cr-d347fd97d95a.webp",
    "ancho": 434,
@@ -6114,6 +6446,7 @@ window.AGROCRISTAL_CATALOGO = {
   "descripcion": "Puerta ZANELLO 540C",
   "color": "Gris",
   "agujeros": "8",
+  "medidas": "726 × 1280 mm",
   "imagen": {
    "archivo": "cr-3ced89f5ff56.webp",
    "ancho": 451,
