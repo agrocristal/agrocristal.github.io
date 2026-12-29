@@ -236,7 +236,7 @@ window.AGROCRISTAL_CATALOGO = {
   "codigo": "60186",
   "tipo": "Puertas",
   "descripcion": "Puerta derecha - CAIMAN SOFTLINE",
-  "agujeros": "9",
+  "agujeros": "6",
   "medidas": "860 × 1504 mm",
   "codigoFabricante": {
    "etiqueta": "Código CAIMAN",
@@ -2686,7 +2686,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta CASE 580N",
   "color": "Verde",
-  "agujeros": "5",
+  "agujeros": "6",
   "medidas": "778 × 879 mm",
   "imagen": {
    "archivo": "cr-fd19cd3d0bd6.webp",
@@ -2745,7 +2745,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Puertas",
   "descripcion": "Puerta CASE 580N",
   "color": "Verde",
-  "agujeros": "5",
+  "agujeros": "7",
   "medidas": "799 × 891 mm",
   "imagen": {
    "archivo": "cr-da6d206c0da6.webp",
@@ -3273,7 +3273,7 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "874 × 957 mm",
   "imagen": {
-   "archivo": "cr-345e30620ceb.webp",
+   "archivo": "cr-5c751db1ec78.webp",
    "ancho": 583,
    "alto": 385
   }
@@ -6026,7 +6026,6 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Parabrisas",
   "descripcion": "Parabrisas laminado INF.izquierda TEREX GRUA",
   "color": "Verde",
-  "agujeros": "2",
   "medidas": "376 × 552 mm",
   "imagen": {
    "archivo": "cr-25f7ff748fc5.webp",
@@ -6476,8 +6475,8 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "1378 × 790 mm",
   "imagen": {
-   "archivo": "cr-ea53ddbac615.webp",
-   "ancho": 602,
+   "archivo": "cr-5f0f58d374a7.webp",
+   "ancho": 640,
    "alto": 520
   }
  },
@@ -6519,8 +6518,8 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "693 × 1465 mm",
   "imagen": {
-   "archivo": "cr-ef2b6fcb42c1.webp",
-   "ancho": 575,
+   "archivo": "cr-514304b75d4a.webp",
+   "ancho": 640,
    "alto": 520
   }
  },
@@ -6549,9 +6548,9 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "8",
   "medidas": "1375 × 790 mm",
   "imagen": {
-   "archivo": "cr-115e80c3c465.webp",
+   "archivo": "cr-a9813c18a560.webp",
    "ancho": 640,
-   "alto": 462
+   "alto": 520
   }
  },
  {
@@ -6578,8 +6577,8 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "1368 × 760 mm",
   "imagen": {
-   "archivo": "cr-92bba22cced8.webp",
-   "ancho": 543,
+   "archivo": "cr-45edc96632b5.webp",
+   "ancho": 640,
    "alto": 520
   }
  },
@@ -6593,8 +6592,8 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "8",
   "medidas": "1356 × 775 mm",
   "imagen": {
-   "archivo": "cr-d9bb4d2aaa90.webp",
-   "ancho": 513,
+   "archivo": "cr-df4d95cfc84d.webp",
+   "ancho": 640,
    "alto": 520
   }
  },
@@ -7095,7 +7094,7 @@ window.AGROCRISTAL_CATALOGO = {
   "tipo": "Ventanas",
   "descripcion": "Ventana lateral izquierda con banda cerámica - JOHN DEERE 310 INFERIOR PUERTA",
   "color": "Verde",
-  "agujeros": "5",
+  "agujeros": "2",
   "medidas": "788 × 665 mm",
   "imagen": {
    "archivo": "cr-9f628b7bd070.webp",
@@ -7140,7 +7139,7 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "817 × 1152 mm",
   "imagen": {
-   "archivo": "cr-6302431154e0.webp",
+   "archivo": "cr-9b1992775315.webp",
    "ancho": 450,
    "alto": 520
   }
@@ -7154,7 +7153,7 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Incoloro",
   "medidas": "758 × 1106 mm",
   "imagen": {
-   "archivo": "cr-8968f7f7c261.webp",
+   "archivo": "cr-7cc324272be7.webp",
    "ancho": 640,
    "alto": 414
   }
@@ -7386,9 +7385,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "60155",
   "tipo": "Ventanas",
-  "descripcion": "Ventana lateral - JOHN DEERE 3350 C/4 AG.",
+  "descripcion": "Ventana lateral - JOHN DEERE 3350 C/5 AG.",
   "color": "Bronce",
-  "agujeros": "4",
+  "agujeros": "5",
   "medidas": "711 × 809 mm",
   "imagen": {
    "archivo": "cr-0cfc0978a25e.webp",
@@ -7475,9 +7474,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62372",
   "tipo": "Ventanas",
-  "descripcion": "Lateral - JOHN DEERE 310 C/3AG.",
+  "descripcion": "Lateral - JOHN DEERE 310 C/8 AG.",
   "color": "Verde",
-  "agujeros": "3",
+  "agujeros": "8",
   "medidas": "698 × 842 mm",
   "imagen": {
    "archivo": "cr-fe9569a82116.webp",
@@ -7490,9 +7489,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62400",
   "tipo": "Puertas",
-  "descripcion": "Puerta móvil - JOHN DEERE MOTONIVELADORA 670D C/4AG.",
+  "descripcion": "Puerta móvil - JOHN DEERE MOTONIVELADORA 670D C/2 AG.",
   "color": "Incoloro",
-  "agujeros": "4",
+  "agujeros": "2",
   "medidas": "805 × 1600 mm",
   "imagen": {
    "archivo": "cr-f61e21c06563.webp",
@@ -7771,8 +7770,8 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "1072 × 1501 mm",
   "imagen": {
-   "archivo": "cr-815d6df2522b.webp",
-   "ancho": 333,
+   "archivo": "cr-1feeac687df3.webp",
+   "ancho": 640,
    "alto": 520
   }
  },
@@ -7845,9 +7844,9 @@ window.AGROCRISTAL_CATALOGO = {
   "agujeros": "8",
   "medidas": "860 × 864 mm",
   "imagen": {
-   "archivo": "cr-f2b8958dbb06.webp",
-   "ancho": 519,
-   "alto": 520
+   "archivo": "cr-ddb7deb6bd69.webp",
+   "ancho": 640,
+   "alto": 560
   }
  },
  {
@@ -7873,8 +7872,8 @@ window.AGROCRISTAL_CATALOGO = {
   "color": "Verde",
   "medidas": "1282 × 902 mm",
   "imagen": {
-   "archivo": "cr-3eec0f08ae77.webp",
-   "ancho": 604,
+   "archivo": "cr-47faafbf67ed.webp",
+   "ancho": 640,
    "alto": 520
   }
  },

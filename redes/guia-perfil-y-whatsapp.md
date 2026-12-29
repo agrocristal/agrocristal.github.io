@@ -12,7 +12,7 @@ Instagram: **@agrocristal.cba** · WhatsApp: **+54 9 351 269-4567**
   👇 Cotizá en el día
   ```
 - **Link:** agrocristal.com.ar
-- **Destacados** (tapas en `destacados/` y contenido en `historias/`), en este orden: Marcas · Cómo cotizar · Envíos · Preguntas · Nosotros. Más adelante Nosotros puede pasar a ser Reseñas, solo con capturas reales de clientes.
+- **Destacados** (tapas en `destacados/` y contenido en `historias/`), en este orden: Marcas · Cómo cotizar · Envíos · Preguntas.
 - **Facebook:**
   - Nombre: AgroCristal – Cristales para maquinaria agrícola
   - Presentación: "Cristales para maquinaria agrícola y vial. Fabricación nacional, envíos a todo el país."
