@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presupuestador AGROCRISTAL</title>
+<title>Sistema de cotizaciones AGROCRISTAL</title>
 <meta name="claude:search" content="Sistema interno de cotizaciones de cristales para maquinaria. Importa proformas PDF del proveedor, mantiene una base de productos con listas de precios particular y mayorista, arma cotizaciones con margen y descuentos, genera el presupuesto en PDF y guarda el historial con estados. Es un cotizador, gestor de listas de precios o generador de presupuestos.">
 <link rel="icon" href="data:image/png;base64,__FAV__">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
@@ -23,6 +23,8 @@ textarea{resize:vertical}
 label{display:block;font-size:13px;font-weight:600;color:var(--mut)}
 label>input,label>select,label>textarea{margin-top:3px;color:var(--ink);font-weight:400}
 button{min-height:42px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+a.btn{min-height:42px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:inherit;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+a.btn[aria-disabled]{opacity:.45;pointer-events:none}
 button.pri{background:var(--lime);border-color:var(--lime);color:#0c100b}
 button.dan{color:var(--bad)}
 button.sm{min-height:34px;padding:4px 10px;font-size:14px}
@@ -48,6 +50,17 @@ td input,td select{min-height:36px;padding:4px 7px}
 .chk{display:flex;gap:8px;align-items:center;min-height:42px;font-weight:600;color:var(--ink);font-size:15px}
 .chk input{width:20px;height:20px;min-height:0;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* En el celular, cada fila de estas tablas se ve como una ficha */
+@media(max-width:700px){
+.fichas thead{display:none}.fichas,.fichas tbody{display:block}
+.fichas tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.fichas td{display:block;border:0;padding:0;text-align:left;white-space:normal}
+.fichas td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--mut)}
+.fichas td.todo,.fichas td[colspan]{grid-column:1/-1}.fichas td:empty{display:none}
+.fichas tr.bad,.fichas tr.low{border-color:currentColor}
+#it td input{width:100%!important;min-width:0!important;min-height:44px;text-align:left}
+#it td button{min-height:44px!important}
+}
 </style>
 </head>
 <body>
@@ -140,22 +153,24 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
 <div class="paso" data-paso="2">
 <div class="card">
   <h2>Agregar cristales</h2>
-  <p class="note">Escribí el código y la cantidad, y tocá Agregar (o Enter). Podés poner varios juntos: <strong>60051 x4, 60061 x2</strong>. Si el código no está en tu base, te pido el costo o el precio.</p>
+  <div id="sres" style="margin-top:10px">
+    <label>Buscar por máquina, tipo de cristal o código<input id="sq" placeholder="Ej.: puerta john deere 5090" autocomplete="off"></label>
+    <div id="slist" class="hide"></div>
+  </div>
+  <p class="note" style="margin-bottom:0">Si ya tenés los códigos, podés cargar varios juntos: <strong>60051 x4, 60061 x2</strong>.</p>
   <div class="qrow">
     <label style="flex:3">Código(s)<input id="qCod" placeholder="Ej.: 60051 o 60051 x4, 60061" autocomplete="off" inputmode="text"></label>
     <label style="flex:1;min-width:90px">Cantidad<input id="qCant" type="number" min="1" inputmode="numeric" value="1"></label>
     <button id="qAdd" class="pri">Agregar</button>
   </div>
   <div id="qRes" aria-live="polite"></div>
-  <details style="margin-top:12px"><summary class="note" style="cursor:pointer;min-height:36px">Otras formas de agregar: proforma en PDF, buscar en la base, cristal sin código</summary>
+  <details style="margin-top:12px"><summary class="note" style="cursor:pointer;min-height:36px">Otras formas de agregar: proforma en PDF o cristal sin código</summary>
   <div class="grid" style="margin-top:10px">
     <div>
       <label id="drop" for="pdfIn"><strong>Importar proforma del proveedor (PDF)</strong><span class="note">Tocá para elegir el archivo o arrastralo acá</span></label>
       <input id="pdfIn" type="file" accept="application/pdf,.pdf" class="hide">
     </div>
-    <div id="sres">
-      <label>Buscar en la base por descripción, marca o modelo<input id="sq" placeholder="Ej.: parabrisas john deere" autocomplete="off"></label>
-      <div id="slist" class="hide"></div>
+    <div>
       <button id="manual" class="sm" style="margin-top:8px">+ Cristal a mano (con o sin código)</button>
     </div>
   </div>
@@ -180,7 +195,7 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
 
 <div class="card">
   <div class="row between"><h2>Precios</h2><span class="note" id="regla"></span></div>
-  <div class="scroll" style="margin-top:8px"><table id="it">
+  <div class="scroll" style="margin-top:8px"><table id="it" class="fichas">
     <thead><tr><th>Código</th><th>Descripción</th><th class="n">Cant.</th><th class="n">Costo</th><th class="n">Margen %</th><th class="n">Precio</th><th class="n">Precio a mano</th><th class="n">Desc. %</th><th class="n">Subtotal</th><th class="n">Rentab.</th><th></th></tr></thead>
     <tbody id="itTb"></tbody>
   </table></div>
@@ -236,7 +251,8 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
   <div class="tot" id="revTot"></div>
   <div class="row" style="margin-top:14px">
     <button id="bPdf" class="pri">Generar PDF y registrar</button>
-    <button id="bWa">Copiar texto para WhatsApp</button>
+    <a id="bWaIr" class="btn" target="_blank" rel="noopener">Enviar texto por WhatsApp</a>
+    <button id="bWa">Copiar texto</button>
     <button id="bGuardar">Guardar borrador</button>
     <button id="bVer" class="sm">Ver en grande</button>
   </div>
@@ -256,7 +272,7 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
     <label>Estado<select id="hEst"><option value="">Todos</option><option>Borrador</option><option>Enviado</option><option>Aceptado</option><option>Rechazado</option><option>Vencido</option></select></label>
     <label>Modalidad<select id="hMod"><option value="">Todas</option><option value="particular">Particular</option><option value="mayorista">Mayorista</option></select></label>
   </div>
-  <div class="scroll" style="margin-top:12px"><table>
+  <div class="scroll" style="margin-top:12px"><table class="fichas">
     <thead><tr><th>N°</th><th>Fecha</th><th>Cliente</th><th>Modalidad</th><th class="n">Ítems</th><th class="n">Costo</th><th class="n">Venta</th><th class="n">Ganancia</th><th>Estado</th><th>Archivos</th><th></th></tr></thead>
     <tbody id="hTb"></tbody>
   </table></div>
@@ -300,7 +316,7 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
     <label>Buscar<input id="pq" placeholder="Código, descripción, marca o modelo"></label>
     <label>Mostrar<select id="pFil"><option value="">Todos</option><option value="viejo">Costo desactualizado</option><option value="regla">Con regla propia</option><option value="bajo">Rentabilidad baja</option></select></label>
   </div>
-  <div class="scroll" style="margin-top:12px"><table>
+  <div class="scroll" style="margin-top:12px"><table class="fichas">
     <thead><tr><th>Código</th><th>Descripción</th><th>Marca / modelo</th><th class="n">Últ. costo</th><th>Actualizado</th><th class="n">Particular</th><th class="n">Rentab. P</th><th class="n">Mayorista</th><th class="n">Rentab. M</th></tr></thead>
     <tbody id="pTb"></tbody>
   </table></div>
@@ -677,7 +693,7 @@ function avisosCot(T){
     if (C().mayorista.tipo === 'codigo'){ const q = new Map(); c.items.forEach(it => { const k = it.codigo || it.desc || 'Cristal sin código'; q.set(k, (q.get(k) || 0) + nz(it.cant)); }); const low = [...q].filter(([, n]) => n < min).map(([k]) => k); if (low.length) A.push(['w', `Mayorista: ${low.join(', ')} no llega${low.length > 1 ? 'n' : ''} al mínimo de ${min} unidades por código.`]); }
     else { const q = c.items.reduce((a, b) => a + nz(b.cant), 0); if (q < min) A.push(['w', `Mayorista: ${q} unidades en total; el mínimo es ${min}.`]); }
   }
-  c.extras.forEach(x => { if (x.desc && !(nz(x.precio) > 0)) A.push(['w', `"${x.desc}" no tiene precio: no sale en el presupuesto.`]); });
+  c.extras.forEach(x => { if (x.desc && !(nz(x.precio) > 0)) A.push(['e', `"${x.desc}" no tiene precio: no sale en el presupuesto ni se cobra.`]); });
   if (isFinite(T.rent) && T.costo > 0){ if (T.gan < 0) A.push(['e', `La cotización da pérdida: ${money(T.gan)}.`]); else if (T.rent < nz(C().precios.minimo)) A.push(['w', `Rentabilidad total de ${pct(T.rent)}, por debajo del mínimo configurado.`]); }
   if (!c.entregaTxt.trim()) A.push(['w', 'Faltan las condiciones de entrega.']);
   return A;
@@ -721,7 +737,7 @@ function renderItems(){
       <td class="n"><input class="pc" type="number" step="0.5" min="0" inputmode="decimal" data-i="${i}" data-k="dto" value="${esc(it.dto ?? '')}" placeholder="0"${dis} aria-label="Descuento %"></td>
       <td class="n" data-sub="${i}"><strong>${money(l.sub)}</strong></td>
       <td class="n" data-rent="${i}"><span class="tag ${rc}">${pct(l.rent)}</span></td>
-      <td>${ed ? `<button class="sm" data-del="${i}" aria-label="Quitar">×</button>` : ''}</td></tr>`; }).join('') +
+      <td>${ed ? `<button class="sm" data-del="${i}" aria-label="Quitar">Quitar</button>` : ''}</td></tr>`; }).join('') +
     cur.extras.map((x, j) => `<tr>
       <td class="note">Concepto</td>
       <td><input class="d" data-j="${j}" data-k="desc" value="${esc(x.desc)}" placeholder="Embalaje, flete…"${dis} aria-label="Concepto"></td>
@@ -729,9 +745,14 @@ function renderItems(){
       <td class="n"><input class="p" type="number" step="0.01" data-j="${j}" data-k="costo" value="${esc(x.costo ?? '')}" placeholder="Costo"${dis} aria-label="Costo del concepto"></td><td></td><td></td>
       <td class="n"><input class="p" type="number" step="0.01" data-j="${j}" data-k="precio" value="${esc(x.precio ?? '')}" placeholder="Precio"${dis} aria-label="Precio del concepto"></td><td></td>
       <td class="n" data-subx="${j}">${money(nz(x.precio) * (nz(x.cant) || 1))}</td><td></td>
-      <td>${ed ? `<button class="sm" data-delx="${j}" aria-label="Quitar">×</button>` : ''}</td></tr>`).join('')
-    : '<tr><td colspan="11" class="note">Importá una proforma o buscá productos de la base para empezar.</td></tr>';
+      <td>${ed ? `<button class="sm" data-delx="${j}" aria-label="Quitar">Quitar</button>` : ''}</td></tr>`).join('')
+    : '<tr><td colspan="11" class="note">Buscá un cristal arriba para empezar.</td></tr>';
+  rotular($('itTb'));
   renderTot(T);
+}
+function rotular(tb){
+  const H = [...tb.closest('table').tHead.rows[0].cells].map(c => c.textContent);
+  for (const tr of tb.rows) if (tr.cells.length === H.length) [...tr.cells].forEach((td, i) => { if (H[i] && td.innerHTML.trim()) td.dataset.l = H[i]; if (H[i] === 'Código' || H[i] === 'Descripción' || H[i] === 'Cliente' || H[i] === 'Archivos' || (!H[i] && i)) td.classList.add('todo'); });
 }
 function renderTot(T){
   T = T || totales();
@@ -809,19 +830,31 @@ function itemDesdeProd(key, p, cant){
 }
 function buscarProds(q){
   q = q.trim().toLowerCase(); if (!q) return [];
-  const w = q.split(/\s+/);
-  return [...D.prods.entries()].filter(([, p]) => { const h = [p.codigo, p.color, p.descripcion, p.marca, p.modelo].join(' ').toLowerCase(); return w.every(x => h.includes(x)); })
+  const w = llano(q).split(/\s+/);
+  return [...D.prods.entries()].filter(([, p]) => { const h = llano([p.codigo, p.color, p.descripcion, p.marca, p.modelo].join(' ')); return w.every(x => h.includes(x)); })
     .sort((a, b) => (a[1].codigo === q ? -1 : 0) - (b[1].codigo === q ? -1 : 0)).slice(0, 30);
 }
+const llano = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/* La última lista del proveedor también se busca, sin repetir lo que ya está en productos */
+let idxLista = {de:null, L:[]};
+function buscarLista(q){
+  if (!D.lista || !Array.isArray(D.lista.items)) return [];
+  if (idxLista.de !== D.lista) idxLista = {de:D.lista, L:D.lista.items.map(r => { const color = CAL[r[1]] || '', cat = findCat(String(r[0]), r[1]), desc = cat ? cat[2] : limpiarLista(r[2], color);
+    return {cod:String(r[0]), cal:r[1], color, desc, key:keyOf(r[0], color), h:llano([r[0], color, desc, cat ? cat[1] : '', ocultarTxt(r[2])].join(' '))}; })};
+  const w = llano(q).split(/\s+/).filter(Boolean);
+  return idxLista.L.filter(x => !D.prods.has(x.key) && w.every(t => x.h.includes(t))).slice(0, 40);
+}
 $('sq').addEventListener('input', e => {
-  const r = buscarProds(e.target.value), L = $('slist');
+  const r = buscarProds(e.target.value), L = $('slist'), rl = buscarLista(e.target.value);
   if (!e.target.value.trim()){ L.classList.add('hide'); return; }
   L.classList.remove('hide');
-  L.innerHTML = r.length ? r.map(([k, p]) => { const old = diasDesde(p.costoFecha) > nz(C().costoDias);
-    return `<button data-k="${esc(k)}"><strong>${esc(p.codigo)}</strong> ${esc(p.color || '')} · ${esc(p.descripcion)} <span class="note">· costo ${money(p.costo)} del ${fISO(p.costoFecha)}</span>${old ? ' <span class="tag w">costo viejo</span>' : ''}</button>`; }).join('')
-    : `<div class="note" style="padding:10px">No hay productos que coincidan${D.prods.size ? '' : ' (la base está vacía: importá una proforma)'}.</div>`;
+  L.innerHTML = r.length || rl.length ? r.map(([k, p]) => { const old = diasDesde(p.costoFecha) > nz(C().costoDias);
+    return `<button data-k="${esc(k)}"><strong>${esc(p.codigo)}</strong> ${esc(p.color || '')} · ${esc(p.descripcion)} <span class="note">· costo ${money(p.costo)} del ${fISO(p.costoFecha)}</span>${old ? ' <span class="tag w">costo viejo</span>' : ''}</button>`; }).join('') + rl.map(x => `<button data-lc="${esc(x.cod + (x.cal ? '/' + x.cal : ''))}"><strong>${esc(x.cod)}</strong> ${esc(x.color)} · ${esc(x.desc)} <span class="note">· lista del ${fISO(D.lista.fecha)}</span></button>`).join('')
+    : '<div class="note" style="padding:10px">No hay cristales que coincidan. Probá con menos palabras o cargalo a mano.</div>';
 });
-$('slist').addEventListener('click', e => {
+$('slist').addEventListener('click', async e => {
+  const c = e.target.closest('button[data-lc]');
+  if (c){ marcar(); $('sq').value = ''; $('slist').classList.add('hide'); $('qRes').innerHTML = msgs(await agregarCodigos(c.dataset.lc, 1)); return; }
   const b = e.target.closest('button[data-k]'); if (!b) return;
   const p = D.prods.get(b.dataset.k); if (!p) return;
   const ex = cur.items.find(it => it.key === b.dataset.k);
@@ -1035,7 +1068,16 @@ $('bPdf').onclick = async () => {
   } catch(e){ $('cEst').textContent = 'No se pudo generar: ' + errTxt(e); }
   $('bPdf').disabled = false;
 };
-$('bWa').onclick = async () => {
+/* Celular argentino en el formato que pide wa.me; si no se entiende, se elige el contacto en WhatsApp */
+function telWa(t){
+  let d = String(t || '').replace(/\D/g, '').replace(/^00/, '');
+  if (d.startsWith('54') && d.length > 10) d = d.slice(2);
+  if (d.startsWith('9') && d.length === 11) d = d.slice(1);
+  d = d.replace(/^0/, '');
+  if (d.length === 12) for (const n of [2, 3, 4]) if (d.slice(n, n + 2) === '15'){ d = d.slice(0, n) + d.slice(n + 2); break; }
+  return d.length === 10 ? '549' + d : '';
+}
+function textoWa(){
   const s = cur.id && !editable() ? D.cots.get(cur.id) : snapshot();
   const n = cur.numero ? pad(cur.numero) : '(sin número)';
   const L = [`*Presupuesto ${s.empresa.nombre} N° ${n}*`, `Fecha: ${fISO(s.fecha)} · Válido hasta: ${fISO(addDias(s.fecha, nz(s.validez)))}`, '', 'Cliente: ' + (s.cliente.empresa || s.cliente.nombre || '—'), ''];
@@ -1043,7 +1085,10 @@ $('bWa').onclick = async () => {
   s.extras.filter(x => x.desc && nz(x.precio) > 0).forEach(x => L.push(`• ${x.desc}: ${money(nz(x.precio) * (nz(x.cant) || 1))}`));
   if (s.totales.descuento) L.push('', 'Descuento comercial: -' + money(s.totales.descuento));
   L.push('', '*Total: ' + money(s.totales.total) + '*', 'Pago: ' + s.pago, 'Entrega: ' + s.entregaTxt, '', 'Te adjunto el presupuesto en PDF. Quedamos a disposición.');
-  try { await navigator.clipboard.writeText(L.join('\n')); $('cEst').textContent = 'Texto copiado: pegalo en el chat del cliente junto con el PDF.'; }
+  return L.join('\n');
+}
+$('bWa').onclick = async () => {
+  try { await navigator.clipboard.writeText(textoWa()); $('cEst').textContent = 'Texto copiado: pegalo en el chat del cliente junto con el PDF.'; }
   catch(e){ $('cEst').textContent = 'No se pudo copiar en este navegador.'; }
 };
 function previewHTML(d){
@@ -1164,6 +1209,7 @@ function renderHist(){
       <td>${c.pdfId ? `<a href="/_blob/${esc(c.pdfId)}" target="_blank" rel="noopener">Presupuesto</a> <button class="sm" data-share="${esc(c.id)}">Compartir</button>` : '<span class="note">—</span>'}${(c.proformas || []).filter(p => p.assetId).map(p => `<br><a href="/_blob/${esc(p.assetId)}" target="_blank" rel="noopener" class="note">Proforma ${esc(p.numero || '')}</a>`).join('')}</td>
       <td><div class="row"><button class="sm" data-abrir="${esc(c.id)}">Abrir</button><button class="sm" data-dup="${esc(c.id)}">Duplicar</button>${c.estado === 'Borrador' ? `<button class="sm dan" data-borrar="${esc(c.id)}">Eliminar</button>` : ''}</div></td></tr>`; }).join('')
     : '<tr><td colspan="11" class="note">Todavía no hay cotizaciones registradas.</td></tr>';
+  rotular($('hTb'));
 }
 ['hq','hEst','hMod'].forEach(id => $(id).addEventListener('input', renderHist));
 $('hTb').addEventListener('change', async e => {
@@ -1217,6 +1263,7 @@ function renderProductos(){
     <td class="n"><strong>${money(x.M.p)}</strong>${rg(x.p, 'mayorista')}</td><td class="n"><span class="tag ${rentClass(x.rM)}">${pct(x.rM)}</span></td></tr>` +
     (pSel === x.k ? `<tr><td colspan="9">${editorProd(x)}</td></tr>` : '')).join('')
     : `<tr><td colspan="9" class="note">${D.prods.size ? 'Sin resultados.' : 'La base está vacía. Se llena sola al importar proformas.'}</td></tr>`;
+  rotular($('pTb'));
 }
 function editorProd(x){
   const p = x.p, rgSel = m => { const r = (p.reglas || {})[m] || {}; return `<label>Regla ${m}<select data-pe="reglas.${m}.tipo"><option value="">General (${String(nz(C().precios[m])).replace('.', ',')} %)</option><option value="pct"${r.tipo === 'pct' ? ' selected' : ''}>% especial</option><option value="precio"${r.tipo === 'precio' ? ' selected' : ''}>Precio fijo</option></select></label><label>Valor (${r.tipo === 'precio' ? '$' : '%'})<input data-pe="reglas.${m}.valor" type="number" step="0.01" value="${esc(r.valor ?? '')}"${r.tipo ? '' : ' disabled'}></label>`; };
@@ -1566,6 +1613,9 @@ function renderRev(){
   $('revMsgs').innerHTML = msgs(avisosCot(T));
   $('revTot').innerHTML = `<div><span>Costo</span><strong>${money(T.costo)}</strong></div><div><span>Ganancia</span><strong>${money(T.gan)}</strong></div><div><span>Rentabilidad</span><strong>${pct(T.rent)}</strong></div><div class="big"><span>Total al cliente</span><strong>${money(T.total)}</strong></div>`;
   $('revPaper').innerHTML = previewHTML(docData(docActual()));
+  const w = $('bWaIr');
+  if (cur.items.length){ w.href = 'https://wa.me/' + telWa(cur.cliente.tel) + '?text=' + encodeURIComponent(textoWa()); w.removeAttribute('aria-disabled'); }
+  else { w.removeAttribute('href'); w.setAttribute('aria-disabled', 'true'); }
 }
 
 /* ================= deshacer ================= */

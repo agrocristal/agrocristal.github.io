@@ -17,6 +17,8 @@ La app funciona dentro de Claude (se entra con la cuenta de AGROCRISTAL). Los da
 cotizador/
   src/sistema.html          código de la app (HTML + CSS + JS en un archivo)
   assets/                   catálogo público, logo del presupuesto, ícono de la app y favicon
+  celular/                  versión simple para el celular (sin importes ni costos en el código)
+  herramientas/construir_celular.js arma la versión de celular con los valores de venta cifrados
   herramientas/construir.py arma dist/index.html (lo que se sube a la app)
   herramientas/catalogo.py  regenera assets/catalogo.json desde docs/data/catalogo.js
 ```
@@ -28,6 +30,14 @@ python3 herramientas/catalogo.py    # si cambió el catálogo del sitio
 python3 herramientas/construir.py   # genera dist/index.html (no se versiona)
 ```
 Después se sube `dist/index.html` a la app (lo hace Claude). Capacidades declaradas: `db` (lectura y escritura solo para dueño y editores), `assets`, `downloads` y `desktop`.
+
+## Versión para el celular
+Página simple para que otra persona cotice desde su teléfono sin cuenta de Claude. Muestra solo valores de venta: sin costos, márgenes ni proveedor. Los datos van en `datos.bin`, cifrados (AES-GCM); la clave no está en el repositorio, viaja en el enlace después del `#`. Quien tenga el enlace completo puede abrirla.
+```
+python3 herramientas/construir.py
+node herramientas/construir_celular.js <carpeta-privada> ../docs/cotizador
+```
+La carpeta privada va siempre fuera del repositorio y tiene `config.json`, `lista.json`, `productos.json` (sacados de la base de la app) y `clave.txt`. Hay que volver a correrlo cuando cambian los valores. Para dar de baja el enlace, borrar `clave.txt`, volver a armar y mandar el enlace nuevo; los archivos viejos siguen en el historial de git y se abren con la clave vieja.
 
 ## Pasar el sistema a otra cuenta de Claude
 1. En el sistema actual: *Ajustes → Descargar copia completa (.zip)*. Incluye todos los datos y los PDF guardados.
