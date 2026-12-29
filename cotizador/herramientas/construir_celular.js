@@ -30,8 +30,8 @@ const J = f => JSON.parse(fs.readFileSync(path.join(priv, f), 'utf8'));
       const r = D.lista.items.find(x => String(x[0]) === cod && (CAL[x[1]] || '') === color), cat = findCat(cod, r ? r[1] : ''), ag = r && String(r[2]).match(/C\/\s*(\d+)\s*AG/i);
       V.set(k, [cod, color, ocultarTxt(desc), pp, pm, marca || '', [ag && !/agujero/i.test(desc) ? ag[1] + ' agujeros' : '', (cat && cat[4]) || ''].filter(Boolean).join(' · ')]); };
     for (const x of D.prods.values()) pon(x.codigo, x.color || '', x.descripcion, x.marca, v(x.costo, x.iva, 'particular', x.reglas), v(x.costo, x.iva, 'mayorista', x.reglas));
-    const ref = String(D.lista.ref);
-    for (const r of D.lista.items){ const color = CAL[r[1]] || '', cat = findCat(String(r[0]), r[1]), n = (r[3] || {})[ref];
+    const refs = String(D.cfg.listaCliente || D.lista.ref).split(/[^0-9A-Za-z]+/).filter(Boolean);
+    for (const r of D.lista.items){ const color = CAL[r[1]] || '', cat = findCat(String(r[0]), r[1]), n = refs.map(c => (r[3] || {})[c]).find(x => x > 0);
       pon(String(r[0]), color, cat ? cat[2] : limpiarLista(r[2], color), cat ? cat[1] : marcaDeDesc(r[2]), n > 0 ? v(n, 21, 'particular') : 0, n > 0 ? v(n, 21, 'mayorista') : 0); }
     return [...V.values()];
   });

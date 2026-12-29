@@ -292,7 +292,7 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
   <div class="row between"><h2>Importar lista de precios del proveedor</h2><button class="sm" id="lpCerrar">Cerrar</button></div>
   <p class="note" id="lpHead"></p>
   <div class="grid" style="margin-top:10px">
-    <label>Código de cliente de referencia<input id="lpCli" inputmode="numeric"></label>
+    <label>Tus números de cliente (separados por coma)<input id="lpCli" inputmode="text"></label>
     <label>Fecha de la lista<input id="lpFecha" type="date"></label>
     <label>Mostrar<select id="lpFil"><option value="pend">Sin precio del cliente de referencia (elegir)</option><option value="todo">Todos</option><option value="cambio">Con costo distinto al de la base</option><option value="nuevo">Nuevos en la base</option></select></label>
     <label>Buscar<input id="lpQ" placeholder="Código o descripción"></label>
@@ -375,6 +375,7 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
 <div class="card">
   <h2>Clientes mayoristas y presupuesto</h2>
   <div class="grid" style="margin-top:10px">
+    <label>Tus números de cliente en la lista del proveedor (el primero que tenga precio se usa)<input data-c="listaCliente" inputmode="text" autocomplete="off"></label>
     <label>Mínimo mayorista (unidades)<input data-c="mayorista.minimo" type="number" inputmode="numeric"></label>
     <label>Cómo se cuenta el mínimo<select data-c="mayorista.tipo"><option value="codigo">Por cada código</option><option value="total">Total de unidades (se combinan códigos)</option></select></label>
     <label>Validez por defecto (días)<input data-c="validez" type="number" inputmode="numeric"></label>
@@ -777,7 +778,7 @@ function renderItems(){
   const T = totales(), ed = editable(), dis = ed ? '' : ' disabled';
   $('itTb').innerHTML = (cur.items.length || cur.extras.length) ? cur.items.map((it, i) => { const l = T.L[i], rc = rentClass(l.rent);
     return `<tr class="${rc === 'e' ? 'bad' : rc === 'w' ? 'low' : ''}">
-      <td><strong>${esc(it.codigo)}</strong><br><span class="note">${esc([it.color, it.marca].filter(Boolean).join(' · '))}</span></td>
+      <td><strong>${esc(it.codigo)}</strong><br><span class="note">${esc([it.color, it.marca].filter(Boolean).join(' · '))}</span>${it.cliCopia ? `<br><span class="tag w" style="white-space:normal">Precio copiado de ${esc(nomCli(it.cliCopia))}</span>${ed ? ` <button class="sm" data-cli="${i}">Cambiar</button>` : ''}` : ''}</td>
       <td><input class="d" data-i="${i}" data-k="desc" value="${esc(it.desc)}"${dis} aria-label="Descripción"></td>
       <td class="n"><input class="q" type="number" min="1" inputmode="numeric" data-i="${i}" data-k="cant" value="${esc(it.cant)}"${dis} aria-label="Cantidad"></td>
       <td class="n int">${money(l.pl.cb)}</td>
@@ -832,6 +833,7 @@ $('itTb').addEventListener('click', e => {
   const d = e.target.dataset; if (!editable()) return;
   if (d.del != null){ cur.items.splice(+d.del, 1); renderItems(); }
   if (d.fijar != null) fijarRegla(+d.fijar);
+  if (d.cli != null) cambiarCliente(+d.cli);
   if (d.delx != null){ cur.extras.splice(+d.delx, 1); renderItems(); }
 });
 async function fijarRegla(i){
@@ -884,7 +886,7 @@ $('cNueva').onclick = async () => { if (sinGuardar() && !await confirmar('¿Empe
 /* ---------- agregar desde la base ---------- */
 function itemDesdeProd(key, p, cant){
   return {key, codigo:p.codigo, color:p.color || '', desc:p.descripcion, marca:p.marca || '', modelo:p.modelo || '', cant:cant || 1,
-    costoNeto:p.costo, iva:p.iva ?? 21, costoFecha:p.costoFecha, precioManual:'', dto:'', origen:'base'};
+    costoNeto:p.costo, iva:p.iva ?? 21, costoFecha:p.costoFecha, precioManual:'', dto:'', origen:'base', ...(p.listaCliente ? {cliCopia:p.listaCliente} : {})};
 }
 function buscarProds(q){
   q = q.trim().toLowerCase(); if (!q) return [];
@@ -898,7 +900,7 @@ let idxLista = {de:null, L:[]};
 function buscarLista(q){
   if (!D.lista || !Array.isArray(D.lista.items)) return [];
   if (idxLista.de !== D.lista) idxLista = {de:D.lista, L:D.lista.items.map(r => { const color = CAL[r[1]] || '', cat = findCat(String(r[0]), r[1]), desc = cat ? cat[2] : limpiarLista(r[2], color);
-    return {cod:String(r[0]), cal:r[1], color, desc, key:keyOf(r[0], color), h:llano([r[0], color, desc, cat ? cat[1] : '', ocultarTxt(r[2])].join(' '))}; })};
+    return {cod:String(r[0]), cal:r[1], mio:() => miPrecio(r[3] || {}), color, desc, key:keyOf(r[0], color), h:llano([r[0], color, desc, cat ? cat[1] : '', ocultarTxt(r[2])].join(' '))}; })};
   const w = llano(q).split(/\s+/).filter(Boolean);
   return idxLista.L.filter(x => !D.prods.has(x.key) && w.every(t => x.h.includes(t))).slice(0, 40);
 }
@@ -907,17 +909,15 @@ $('sq').addEventListener('input', e => {
   if (!e.target.value.trim()){ L.classList.add('hide'); return; }
   L.classList.remove('hide');
   L.innerHTML = r.length || rl.length ? r.map(([k, p]) => { const old = diasDesde(p.costoFecha) > nz(C().costoDias);
-    return `<button data-k="${esc(k)}"><strong>${esc(p.codigo)}</strong> ${esc(p.color || '')} · ${esc(p.descripcion)} <span class="note">· costo ${money(p.costo)} del ${fISO(p.costoFecha)}</span>${old ? ' <span class="tag w">costo viejo</span>' : ''}</button>`; }).join('') + rl.map(x => `<button data-lc="${esc(x.cod + (x.cal ? '/' + x.cal : ''))}"><strong>${esc(x.cod)}</strong> ${esc(x.color)} · ${esc(x.desc)} <span class="note">· lista del ${fISO(D.lista.fecha)}</span></button>`).join('')
+    return `<button data-k="${esc(k)}"><strong>${esc(p.codigo)}</strong> ${esc(p.color || '')} · ${esc(p.descripcion)} <span class="note">· costo ${money(p.costo)} del ${fISO(p.costoFecha)}</span>${old ? ' <span class="tag w">costo viejo</span>' : ''}</button>`; }).join('') + rl.map(x => `<button data-lc="${esc(x.cod + (x.cal ? '/' + x.cal : ''))}"><strong>${esc(x.cod)}</strong> ${esc(x.color)} · ${esc(x.desc)} ${x.mio() ? `<span class="note">· lista del ${fISO(D.lista.fecha)}</span>` : '<span class="tag w">sin precio nuestro: elegís cliente</span>'}</button>`).join('')
     : '<div class="note" style="padding:10px">No hay cristales que coincidan. Probá con menos palabras o cargalo a mano.</div>';
 });
 $('slist').addEventListener('click', async e => {
   const c = e.target.closest('button[data-lc]');
   if (c){ marcar(); $('sq').value = ''; $('slist').classList.add('hide'); $('qRes').innerHTML = msgs(await agregarCodigos(c.dataset.lc, 1)); return; }
   const b = e.target.closest('button[data-k]'); if (!b) return;
-  const p = D.prods.get(b.dataset.k); if (!p) return;
-  const ex = cur.items.find(it => it.key === b.dataset.k);
-  if (ex) ex.cant = nz(ex.cant) + 1; else cur.items.push(itemDesdeProd(b.dataset.k, p, 1));
-  $('sq').value = ''; $('slist').classList.add('hide'); renderItems();
+  $('sq').value = ''; $('slist').classList.add('hide');
+  const res = []; await sumarProd(b.dataset.k, 1, res); $('qRes').innerHTML = msgs(res); renderItems(); marcarPasos(); programarEnCurso();
 });
 document.addEventListener('click', e => { if (!e.target.closest('#sres')) $('slist').classList.add('hide'); });
 
@@ -1040,7 +1040,7 @@ $('impOk').onclick = async () => {
       const cambia = !prev || Math.abs(prev.costo - it.unit) > 0.005 || prev.costoFecha !== imp.fecha;
       const masNueva = !prev || !prev.costoFecha || imp.fecha >= prev.costoFecha;
       if (cambia && masNueva){
-        p.costo = r2(it.unit); p.iva = iva; p.costoFecha = imp.fecha; p.proveedor = 'principal'; p.proforma = imp.numero || '';
+        p.costo = r2(it.unit); p.iva = iva; p.costoFecha = imp.fecha; delete p.listaCliente; p.proveedor = 'principal'; p.proforma = imp.numero || '';
         p.historial = (p.historial || []).concat([{fecha:imp.fecha, costo:p.costo, proforma:imp.numero || '', pp:precioLista(p.costo, iva, 'particular', p.reglas).p, pm:precioLista(p.costo, iva, 'mayorista', p.reglas).p, reg:new Date().toISOString()}]).slice(-60);
         prev ? act++ : nuevos++;
       }
@@ -1337,7 +1337,7 @@ $('hTb').addEventListener('click', async e => {
     const o = clone(D.cots.get(d.dup));
     const act = await confirmar('¿Actualizar los costos con los de la base de productos?\n\nAceptar: usa los costos actuales. Cancelar: mantiene los costos de la cotización original.');
     cur = {...nuevaCot(), modalidad:o.modalidad, cliente:o.cliente, extras:o.extras, dtoGlobal:o.dtoGlobal, entrega:o.entrega, entregaTxt:o.entregaTxt, entregaManual:o.entregaManual, obs:o.obs, pago:o.pago, pagoManual:o.pagoManual,
-      items:o.items.map(it => { const p = D.prods.get(it.key); const n = {key:it.key, codigo:it.codigo, color:it.color, desc:it.desc, marca:it.marca, modelo:it.modelo, cant:it.cant, precioManual:it.precioManual, pctManual:it.pctManual, dto:it.dto, origen:'duplicado', costoNeto:it.costoNeto, iva:it.iva, costoFecha:it.costoFecha};
+      items:o.items.map(it => { const p = D.prods.get(it.key); const n = {key:it.key, codigo:it.codigo, color:it.color, desc:it.desc, marca:it.marca, modelo:it.modelo, cant:it.cant, precioManual:it.precioManual, pctManual:it.pctManual, dto:it.dto, origen:'duplicado', costoNeto:it.costoNeto, iva:it.iva, costoFecha:it.costoFecha}; const cc = act && p ? p.listaCliente : it.cliCopia; if (cc) n.cliCopia = cc;
         if (act && p) Object.assign(n, {costoNeto:p.costo, iva:p.iva, costoFecha:p.costoFecha}); else if (!act) n.reglasSnap = it.reglasSnap; return n; })};
     limpiarHist(); location.hash = '#cotizar'; renderCot(); irPaso(2); $('qRes').innerHTML = msgs([['o', 'Copia de la N° ' + pad(o.numero) + ' lista para editar. Se numera al guardarla.']]); programarEnCurso();
   }
@@ -1361,7 +1361,7 @@ function renderProductos(){
   $('pRes').textContent = `${L.length} de ${D.prods.size} productos.`;
   const rg = (p, m) => p.reglas && p.reglas[m] && p.reglas[m].tipo ? ' <span class="tag g">' + (p.reglas[m].tipo === 'precio' ? 'fijo' : 'esp.') + '</span>' : '';
   $('pTb').innerHTML = L.length ? L.map(x => `<tr data-p="${esc(x.k)}" class="${pSel === x.k ? 'sel' : ''}" style="cursor:pointer">
-    <td><strong>${esc(x.p.codigo)}</strong><br><span class="note">${esc(x.p.color || '')}</span></td>
+    <td><strong>${esc(x.p.codigo)}</strong><br><span class="note">${esc(x.p.color || '')}</span>${x.p.listaCliente ? `<br><span class="tag w" style="white-space:normal">Precio copiado de ${esc(nomCli(x.p.listaCliente))}</span>` : ''}</td>
     <td>${esc(x.p.descripcion)}</td><td>${esc(x.p.marca || '—')}<br><span class="note">${esc(x.p.modelo || '')}</span></td>
     <td class="n int">${money(x.p.costo)}</td><td>${fISO(x.p.costoFecha)}${x.old ? ' <span class="tag w">viejo</span>' : ''}</td>
     <td class="n"><strong>${money(x.P.p)}</strong>${rg(x.p, 'particular')}</td><td class="n"><span class="tag ${rentClass(x.rP)}">${pct(x.rP)}</span></td>
@@ -1398,13 +1398,13 @@ $('pTb').addEventListener('click', async e => {
     if (ed.querySelector('.mal')){ alertar('Hay un número que no se entiende: está marcado en rojo.'); return; }
     ['particular','mayorista'].forEach(m => { if (!p.reglas?.[m]?.tipo) delete (p.reglas || {})[m]; });
     if (!(p.costo > 0)){ alertar('El costo tiene que ser mayor que cero.'); return; }
-    if (Math.abs(p.costo - antes) > 0.005){ if (!p.costoFecha || p.costoFecha < hoyISO()) p.costoFecha = hoyISO(); p.historial = (p.historial || []).concat([{fecha:p.costoFecha, costo:p.costo, origen:'carga manual', reg:new Date().toISOString()}]).slice(-60); }
+    if (Math.abs(p.costo - antes) > 0.005){ delete p.listaCliente; if (!p.costoFecha || p.costoFecha < hoyISO()) p.costoFecha = hoyISO(); p.historial = (p.historial || []).concat([{fecha:p.costoFecha, costo:p.costo, origen:'carga manual', reg:new Date().toISOString()}]).slice(-60); }
     const last = (p.historial || []).at(-1); if (last){ last.pp = precioLista(p.costo, p.iva, 'particular', p.reglas).p; last.pm = precioLista(p.costo, p.iva, 'mayorista', p.reglas).p; }
     p.actualizado = new Date().toISOString();
     try { if (DB) await guardar('productos/' + k, p); D.prods.set(k, p); renderProductos(); } catch(err){ alertar('No se pudo guardar: ' + errTxt(err)); }
     return;
   }
-  if (d.padd){ const p = D.prods.get(d.padd); if (!editable()){ alertar('La cotización abierta ya fue emitida. Empezá otra desde Cotizar.'); return; } const ex = cur.items.find(i => i.key === d.padd); if (ex) ex.cant = nz(ex.cant) + 1; else cur.items.push(itemDesdeProd(d.padd, p, 1)); location.hash = '#cotizar'; renderCot(); irPaso(2); return; }
+  if (d.padd){ const p = D.prods.get(d.padd); if (!editable()){ alertar('La cotización abierta ya fue emitida. Empezá otra desde Cotizar.'); return; } const res = []; if (!await sumarProd(d.padd, 1, res)) return; $('qRes').innerHTML = msgs(res); location.hash = '#cotizar'; renderCot(); irPaso(2); return; }
   if (d.pborrar){ if (!await confirmar('¿Eliminar este producto de la base? Las cotizaciones ya emitidas no cambian.')) return; try { if (DB) await DB.doc('productos/' + d.pborrar).delete(); D.prods.delete(d.pborrar); pSel = null; renderProductos(); } catch(err){ alertar('No se pudo eliminar: ' + errTxt(err)); } return; }
   if (t.closest('.ed')) return;
   const tr = t.closest('tr[data-p]'); if (tr){ pSel = pSel === tr.dataset.p ? null : tr.dataset.p; renderProductos(); }
@@ -1705,9 +1705,9 @@ $('lpIn').addEventListener('change', async e => {
   } catch(err){ alertar('No pude leer la lista: ' + (err.message || err)); }
 });
 function elegirLP(){
-  const ref = $('lpCli').value.trim();
+  const refs = partirCli($('lpCli').value);
   LP.items.forEach(it => {
-    const o = it.ops.find(x => x.cli === ref);
+    const o = refs.map(c => it.ops.find(x => x.cli === c)).find(Boolean);
     if (o){ it.elegido = o.imp; it.pend = false; it.cliElegido = o.cli; return; }
     it.pend = true;
     const prev = D.prods.get(it.key);
@@ -1719,10 +1719,12 @@ function renderLP(){
   if (!LP) return;
   const ref = $('lpCli').value.trim(), f = $('lpFil').value, q = $('lpQ').value.trim().toLowerCase();
   const pend = LP.items.filter(it => it.pend), sinElegir = pend.filter(it => it.elegido === undefined);
-  const nomRef = (LP.items.flatMap(it => it.ops).find(o => o.cli === ref) || {}).nom || '';
+  const nomRef = (LP.items.flatMap(it => it.ops).find(o => partirCli(ref).includes(o.cli)) || {}).nom || '';
+  const dist = LP.items.filter(it => { const v = partirCli(ref).map(c => it.ops.find(o => o.cli === c)).filter(Boolean); return v.some(o => Math.abs(o.imp - v[0].imp) > 0.005); });
   $('lpHead').innerHTML = `${esc(LP.nombre)} · hoja "${esc(LP.hoja)}" · ${LP.filas} filas · ${LP.items.length} códigos distintos (código + color). Se toma el precio del cliente <strong>${esc(ref)} ${esc(nomRef)}</strong>; el precio de lista es el importe neto + 21 % de IVA.`;
   $('lpMsgs').innerHTML = msgs([
     nomRef ? null : ['e', `El cliente ${ref} no aparece en la lista.`],
+    dist.length ? ['w', `Tus números de cliente tienen precios distintos en ${dist.length} código(s): ${dist.slice(0, 8).map(it => it.cod).join(', ')}${dist.length > 8 ? '…' : ''}. Se toma el del primero que figura arriba.`] : null,
     pend.length ? [sinElegir.length ? 'w' : 'o', `${pend.length} código(s) no tienen precio del cliente ${ref}. ${sinElegir.length ? 'Falta elegir qué precio tomar en ' + sinElegir.length + '.' : 'Ya elegiste en todos.'}`] : ['o', `Todos los códigos tienen precio del cliente ${ref}.`],
     C().precios.ivaCosto !== 'si' ? ['w', 'En Ajustes, el IVA de la proforma no se suma al costo. Al confirmar se activa "Sumarlo al costo", para que el precio de lista sea neto + 21 %.'] : null
   ].filter(Boolean));
@@ -1850,6 +1852,64 @@ $('deshacer').onclick = () => {
   renderCot(); $('cEst').textContent = 'Se deshizo el último cambio.';
 };
 
+/* ================= precio propio o copiado de otro cliente ================= */
+const partirCli = t => String(t || '').split(/[^0-9A-Za-z]+/).filter(Boolean);
+const misCli = () => { const c = partirCli(C().listaCliente); return c.length ? c : partirCli(D.lista && D.lista.ref).concat('3395').slice(0, 1); };
+const nomCli = c => ((D.lista && D.lista.clientes) || {})[c] || 'Cliente ' + c;
+/* Precio nuestro para un código: el primero de nuestros números que lo tenga. distinto = otro número nuestro con otro importe */
+function miPrecio(precios, mios = misCli()){
+  const c = mios.filter(x => precios[x] > 0); if (!c.length) return null;
+  return {cli:c[0], imp:precios[c[0]], distinto:c.find(x => Math.abs(precios[x] - precios[c[0]]) > 0.005) || ''};
+}
+const filaLista = (cod, color) => ((D.lista && D.lista.items) || []).find(r => String(r[0]) === cod && mismoColor(CAL[r[1]] || (r[1] ? 'Calidad ' + r[1] : ''), color));
+/* Solapa para elegir de qué cliente copiar el precio. Devuelve {cli, imp}, 'mano' o null */
+async function elegirCliente(cod, color, desc, precios, actual, reglas, sinMano){
+  const ops = Object.entries(precios).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]), mod = cur.modalidad;
+  const i = await sesionDlg(`<h2 style="margin-bottom:6px">¿De qué cliente copio el precio?</h2><p class="note" style="margin:0 0 10px"><strong>${esc(cod)} ${esc(color)}</strong> · ${esc(desc)}<br>No hay precio nuestro para este código en la lista del ${fISO(D.lista.fecha)}.</p>
+    <div style="display:grid;gap:8px">${ops.map(([c, v], j) => `<button data-op="${j}" style="text-align:left;font-weight:400;padding:10px 14px${c === actual ? ';border:2px solid var(--lime);background:var(--soft)' : ''}"><strong>${esc(nomCli(c))}</strong> <span class="note">${esc(c)}</span>${c === actual ? ' <span class="tag">la última vez</span>' : ''}<br>Costo con IVA ${money(costoBase(v, 21))} · se vende a <strong>${money(precioLista(v, 21, mod, reglas).p)}</strong></button>`).join('')}
+    ${sinMano ? '' : '<button data-op="-2" style="text-align:left">Cargar el costo a mano</button>'}<button data-op="-1">Cancelar</button></div>`,
+    e => { const b = e.target.closest('[data-op]'); return b ? {v:+b.dataset.op} : undefined; }, -1);
+  return i === -2 ? 'mano' : i < 0 ? null : {cli:ops[i][0], imp:ops[i][1]};
+}
+async function ponerPrecioLista(k, p, cli, imp, copiado, res){
+  const q = clone(p);
+  if (copiado) q.listaCliente = cli; else delete q.listaCliente;
+  if (Math.abs(q.costo - imp) > 0.005){
+    q.costo = imp; q.iva = 21; q.costoFecha = D.lista.fecha || hoyISO(); q.proforma = 'Lista ' + fISO(D.lista.fecha);
+    q.historial = (q.historial || []).concat([{fecha:q.costoFecha, costo:imp, origen:'Lista de precios' + (copiado ? ' (cliente ' + cli + ')' : ''), pp:precioLista(imp, 21, 'particular', q.reglas).p, pm:precioLista(imp, 21, 'mayorista', q.reglas).p, reg:new Date().toISOString()}]).slice(-60);
+  } else if ((p.listaCliente || '') === (q.listaCliente || '')) return p;
+  q.actualizado = new Date().toISOString();
+  try { if (DB) await guardar('productos/' + k, q); D.prods.set(k, q); } catch(x){ res.push(['w', `${p.codigo}: no se pudo guardar el precio en tus productos (${errTxt(x)}), pero se usa en esta cotización.`]); }
+  return q;
+}
+/* Producto guardado con precio de otro cliente: si ya hay precio nuestro se usa ese; si no, se vuelve a preguntar. null = canceló */
+async function prodACotizar(k, p, res){
+  if (!p.listaCliente) return p;
+  const r = filaLista(p.codigo, p.color || ''); if (!r) return p;
+  const mio = miPrecio(r[3] || {});
+  if (mio){ res.push(['o', `${p.codigo}: ahora hay precio nuestro en la lista y se usa ese.`]); return ponerPrecioLista(k, p, mio.cli, mio.imp, false, res); }
+  const e = await elegirCliente(p.codigo, p.color || '', p.descripcion, r[3] || {}, p.listaCliente, p.reglas, true);
+  return e ? ponerPrecioLista(k, p, e.cli, e.imp, true, res) : null;
+}
+async function sumarProd(k, cant, res){
+  const p = D.prods.get(k); if (!p) return false;
+  const ex = cur.items.find(it => it.key === k);
+  if (ex){ ex.cant = nz(ex.cant) + cant; res.push(['o', `${p.codigo}: se sumaron ${cant} (ahora ${ex.cant}).`]); return true; }
+  const q = await prodACotizar(k, p, res);
+  if (!q){ res.push(['w', `${p.codigo}: no se agregó.`]); return false; }
+  cur.items.push(itemDesdeProd(k, q, cant)); res.push(['o', `${q.codigo} ${q.color || ''}: agregado (${cant})${q.listaCliente ? ' con el precio de ' + nomCli(q.listaCliente) : ''}.`]);
+  if (diasDesde(q.costoFecha) > nz(C().costoDias)) res.push(['w', `${q.codigo}: el costo es del ${fISO(q.costoFecha)}; puede estar desactualizado.`]);
+  return true;
+}
+async function cambiarCliente(i){
+  const it = cur.items[i], p = D.prods.get(it.key), r = filaLista(it.codigo, it.color || ''); if (!r) { alertar('Este código ya no está en la lista de precios.'); return; }
+  const e = await elegirCliente(it.codigo, it.color || '', it.desc, r[3] || {}, it.cliCopia, it.reglasSnap || (p && p.reglas), true); if (!e) return;
+  marcar(); const res = [];
+  if (p) await ponerPrecioLista(it.key, p, e.cli, e.imp, true, res);
+  Object.assign(it, {costoNeto:e.imp, iva:21, costoFecha:D.lista.fecha || hoyISO(), cliCopia:e.cli});
+  res.push(['o', `${it.codigo}: ahora usa el precio de ${nomCli(e.cli)}.`]); $('qRes').innerHTML = msgs(res); renderItems(); programarEnCurso();
+}
+
 /* ================= agregar por código ================= */
 function elegirDlg(title, texto, opciones){
   return sesionDlg(`<h2 style="margin-bottom:8px">${esc(title)}</h2><p class="note" style="margin-top:0">${esc(texto)}</p><div style="display:grid;gap:8px">${opciones.map((o, i) => `<button data-op="${i}" style="text-align:left">${esc(o)}</button>`).join('')}<button data-op="-1">Cancelar</button></div>`,
@@ -1874,31 +1934,26 @@ async function agregarUno(cod, colorPed, cant, res){
     cand = [cand[i]];
   }
   if (cand.length && cand[0].p){
-    const {k, p} = cand[0], ex = cur.items.find(it => it.key === k);
-    if (ex){ ex.cant = nz(ex.cant) + cant; res.push(['o', `${cod}: se sumaron ${cant} (ahora ${ex.cant}).`]); }
-    else { cur.items.push(itemDesdeProd(k, p, cant)); res.push(['o', `${cod} ${p.color || ''}: agregado (${cant}).`]); }
-    if (diasDesde(p.costoFecha) > nz(C().costoDias)) res.push(['w', `${cod}: el costo es del ${fISO(p.costoFecha)}; puede estar desactualizado.`]);
-    return;
+    await sumarProd(cand[0].k, cant, res); return;
   }
   if (cand.length){
-    const {r, color} = cand[0], ref = String(D.lista.ref || C().listaCliente || '3395'), precios = r[3] || {};
-    let cli = ref, imp = precios[ref];
-    if (!(imp > 0)){
-      const ops = Object.entries(precios).sort((a, b) => b[1] - a[1]);
-      const i = await elegirDlg(`Código ${cod} ${color} · ¿qué precio tomo?`, `El cliente ${ref} no tiene precio para este código en la lista del ${fISO(D.lista.fecha)}. Elegí cuál usar (el precio de lista le suma el 21 % de IVA):`,
-        ops.map(([c, v]) => `${c} ${(D.lista.clientes || {})[c] || ''}: ${money(v)} → con IVA ${money(r2(v * 1.21))}`).concat(['Cargarlo a mano']));
-      if (i < 0){ res.push(['w', `${cod}: no se agregó.`]); return; }
-      if (i < ops.length){ cli = ops[i][0]; imp = ops[i][1]; } else imp = NaN;
+    const {r, color} = cand[0], precios = r[3] || {}, mio = miPrecio(precios);
+    let cli = mio ? mio.cli : '', imp = mio ? mio.imp : NaN;
+    if (mio && mio.distinto) res.push(['w', `${cod}: tus números de cliente ${mio.cli} y ${mio.distinto} tienen precios distintos en la lista (${money(precios[mio.cli])} y ${money(precios[mio.distinto])}). Se usó el del ${mio.cli}.`]);
+    if (!mio){
+      const c0 = findCat(cod, r[1]), e = await elegirCliente(cod, color, c0 ? c0[2] : limpiarLista(r[2], color), precios, '', null, false);
+      if (!e){ res.push(['w', `${cod}: no se agregó.`]); return; }
+      if (e !== 'mano'){ cli = e.cli; imp = e.imp; }
     }
     if (imp > 0){
       const key = keyOf(cod, color), cat = findCat(cod, r[1]);
       const desc = cat ? cat[2] : limpiarLista(r[2], color), marca = cat ? cat[1] : marcaDeDesc(r[2]);
       const p = {codigo:cod, color, descripcion:desc, marca, modelo:splitModelo(desc, marca), costo:imp, iva:21, costoFecha:D.lista.fecha || hoyISO(), proforma:'Lista ' + fISO(D.lista.fecha), reglas:{}, creado:new Date().toISOString(), actualizado:new Date().toISOString()};
-      if (cli !== ref) p.listaCliente = cli;
-      p.historial = [{fecha:p.costoFecha, costo:imp, origen:'Lista de precios' + (cli !== ref ? ' (cliente ' + cli + ')' : ''), pp:precioLista(imp, 21, 'particular', {}).p, pm:precioLista(imp, 21, 'mayorista', {}).p}];
+      if (!mio) p.listaCliente = cli;
+      p.historial = [{fecha:p.costoFecha, costo:imp, origen:'Lista de precios' + (!mio ? ' (cliente ' + cli + ')' : ''), pp:precioLista(imp, 21, 'particular', {}).p, pm:precioLista(imp, 21, 'mayorista', {}).p}];
       try { if (DB) await guardar('productos/' + key, p); D.prods.set(key, p); } catch(x){ res.push(['w', `${cod}: no se pudo guardar en tus productos (${errTxt(x)}), pero se agregó a la cotización.`]); }
       cur.items.push(itemDesdeProd(key, p, cant));
-      res.push(['o', `${cod} ${color}: agregado (${cant}) con el precio de la lista del ${fISO(D.lista.fecha)}${cli !== ref ? ', cliente ' + cli : ''}: ${money(imp)} + IVA = ${money(r2(imp * 1.21))}.`]);
+      res.push(['o', `${cod} ${color}: agregado (${cant}) con el precio de la lista del ${fISO(D.lista.fecha)}${!mio ? ', copiado de ' + nomCli(cli) : ''}: ${money(imp)} + IVA = ${money(r2(imp * 1.21))}.`]);
       return;
     }
     colorPed = color;
@@ -2002,6 +2057,7 @@ async function abrirManual(init, intro){
     const prev = D.prods.get(key);
     const p = prev ? clone(prev) : {codigo:cod, color, reglas:{}, historial:[], creado:new Date().toISOString()};
     Object.assign(p, {descripcion:r.descripcion.trim(), marca:r.marca.trim() || p.marca || '', modelo:r.modelo.trim() || p.modelo || '', costo:r2(costo), iva:p.iva ?? 21, costoFecha:hoyISO(), actualizado:new Date().toISOString()});
+    delete p.listaCliente;
     p.historial = (p.historial || []).concat([{fecha:hoyISO(), costo:p.costo, origen:'carga manual', pp:precioLista(p.costo, p.iva, 'particular', p.reglas).p, pm:precioLista(p.costo, p.iva, 'mayorista', p.reglas).p}]).slice(-60);
     try { if (DB) await guardar('productos/' + key, p); D.prods.set(key, p); renderProductos(); } catch(e){ alertar('No se pudo guardar en la base: ' + errTxt(e)); }
   }
