@@ -7475,9 +7475,9 @@ window.AGROCRISTAL_CATALOGO = {
   "marca": "john-deere",
   "codigo": "62372",
   "tipo": "Ventanas",
-  "descripcion": "Lateral - JOHN DEERE 310 C/3AG.",
+  "descripcion": "Lateral - JOHN DEERE 310 C/8AG.",
   "color": "Verde",
-  "agujeros": "3",
+  "agujeros": "8",
   "medidas": "698 × 842 mm",
   "imagen": {
    "archivo": "cr-fe9569a82116.webp",
