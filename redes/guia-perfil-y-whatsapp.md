@@ -1,6 +1,6 @@
 # Guía: perfil de Instagram/Facebook y botón de WhatsApp (Android)
 
-Instagram: **@agrocristal.cba** · WhatsApp: **+54 9 3512 69-4567**
+Instagram: **@agrocristal.cba** · WhatsApp: **+54 9 351 269-4567**
 
 ## Textos del perfil
 - **Nombre (Instagram):** AgroCristal | Cristales agro
