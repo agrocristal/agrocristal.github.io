@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c100b">
+<title>Cotizador AGROCRISTAL</title>
+<meta property="og:title" content="Cotizador AGROCRISTAL">
+<meta property="og:description" content="Armá presupuestos de cristales desde el celular.">
+<meta property="og:image" content="https://agrocristal.com.ar/assets/img/icono-512.png">
+<link rel="icon" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../assets/fuentes/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../assets/fuentes/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(../assets/fuentes/barlow-latin-700-normal.woff2)}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:800;font-display:swap;src:url(../assets/fuentes/barlow-semi-condensed-latin-800-normal.woff2)}
+:root{color-scheme:light;--ink:#121711;--mut:#5b6757;--line:#cbd4c4;--bg:#f1f4ec;--lime:#86d508;--soft:#eef9dc;--carbon:#0c100b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Barlow,system-ui,sans-serif}
+header{background:var(--carbon);color:#fff;border-bottom:4px solid var(--lime)}
+header>div,main,.pie>div{max-width:640px;margin:0 auto;padding:0 16px}
+header>div{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:24px}h1 b{color:var(--lime)}h2{font-size:22px;margin:26px 0 10px}
+button,a.b,input,select{font:inherit;color:inherit}
+button,a.b{min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.pri{background:var(--lime)!important;border-color:var(--lime)!important;color:var(--carbon)}
+header button{background:none;border-color:#4a5545;min-height:44px}
+:focus-visible{outline:3px solid #4f8f0d;outline-offset:2px}
+label{display:block;font-size:15px;font-weight:600;margin-top:12px}
+input,select{width:100%;min-height:50px;padding:10px 12px;margin-top:4px;border:1px solid #8b9885;border-radius:10px;background:#fff;font-weight:400;font-size:17px}
+#q{border:2px solid var(--ink);min-height:56px;margin:0}
+.lista{list-style:none;margin:8px 0 0;padding:0;border-radius:10px;overflow:hidden;background:#fff}
+.lista li+li{border-top:1px solid #dde3d6}
+.lista button{width:100%;border:0;border-radius:0;display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;font-weight:400;padding:12px 14px;align-items:start}
+.lista b.v{white-space:nowrap;font-variant-numeric:tabular-nums}
+.m{color:var(--mut);font-size:15px}
+.it{background:#fff;border-radius:10px;padding:14px;margin-top:8px}
+.it .fila{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.cant{display:flex;align-items:center;gap:6px}.cant button{width:48px;padding:0;font-size:22px}.cant input{width:62px;margin:0;text-align:center;min-height:48px;padding:4px}
+.it .fila strong{font-size:19px;font-variant-numeric:tabular-nums}
+.quitar{border:0;background:none;color:#b42318;padding:0 4px;min-height:44px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.seg button[aria-pressed=true]{background:var(--carbon);color:#fff;border-color:var(--carbon)}
+.aviso{background:#fff4e5;color:#7a4700;border-radius:10px;padding:10px 14px;margin-top:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+main{padding-bottom:130px!important}
+.pie{position:fixed;inset:auto 0 0;background:var(--carbon);color:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.pie>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pie span{display:block;font-size:14px;color:#c4cfbd}.pie strong{font-size:23px;font-variant-numeric:tabular-nums}
+dialog{border:0;border-radius:16px;padding:22px;width:min(94vw,460px);color:inherit}dialog::backdrop{background:#0c100bb3}
+dialog h2{margin-top:0}dialog .acc{display:grid;gap:10px;margin-top:16px}
+#ini{padding:40px 0;font-size:19px}
+</style>
+</head>
+<body>
+<header><div><h1>AGRO<b>CRISTAL</b></h1><button id="bVista" hidden>Guardadas</button></div></header>
+<main>
+<p id="ini" role="status">Abriendo el cotizador…</p>
+<section id="vCot" hidden>
+  <h2 style="margin-top:20px"><label for="q" style="all:unset">¿Qué cristal necesita?</label></h2>
+  <input id="q" type="search" placeholder="Máquina, tipo o código" autocomplete="off" enterkeyhint="search">
+  <ul id="res" class="lista" hidden></ul><p id="nres" class="m" hidden></p>
+  <div id="items"></div>
+  <div id="avisos"></div>
+  <h2>Cliente</h2>
+  <label for="c_n">Nombre o empresa</label><input id="c_n" autocomplete="off">
+  <div class="dos"><div><label for="c_t">WhatsApp</label><input id="c_t" type="tel" autocomplete="off"></div><div><label for="c_l">Localidad</label><input id="c_l" autocomplete="off"></div></div>
+  <label id="lt">Tipo de cliente</label><div class="seg" role="group" aria-labelledby="lt"><button data-t="p">Particular</button><button data-t="m">Mayorista</button></div>
+  <h2>Entrega</h2>
+  <label for="ent">Forma de entrega</label><select id="ent"><option>A coordinar</option><option>Retira el cliente</option><option>Envío por transporte</option></select>
+  <label for="ex">Flete y embalaje, si se cobran ($)</label><input id="ex" inputmode="numeric" placeholder="0" autocomplete="off">
+  <label for="obs">Observaciones</label><input id="obs" autocomplete="off">
+  <p><button id="bNueva">Empezar de nuevo</button></p>
+  <p class="m" id="flista"></p>
+</section>
+<section id="vHis" hidden><h2>Cotizaciones guardadas</h2><p class="m">Quedan guardadas solo en este teléfono.</p><ul id="his" class="lista"></ul></section>
+</main>
+<div class="pie" id="pie" hidden><div><div><span id="nu"></span><strong id="tot"></strong></div><button class="pri" id="bEnv">Enviar</button></div></div>
+<dialog id="dlg" aria-labelledby="dT"><h2 id="dT"></h2><p id="dP" class="m" style="margin:0"></p><p id="dE" role="status" class="aviso" hidden></p>
+<div class="acc"><button class="pri" id="bPdf">Compartir PDF</button><a class="b" id="bWa" target="_blank" rel="noopener">Mandar solo el texto por WhatsApp</a><button id="bBaja">Descargar PDF</button><button id="bEdit" hidden>Usar como base de otra</button><button id="bCerrar">Cerrar</button></div></dialog>
+<script src="lib/jspdf.umd.min.js" defer></script><script src="lib/jspdf.plugin.autotable.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
