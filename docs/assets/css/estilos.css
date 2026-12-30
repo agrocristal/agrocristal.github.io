@@ -1016,3 +1016,14 @@ body.ov-drawer .toasts{bottom:calc(var(--pie,90px) + 10px)}
 .fab-bubble-close{top:0;right:0;width:44px;height:44px}
 .steps li span{font-size:14px}
 .mp-migas a,.mp-foot a{padding:9px 2px}
+/* Tablet parada: que el botón "Mi cotización" entre completo en el encabezado */
+@media (min-width:761px) and (max-width:830px){.top-in{gap:12px}.top-logo img{height:34px}}
+/* Celular angosto con el tipo de cliente ya elegido: que entren los dos botones */
+@media (max-width:400px){
+  .top-in{padding-left:12px;padding-right:12px}
+  .top-logo img{height:22px}
+  .mode-chip{padding:6px 8px}
+  .mode-chip-dot{display:none}
+  .quote-btn{padding:8px}
+}
+@media (max-width:358px){.mode-chip{display:none!important}}
