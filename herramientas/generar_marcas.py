@@ -82,9 +82,14 @@ def pagina(ruta, base, titulo, descripcion, migas, cuerpo, wa, visible, version,
 <meta property="og:title" content="{e(titulo)}">
 <meta property="og:description" content="{e(descripcion)}">
 <meta property="og:image" content="{SITIO}assets/img/og-agrocristal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Logo de AGROCRISTAL, cristales para maquinaria">
 <meta property="og:site_name" content="AGROCRISTAL">
 <meta property="og:locale" content="es_AR">
 <meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
