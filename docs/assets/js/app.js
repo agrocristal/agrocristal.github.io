@@ -841,10 +841,6 @@
   }
 
   /* ---------------------------------------------- steppers (delegado) */
-  function readStepper(st) {
-    var inp = st.querySelector('input');
-    return parseInt(inp.value, 10);
-  }
   function validQtyStr(v) { return /^\d+$/.test(String(v).trim()) && parseInt(v, 10) >= 1 && parseInt(v, 10) <= MAX_QTY; }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.st-btn');
