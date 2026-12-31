@@ -47,7 +47,7 @@ const J = f => JSON.parse(fs.readFileSync(path.join(priv, f), 'utf8'));
   const bin = Buffer.concat([iv, c.update(zlib.gzipSync(claro)), c.final(), c.getAuthTag()]);
   fs.mkdirSync(path.join(out, 'lib'), {recursive:true});
   for (const f of ['index.html', 'app.js', 'app.webmanifest']) fs.copyFileSync(path.join(R, 'celular', f), path.join(out, f));
-  for (const f of fs.readdirSync(path.join(R, 'celular/lib'))) fs.copyFileSync(path.join(R, 'celular/lib', f), path.join(out, 'lib', f));
+  for (const f of ['jspdf.umd.min.js', 'jspdf.plugin.autotable.min.js']) fs.copyFileSync(path.join(R, 'lib', f), path.join(out, 'lib', f));
   fs.writeFileSync(path.join(out, 'datos.bin'), bin);
   console.log(items.length, 'códigos,', items.filter(x => x[3]).length, 'con valor;', bin.length, 'bytes');
 })();

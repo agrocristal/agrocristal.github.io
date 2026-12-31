@@ -324,7 +324,7 @@ tr.bad td{background:var(--badbg)}tr.low td{background:var(--warnbg)}
 </style>
 <div class="card">
   <div class="row between"><h2>Productos y listas de precios</h2>
-    <div class="row"><button id="lpBtn" class="sm pri" type="button">Importar lista de precios (Excel)</button><input id="lpIn" type="file" accept=".xlsx,.xls" class="hide"><button id="pNuevo" class="sm">+ Producto a mano</button><button id="pXls" class="sm">Exportar a Excel</button></div></div>
+    <div class="row"><button id="lpBtn" class="sm pri" type="button">Importar lista de precios (Excel)</button><input id="lpIn" type="file" accept=".xlsx" class="hide"><button id="pNuevo" class="sm">+ Producto a mano</button><button id="pXls" class="sm">Exportar a Excel</button></div></div>
   <p class="note">Uso interno. Los precios se calculan con el último costo y los criterios de Ajustes, salvo los productos con regla propia.</p>
   <div class="grid">
     <label>Buscar<input id="pq" placeholder="Código, descripción, marca o modelo"></label>
@@ -428,12 +428,9 @@ button.link{border:0;background:none;padding:4px 0;min-height:32px;color:var(--o
 </style>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.plugin.autotable.min.js"></script>
+<script src="lib/jszip.min.js"></script>
 <script>
 {
 /* ================= utilidades ================= */
@@ -964,14 +961,18 @@ $('waGo').onclick = async () => {
 
 /* ================= importación ================= */
 let imp = null;
-if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+// El lector de PDF se carga recién cuando hace falta
+async function lectorPdf(){
+  try { const L = await import(new URL('lib/pdf.min.js', document.baseURI).href); L.GlobalWorkerOptions.workerSrc = new URL('lib/pdf.worker.min.js', document.baseURI).href; return L; }
+  catch(e){ throw new Error('no se cargó el lector de PDF (revisá la conexión y recargá)'); }
+}
 async function leerPdf(file){
   $('impCard').classList.remove('hide');
   $('impHead').textContent = 'Leyendo ' + file.name + '…'; $('impMsgs').innerHTML = ''; $('impTb').innerHTML = ''; $('impPie').textContent = '';
   try {
-    if (!window.pdfjsLib) throw new Error('no se cargó el lector de PDF (revisá la conexión y recargá)');
+    const pdfjsLib = await lectorPdf();
     const buf = await file.arrayBuffer();
-    const doc = await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+    const doc = await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0)), isEvalSupported:false, enableXfa:false}).promise;
     const items = [];
     for (let p = 1; p <= doc.numPages; p++){ const tc = await (await doc.getPage(p)).getTextContent(); tc.items.forEach(i => items.push({s:i.str, x:i.transform[4], y:i.transform[5], w:i.width, p})); }
     const r = parseProforma(items);
@@ -1420,13 +1421,50 @@ $('pNuevo').onclick = async () => {
   p.historial = [{fecha:p.costoFecha, costo:p.costo, origen:'carga manual', pp:precioLista(p.costo, 21, 'particular', {}).p, pm:precioLista(p.costo, 21, 'mayorista', {}).p}];
   try { if (DB) await guardar('productos/' + k, p); D.prods.set(k, p); pSel = k; renderProductos(); } catch(err){ alertar('No se pudo guardar: ' + errTxt(err)); }
 };
+// Excel (.xlsx): es un .zip con archivos XML. Solo se leen y escriben valores, nunca fórmulas
+const colXl = n => { let t = ''; for (n++; n; n = (n - 1 - (n - 1) % 26) / 26) t = String.fromCharCode(65 + (n - 1) % 26) + t; return t; };
+async function escribirXlsx(hojas){
+  const X = v => esc(String(v ?? '').replace(/[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD]/g, '')), cab = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const O = 'http://schemas.openxmlformats.org/', M = O + 'spreadsheetml/2006/main', R = O + 'officeDocument/2006/relationships', T = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const z = new JSZip();
+  z.file('[Content_Types].xml', cab + `<Types xmlns="${O}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${T}worksheet+xml"/>`).join('')}</Types>`);
+  z.file('_rels/.rels', cab + `<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
+  z.file('xl/workbook.xml', cab + `<workbook xmlns="${M}" xmlns:r="${R}"><sheets>${hojas.map(([n], i) => `<sheet name="${X(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`);
+  z.file('xl/_rels/workbook.xml.rels', cab + `<Relationships xmlns="${O}package/2006/relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}</Relationships>`);
+  hojas.forEach(([, r], i) => {
+    const F = r.length ? r : [{'Sin datos':''}], K = Object.keys(F[0]);
+    const celda = (v, c, f) => typeof v === 'number' && isFinite(v) ? `<c r="${colXl(c)}${f}"><v>${v}</v></c>` : v == null || v === '' || typeof v === 'number' ? '' : `<c r="${colXl(c)}${f}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
+    const ancho = k => Math.max(10, Math.min(48, k.length + 4, F.reduce((m, x) => Math.max(m, String(x[k]).length + 2), 0)));
+    z.file(`xl/worksheets/sheet${i + 1}.xml`, cab + `<worksheet xmlns="${M}"><cols>${K.map((k, c) => `<col min="${c + 1}" max="${c + 1}" width="${ancho(k)}" customWidth="1"/>`).join('')}</cols><sheetData>${[K, ...F.map(x => K.map(k => x[k]))].map((x, f) => `<row r="${f + 1}">${x.map((v, c) => celda(v, c, f + 1)).join('')}</row>`).join('')}</sheetData></worksheet>`);
+  });
+  return z.generateAsync({type:'arraybuffer', compression:'DEFLATE'});
+}
+// Devuelve [{nombre, filas()}]; cada fila es una lista de valores (null si la celda está vacía)
+async function leerXlsx(buf){
+  let z; try { z = await JSZip.loadAsync(buf); } catch(e){ throw new Error('el archivo no es un Excel .xlsx. Abrilo en Excel, guardalo como .xlsx y volvé a probar'); }
+  const xml = async n => { const f = z.file(n); return f ? new DOMParser().parseFromString(await f.async('string'), 'application/xml') : null; };
+  const tags = (d, t) => d ? [...d.getElementsByTagNameNS('*', t)] : [];
+  const texto = n => tags(n, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+  const wb = await xml('xl/workbook.xml'); if (!wb) throw new Error('el archivo no es un Excel .xlsx. Abrilo en Excel, guardalo como .xlsx y volvé a probar');
+  const rel = new Map(tags(await xml('xl/_rels/workbook.xml.rels'), 'Relationship').map(r => [r.getAttribute('Id'), {t:r.getAttribute('Target') || '', tipo:r.getAttribute('Type') || ''}]));
+  const ruta = t => t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '');
+  const ss = [...rel.values()].find(r => r.tipo.endsWith('/sharedStrings'));
+  const comunes = ss ? tags(await xml(ruta(ss.t)), 'si').map(texto) : [];
+  return tags(wb, 'sheet').map(h => ({nombre:h.getAttribute('name') || '', filas:async () => {
+    const id = [...h.attributes].find(a => a.localName === 'id' && a.name !== 'id'), r = id && rel.get(id.value), d = r && r.tipo.endsWith('/worksheet') ? await xml(ruta(r.t)) : null;
+    return tags(d, 'row').map(f => { const L = []; let c = -1;
+      for (const x of f.children){ if (x.localName !== 'c') continue;
+        const m = /^([A-Z]{1,3})\d+$/.exec(x.getAttribute('r') || ''); c = m ? [...m[1]].reduce((a, l) => a * 26 + l.charCodeAt(0) - 64, 0) - 1 : c + 1;
+        const t = x.getAttribute('t'), v = tags(x, 'v')[0]?.textContent;
+        L[c] = t === 'inlineStr' ? texto(x) : v == null || v === '' || t === 'e' ? null : t === 's' ? comunes[+v] ?? null : t === 'str' || t === 'd' ? v : t === 'b' ? v === '1' : +v; }
+      return Array.from(L, v => v ?? null); });
+  }}));
+}
 $('pXls').onclick = async () => {
-  if (!window.XLSX){ alertar('No se cargó el generador de Excel.'); return; }
+  if (!window.JSZip){ alertar('No se cargó el generador de Excel.'); return; }
   const rows = m => [...D.prods.values()].sort((a, b) => String(a.codigo).localeCompare(String(b.codigo), 'es', {numeric:true})).map(p => { const P = precioLista(p.costo, p.iva, m, p.reglas); return {'Código':p.codigo, 'Color':p.color || '', 'Descripción':p.descripcion, 'Marca':p.marca || '', 'Modelo':p.modelo || '', 'Costo neto':p.costo, 'Costo base':r2(P.cb), 'Precio de venta':P.p, 'Regla':P.regla, ['Rentabilidad % (' + rentLbl() + ')']:r2(rent(P.p, P.cb)), 'Fecha del costo':fISO(p.costoFecha)}; });
   const hist = []; [...D.prods.values()].forEach(p => (p.historial || []).forEach(h => hist.push({'Código':p.codigo, 'Color':p.color || '', 'Fecha':fISO(h.fecha), 'Costo':h.costo, 'Precio particular':h.pp ?? '', 'Precio mayorista':h.pm ?? '', 'Origen':h.proforma ? 'Proforma ' + h.proforma : (h.origen || '')})));
-  const wb = XLSX.utils.book_new();
-  [['Particular', rows('particular')], ['Mayorista', rows('mayorista')], ['Historial', hist]].forEach(([n, r]) => { const ws = XLSX.utils.json_to_sheet(r.length ? r : [{'Sin datos':''}]); ws['!cols'] = Object.keys(r[0] || {a:1}).map(k => ({wch:Math.max(10, Math.min(48, k.length + 4, ...r.map(x => String(x[k]).length + 2)))})); XLSX.utils.book_append_sheet(wb, ws, n); });
-  const buf = XLSX.write(wb, {bookType:'xlsx', type:'array'});
+  const buf = await escribirXlsx([['Particular', rows('particular')], ['Mayorista', rows('mayorista')], ['Historial', hist]]);
   await bajar('Listas de precios AGROCRISTAL ' + hoyISO() + '.xlsx', new Blob([buf]));
 };
 async function bajar(fn, data){
@@ -1673,12 +1711,12 @@ function limpiarLista(d, color){
 $('lpBtn').onclick = () => $('lpIn').click();
 $('lpIn').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  if (!window.XLSX){ alertar('No se cargó el lector de Excel.'); return; }
+  if (!window.JSZip){ alertar('No se cargó el lector de Excel.'); return; }
   try {
-    const wb = XLSX.read(await f.arrayBuffer(), {type:'array'});
+    const wb = await leerXlsx(await f.arrayBuffer());
     let filas = null, hoja = '';
-    for (const n of wb.SheetNames){
-      const a = XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, raw:true, defval:null});
+    for (const h of wb){
+      const n = h.nombre, a = await h.filas();
       const hi = a.findIndex(r => r && r.some(c => normH(c) === 'codprod') && r.some(c => normH(c) === 'importe'));
       if (hi < 0) continue;
       const H = a[hi].map(normH), ix = k => H.indexOf(k);

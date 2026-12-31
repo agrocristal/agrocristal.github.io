@@ -16,6 +16,7 @@ La app funciona dentro de Claude (se entra con la cuenta de AGROCRISTAL). Los da
 ```
 cotizador/
   src/sistema.html          código de la app (HTML + CSS + JS en un archivo)
+  lib/                      librerías que usa la app
   assets/                   catálogo público, logo del presupuesto, ícono de la app y favicon
   celular/                  versión simple para el celular (sin importes ni costos en el código)
   herramientas/construir_celular.js arma la versión de celular con los valores de venta cifrados
@@ -27,9 +28,9 @@ cotizador/
 Desde la carpeta `cotizador`:
 ```
 python3 herramientas/catalogo.py    # si cambió el catálogo del sitio
-python3 herramientas/construir.py   # genera dist/index.html (no se versiona)
+python3 herramientas/construir.py   # genera dist/ (no se versiona)
 ```
-Después se sube `dist/index.html` a la app (lo hace Claude). Capacidades declaradas: `db` (lectura y escritura solo para dueño y editores), `assets`, `downloads` y `desktop`.
+Después se suben `dist/index.html` y `dist/lib/` a la app (lo hace Claude). Capacidades declaradas: `db` (lectura y escritura solo para dueño y editores), `assets`, `downloads` y `desktop`.
 
 ## Versión para el celular
 Página simple para que otra persona cotice desde su teléfono sin cuenta de Claude. Muestra solo valores de venta: sin costos, márgenes ni proveedor. Los datos van en `datos.bin`, cifrados (AES-GCM); la clave no está en el repositorio, viaja en el enlace después del `#`. Quien tenga el enlace completo puede abrirla.
@@ -41,8 +42,8 @@ La carpeta privada va siempre fuera del repositorio y tiene `config.json`, `list
 
 ## Pasar el sistema a otra cuenta de Claude
 1. En el sistema actual: *Ajustes → Descargar copia completa (.zip)*. Incluye todos los datos y los PDF guardados.
-2. En la cuenta nueva: pedirle a Claude que cree el sistema con `cotizador/` de este repositorio (ejecutar `herramientas/construir.py` y subir `dist/index.html` como artifact con las capacidades `db` —reglas: lectura y escritura `admin`—, `assets`, `downloads` y `desktop`).
+2. En la cuenta nueva: pedirle a Claude que cree el sistema con `cotizador/` de este repositorio (ejecutar `herramientas/construir.py` y subir `dist/index.html` con `dist/lib/` como artifact con las capacidades `db` —reglas: lectura y escritura `admin`—, `assets`, `downloads` y `desktop`).
 3. En el sistema nuevo: *Ajustes → Restaurar desde archivo* con el .zip. Sube los PDF y los vuelve a conectar con cada cotización.
 
-## Librerías (cdnjs)
-pdf.js 3.11.174, jsPDF 2.5.1, jspdf-autotable 3.8.2, SheetJS 0.18.5, JSZip 3.10.1.
+## Librerías (carpeta `lib/`, copias sin cambios de npm)
+pdf.js 6.5.438 (versión *legacy*), jsPDF 4.2.1, jspdf-autotable 5.0.9, JSZip 3.10.2. El Excel (.xlsx) se lee y se escribe con código propio, sin librería.
